@@ -1,0 +1,16 @@
+{
+  "name": "adelinj",
+  "owner": {
+    "name": "Adelin Jitea",
+    "url": "https://github.com/adelinj"
+  },
+  "description": "Adelin Jitea's skills for coding agents.",
+  "plugins": [
+    {
+      "name": "adelinj-skills",
+      "source": "./",
+      "description": "Skills that take a coding agent from a request to a checked result.",
+      "category": "engineering"
+    }
+  ]
+}

@@ -1,0 +1,32 @@
+# AGENTS.md
+
+Public skills for coding agents. Keep every file free of private projects,
+people, companies and paths, and use invented examples.
+
+## Project Facts
+
+Use the `implement-and-verify` skill for a fix, a feature or a refactor.
+
+- **Full check:** `python3 scripts/check.py` and
+  `claude plugin validate . --strict`; both exit 0
+- **Land:** commit on `main`; push only when the owner asks
+- **After landing:** run `scripts/link-skills.sh` after adding, renaming or
+  removing a skill
+
+## Layout
+
+- `skills/<category>/<name>/SKILL.md` holds the skill and `agents/openai.yaml`
+  beside it the name Codex shows.
+- `docs/<category>/<name>.md` is the guide for people: What it does, When to
+  reach for it, Common questions, It's working if.
+- Each skill is listed in `README.md` and in `.claude-plugin/plugin.json`.
+
+## Writing a skill
+
+- It works in any project and language. Commands, paths and limits belong in a
+  project's own Project Facts.
+- Every line changes what an agent does. Leave out what it already does well.
+- Keep a skill under 100 lines and its description under 300 characters, with
+  when to use it and when not to.
+- Raise `version` in `.claude-plugin/plugin.json` when a published skill changes,
+  since installed copies update by it.

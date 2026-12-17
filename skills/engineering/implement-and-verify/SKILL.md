@@ -1,0 +1,90 @@
+---
+name: implement-and-verify
+description: Carry a fix, feature or refactor from request to checked hand-off, using the project's own commands and rules. Use when asked to change code or behavior in a repository. Skip for questions, advice and review-only requests.
+---
+
+# Implement and verify a change
+
+Follow these steps in order; in a small change a step can take one line. The
+user's request and the project's rules win over this skill.
+
+## 1. Read the project facts
+
+Find the **Project Facts** in `AGENTS.md` or `CLAUDE.md`: start, fast checks,
+review, full check, code limits, land, after landing, open issues. Look for a
+missing fact in the README, build files and CI, and name what you assumed at
+hand-off.
+
+## 2. Start
+
+- State the outcome and what must stay unchanged.
+- Check local edits, the target branch and parallel work for overlap. If the
+  change already exists, verify it and do only what remains.
+- Never discard or overwrite someone else's work.
+
+## 3. List what the change touches
+
+Before editing, search for everything that reads, writes, compares, copies,
+restores or shows the same data or behavior, including documents. Keep the
+list: the tests and the review use it.
+
+## 4. Test first
+
+- **Bug:** write a test that fails for the reported reason, and keep it.
+- **Feature:** test the result the person asked for.
+- **Refactor:** make sure tests cover what must not change.
+
+If a test is not practical, say why and check the behavior directly.
+
+## 5. Change
+
+Fix the cause with the smallest change that solves it, and go through the list
+from step 3 for the same defect elsewhere.
+
+- **Reuse first.** Look for code that already does the job. One rule or
+  calculation has one home; code that only looks alike can stay apart.
+- **One job each.** Put new logic in its own clearly named function or class,
+  not inside one that is already long. Split by responsibility, never only to
+  meet a number.
+- **Nothing speculative.** Add a layer or an option when a second real use
+  exists.
+- **Keep the contract.** What a function accepts and how it fails stay the same
+  unless the change is about that.
+- **Clean up separately.** Once tests pass, tidy what you changed. A larger
+  clean-up is its own change or a recorded open issue.
+
+If the evidence contradicts the agreed approach, stop and recommend a better one.
+
+## 6. Check early
+
+Run the fast checks before the review and the full check. Never weaken a check,
+raise a limit or update an expected result only to make it pass.
+
+## 7. Review
+
+- When the project requires it, or a mistake could lose data or reach many
+  places, give an independent reviewer the request, the rules, the diff and the
+  list from step 3, but not your conclusions. Otherwise review the whole diff
+  yourself.
+- Look for defects, and for repeated logic, mixed responsibilities, misleading
+  names and anything the change does not need.
+- Confirm each finding before fixing it, with a failing test where possible.
+  Review again a fix that changes more than its finding.
+- If a second fix to the same part still leaves a defect, stop patching. List
+  every state or path in a table, choose another approach and test it against
+  the table.
+
+## 8. Full check
+
+Run it on the final version and read its own result, not a wrapper's or a
+notification's. Any later edit needs the affected checks again.
+
+## 9. Land and hand off
+
+- Commit, push, merge, publish or install only as the project facts or the user
+  allow.
+- Do the steps after landing. Remove only your own files and stop only your own
+  processes.
+- Fix every problem you found, or record it where the project keeps open issues.
+- Report briefly what changed, the version checked and its result, what the
+  review found, what was not checked, and any decision needed.

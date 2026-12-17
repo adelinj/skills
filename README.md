@@ -1,0 +1,80 @@
+# Skills
+
+Skills that take a coding agent from your request to a checked result. They work
+in any language and project, because your project keeps its own commands and
+rules.
+
+For Claude Code, Codex and other agents that read
+[Agent Skills](https://agentskills.io).
+
+## The problem
+
+Coding agents often fail in the same few ways:
+
+| The agent | The skill |
+| --- | --- |
+| Fixes one place and misses the others | Lists everything that reads, writes or shows the same data before the first edit, then tests and reviews against that list |
+| Reviews its own work and agrees with it | Gives an independent reviewer the change and the rules, but not its conclusions |
+| Keeps patching the same part | Stops after a second failed fix and looks for another approach |
+| Says the checks passed without reading them | Reads the check's own result, and tells you what was not checked |
+
+## The skills
+
+- [`implement-and-verify`](skills/engineering/implement-and-verify/SKILL.md):
+  carry a fix, feature or refactor from the request to a checked hand-off.
+  [Read the guide](docs/engineering/implement-and-verify.md).
+
+## Install
+
+Pick one way per agent; using two gives you every skill twice.
+
+**Claude Code**
+
+```bash
+claude plugin marketplace add adelinj/skills
+claude plugin install adelinj-skills@adelinj
+```
+
+**Codex**
+
+```bash
+codex plugin marketplace add adelinj/skills
+codex plugin add adelinj-skills@adelinj
+```
+
+**Any other agent, or files you can edit**
+
+```bash
+npx skills@latest add adelinj/skills
+```
+
+## Tell it about your project
+
+Add a section like this one to your project's `AGENTS.md` or `CLAUDE.md`, with
+your own commands. Leave out what does not apply.
+
+```markdown
+## Project Facts
+
+Use the `implement-and-verify` skill for a fix, a feature or a refactor.
+
+- **Start:** branch from `main`; run `npm ci` in a fresh checkout
+- **Fast checks:** `npm run lint` and the tests beside the changed file
+- **Review:** independent for changes to payments or stored data
+- **Full check:** `npm run verify`; passed when it exits 0
+- **Code limits:** 50 lines per function, complexity 10; ESLint enforces both
+- **Land:** open a pull request; a person merges it
+- **After landing:** delete the branch
+- **Open issues:** GitHub Issues
+```
+
+Then ask for a change as you always do. The agent picks the skill up by itself.
+
+## Status
+
+New, and not measured yet. The skill is being tried on real work. Results with
+and without it will be added here, whatever they show.
+
+## License
+
+[MIT](LICENSE)

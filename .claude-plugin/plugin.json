@@ -1,0 +1,14 @@
+{
+  "name": "adelinj-skills",
+  "version": "0.1.0",
+  "description": "Skills that take a coding agent from a request to a checked result, using each project's own commands and rules.",
+  "author": {
+    "name": "Adelin Jitea",
+    "url": "https://github.com/adelinj"
+  },
+  "homepage": "https://github.com/adelinj/skills",
+  "repository": "https://github.com/adelinj/skills",
+  "license": "MIT",
+  "keywords": ["engineering", "skills", "testing", "code-review"],
+  "skills": ["./skills/engineering/implement-and-verify"]
+}
