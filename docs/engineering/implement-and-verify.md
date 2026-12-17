@@ -43,8 +43,9 @@ you what it assumed.
 **Does it commit or push?** Only as your Project Facts or you allow.
 
 **Does every change get an independent review?** No. It follows your project's
-rule; without one, it asks for a review when a mistake could lose data or reach
-many places, and otherwise the agent reads the whole diff itself.
+rule; without one, it asks for a review when a mistake could lose data, or the
+change alters behavior that more than one place shows or decides. Otherwise the
+agent reads the whole diff itself.
 
 **Why does the Project Facts section name the skill?** Codex lists a skill's
 name without its description, so the line tells it when to use the skill.

@@ -65,12 +65,13 @@ raise a limit or update an expected result only to make it pass.
 
 ## 7. Review
 
-- When the project requires it, or a mistake could lose data or reach many
-  places, give an independent reviewer the request, the rules, the diff and the
-  list from step 3, but not your conclusions. Otherwise review the whole diff
-  yourself.
-- Look for defects, and for repeated logic, mixed responsibilities, misleading
-  names and anything the change does not need.
+- Give an independent reviewer the request, the rules, the diff and the list
+  from step 3, but not your conclusions, when the project requires it, a mistake
+  could lose data, or the change alters behavior that more than one place shows
+  or decides. Otherwise review the whole diff yourself. If no reviewer is
+  available, say so at hand-off.
+- Look for defects, first in the cases the tests skip, and for repeated logic,
+  mixed responsibilities, misleading names and anything the change does not need.
 - Confirm each finding before fixing it, with a failing test where possible.
   Review again a fix that changes more than its finding.
 - If a second fix to the same behavior fails, breaks something else or leaves
