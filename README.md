@@ -15,7 +15,7 @@ Coding agents often fail in the same few ways:
 | --- | --- |
 | Fixes one place and misses the others | Lists everything that reads, writes or shows the same data before the first edit, then tests and reviews against that list |
 | Reviews its own work and agrees with it | Gives an independent reviewer the change and the rules, but not its conclusions |
-| Keeps patching the same part | Stops after a second failed fix and looks for another approach |
+| Keeps patching the same part | Stops when a second fix still leaves a defect and looks for another approach |
 | Says the checks passed without reading them | Reads the check's own result, and tells you what was not checked |
 
 ## The skills

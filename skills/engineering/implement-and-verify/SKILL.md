@@ -20,6 +20,8 @@ hand-off.
 - State the outcome and what must stay unchanged.
 - Check local edits, the target branch and parallel work for overlap. If the
   change already exists, verify it and do only what remains.
+- After a pause, and before the full check and landing, look for overlapping work
+  again. Earlier results may no longer apply.
 - Never discard or overwrite someone else's work.
 
 ## 3. List what the change touches
@@ -46,14 +48,15 @@ from step 3 for the same defect elsewhere.
 - **One job each.** Put new logic in its own clearly named function or class,
   not inside one that is already long. Split by responsibility, never only to
   meet a number.
-- **Nothing speculative.** Add a layer or an option when a second real use
-  exists.
+- **Nothing speculative.** Add a layer or an option for a second real use or a
+  problem you can show now, not for one you expect.
 - **Keep the contract.** What a function accepts and how it fails stay the same
   unless the change is about that.
 - **Clean up separately.** Once tests pass, tidy what you changed. A larger
   clean-up is its own change or a recorded open issue.
 
-If the evidence contradicts the agreed approach, stop and recommend a better one.
+If evidence contradicts the agreed approach, explain why and recommend an
+alternative. Pause only the work that depends on that decision.
 
 ## 6. Check early
 
@@ -70,14 +73,16 @@ raise a limit or update an expected result only to make it pass.
   names and anything the change does not need.
 - Confirm each finding before fixing it, with a failing test where possible.
   Review again a fix that changes more than its finding.
-- If a second fix to the same part still leaves a defect, stop patching. List
-  every state or path in a table, choose another approach and test it against
-  the table.
+- If a second fix to the same part still leaves a defect, even a different one,
+  stop patching. Question the cause, list every state or path, and test a new
+  approach against that list.
+- Fix every confirmed problem in this change before the full check.
 
 ## 8. Full check
 
 Run it on the final version and read its own result, not a wrapper's or a
-notification's. Any later edit needs the affected checks again.
+notification's. After a later edit, repeat the affected checks and, where the
+project requires it, the full check. Review again if the edit changes behavior.
 
 ## 9. Land and hand off
 
@@ -85,6 +90,6 @@ notification's. Any later edit needs the affected checks again.
   allow.
 - Do the steps after landing. Remove only your own files and stop only your own
   processes.
-- Fix every problem you found, or record it where the project keeps open issues.
+- Record every problem you leave open where the project keeps open issues.
 - Report briefly what changed, the version checked and its result, what the
   review found, what was not checked, and any decision needed.
