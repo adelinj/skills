@@ -54,6 +54,11 @@ name without its description, so the line tells it when to use the skill.
 limits** and let your linter enforce them. The skill only tells the agent not to
 raise a limit to get past it.
 
+**Does it change my project's rules?** Only with your agreement. When a review
+confirms a kind of mistake that could happen again, it proposes a rule or an
+automatic check that would catch it, and adds it if you say yes. That is how a
+project's own rules grow.
+
 ## It's working if
 
 - you see the list of affected places before the first edit;

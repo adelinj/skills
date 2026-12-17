@@ -20,8 +20,8 @@ hand-off.
 - State the outcome and what must stay unchanged.
 - Check local edits, the target branch and parallel work for overlap. If the
   change already exists, verify it and do only what remains.
-- After a pause, and before the full check and landing, look for overlapping work
-  again. Earlier results may no longer apply.
+- After a pause, and before the full check and landing, look for overlapping
+  work again: earlier results may no longer apply.
 - Never discard or overwrite someone else's work.
 
 ## 3. List what the change touches
@@ -35,6 +35,8 @@ list: the tests and the review use it.
 - **Bug:** write a test that fails for the reported reason, and keep it.
 - **Feature:** test the result the person asked for.
 - **Refactor:** make sure tests cover what must not change.
+- **Many combinations:** where a rule combines several settings, also compare
+  the code with a simple, separate model of the rule in many random cases.
 
 If a test is not practical, say why and check the behavior directly.
 
@@ -44,7 +46,8 @@ Fix the cause with the smallest change that solves it, and go through the list
 from step 3 for the same defect elsewhere.
 
 - **Reuse first.** Look for code that already does the job. One rule or
-  calculation has one home; code that only looks alike can stay apart.
+  calculation has one home: every place that shows the fact reads it there, and
+  a test checks that they agree. Code that only looks alike can stay apart.
 - **One job each.** Put new logic in its own clearly named function or class,
   not inside one that is already long. Split by responsibility, never only to
   meet a number.
@@ -55,8 +58,8 @@ from step 3 for the same defect elsewhere.
 - **Clean up separately.** Once tests pass, tidy what you changed. A larger
   clean-up is its own change or a recorded open issue.
 
-If evidence contradicts the agreed approach, explain why and recommend an
-alternative. Pause only the work that depends on that decision.
+If evidence contradicts the agreed approach, recommend an alternative and pause
+only the work that depends on it.
 
 ## 6. Check early
 
@@ -70,8 +73,8 @@ raise a limit or update an expected result only to make it pass.
   could lose data, or the change alters behavior that more than one place shows
   or decides. Otherwise review the whole diff yourself. If no reviewer is
   available, say so at hand-off.
-- Look for defects, first in the cases the tests skip, and for repeated logic,
-  mixed responsibilities, misleading names and anything the change does not need.
+- Look for defects, above all in cases the tests skip, and for repeated logic,
+  mixed responsibilities, misleading names and what the change does not need.
 - Confirm each finding before fixing it, with a failing test where possible.
   Review again a fix that changes more than its finding.
 - If a second fix to the same behavior fails, breaks something else or leaves
@@ -79,6 +82,8 @@ raise a limit or update an expected result only to make it pass.
   path, and test a new approach against that list.
 - Before the full check, fix every confirmed problem in this change and record
   the others where the project keeps open issues.
+- When a confirmed mistake is of a kind that could recur, propose a project rule
+  or an automatic check that would catch it; add it only if the user agrees.
 
 ## 8. Full check
 
@@ -90,7 +95,6 @@ project requires it, the full check. Review again if the edit changes behavior.
 
 - Commit, push, merge, publish or install only as the project facts or the user
   allow.
-- Do the steps after landing. Remove only your own files and stop only your own
-  processes.
+- Do the steps after landing, and clean up only your own files and processes.
 - Report briefly what changed, the version checked and its result, what the
   review found, what was not checked, and any decision needed.
