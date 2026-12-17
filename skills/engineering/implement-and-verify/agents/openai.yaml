@@ -1,5 +1,5 @@
 interface:
-  display_name: "Code in Check"
+  display_name: "Implement and verify"
   short_description: "Implement a change and run the project's checks"
   icon_small: "./assets/icon.png"
   icon_large: "./assets/icon.png"
