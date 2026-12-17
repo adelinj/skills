@@ -1,3 +1,5 @@
 interface:
-  display_name: "Implement and verify"
-  short_description: "Take a change from request to checked hand-off"
+  display_name: "Code in Check"
+  short_description: "Implement a change and run the project's checks"
+  icon_small: "./assets/icon.png"
+  icon_large: "./assets/icon.png"

@@ -1,8 +1,11 @@
-# Skills
+<img src="skills/engineering/implement-and-verify/assets/icon.png" align="right" width="88" height="88" alt="">
 
-Skills that take a coding agent from your request to a checked result. They work
-in any language and project, because your project keeps its own commands and
-rules.
+# Code in Check
+
+**Make the change. Run the checks. Know what remains unverified.**
+
+Code in Check guides your coding agent through a fix, feature or refactor
+using your project's own commands and rules.
 
 For Claude Code, Codex and other agents that read
 [Agent Skills](https://agentskills.io).

@@ -8,8 +8,9 @@
   "plugins": [
     {
       "name": "adelinj-skills",
+      "displayName": "Code in Check",
       "source": "./",
-      "description": "Skills that take a coding agent from a request to a checked result.",
+      "description": "Make a code change, run the project's checks and report what remains unverified.",
       "category": "engineering"
     }
   ]

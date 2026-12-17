@@ -1,7 +1,9 @@
 {
   "name": "adelinj-skills",
-  "version": "0.2.1",
-  "description": "Skills that take a coding agent from a request to a checked result, using each project's own commands and rules.",
+  "displayName": "Code in Check",
+  "version": "0.2.2",
+  "description": "Make a code change, run the project's checks and report what remains unverified.",
+  "icon": "./skills/engineering/implement-and-verify/assets/icon.png",
   "author": {
     "name": "Adelin Jitea",
     "url": "https://github.com/adelinj"
