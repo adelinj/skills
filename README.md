@@ -70,10 +70,22 @@ Use the `implement-and-verify` skill for a fix, a feature or a refactor.
 
 Then ask for a change as you always do. The agent picks the skill up by itself.
 
-## Status
+## Early results
 
-New, and not measured yet. The skill is being tried on real work. Results with
-and without it will be added here, whatever they show.
+We gave two fresh Codex sessions the same real bug to fix, one with
+`implement-and-verify` and one without. Both produced essentially the same
+fix and passed all four independent checks.
+
+After reviewing both fixes, we deliberately introduced the same regression
+in each. We cleared an error as soon as an operation started, so the message
+disappeared even when the operation failed. Only the tests written with the
+skill caught it.
+
+The session with the skill also kept an existing test that the other session
+replaced, updated the documentation and made five more shell calls (27 vs. 22).
+
+One comparison can't tell us how often the skill helps. We'll share future
+results either way.
 
 ## License
 
