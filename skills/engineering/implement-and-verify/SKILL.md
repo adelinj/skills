@@ -73,10 +73,11 @@ raise a limit or update an expected result only to make it pass.
   names and anything the change does not need.
 - Confirm each finding before fixing it, with a failing test where possible.
   Review again a fix that changes more than its finding.
-- If a second fix to the same part still leaves a defect, even a different one,
-  stop patching. Question the cause, list every state or path, and test a new
-  approach against that list.
-- Fix every confirmed problem in this change before the full check.
+- If a second fix to the same behavior fails, breaks something else or leaves
+  another case uncovered, stop patching. Question the cause, list every state or
+  path, and test a new approach against that list.
+- Before the full check, fix every confirmed problem in this change and record
+  the others where the project keeps open issues.
 
 ## 8. Full check
 
@@ -90,6 +91,5 @@ project requires it, the full check. Review again if the edit changes behavior.
   allow.
 - Do the steps after landing. Remove only your own files and stop only your own
   processes.
-- Record every problem you leave open where the project keeps open issues.
 - Report briefly what changed, the version checked and its result, what the
   review found, what was not checked, and any decision needed.
