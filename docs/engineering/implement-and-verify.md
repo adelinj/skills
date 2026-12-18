@@ -56,8 +56,8 @@ raise a limit to get past it.
 
 **Does it change my project's rules?** Only with your agreement. When a review
 confirms a kind of mistake that could happen again, it proposes a rule or an
-automatic check that would catch it, and adds it if you say yes. That is how a
-project's own rules grow.
+automatic check that would catch it, extending one you already have where it
+fits, and adds it if you say yes. That is how a project's own rules grow.
 
 ## It's working if
 

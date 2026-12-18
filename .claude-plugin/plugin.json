@@ -1,7 +1,7 @@
 {
   "name": "adelinj-skills",
   "displayName": "Code in Check",
-  "version": "0.3.0",
+  "version": "0.3.1",
   "description": "Make a code change, run the project's checks and report what remains unverified.",
   "icon": "./skills/engineering/implement-and-verify/assets/icon.png",
   "author": {

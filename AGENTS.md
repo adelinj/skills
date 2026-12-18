@@ -28,5 +28,11 @@ Use the `implement-and-verify` skill for a fix, a feature or a refactor.
 - Every line changes what an agent does. Leave out what it already does well.
 - Keep a skill under 100 lines and its description under 300 characters, with
   when to use it and when not to.
+- Name in the description the situations, requests or errors that should trigger
+  the skill, not its topic: "Use when asked to change code or behavior in a
+  repository", not "Helps with code".
+- Before adding a skill, look for one that covers the same situation: extend it
+  for a new case of the same problem, and add a new skill only for a different
+  problem.
 - Raise `version` in `.claude-plugin/plugin.json` when a published skill changes,
   since installed copies update by it.

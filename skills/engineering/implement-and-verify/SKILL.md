@@ -82,8 +82,8 @@ raise a limit or update an expected result only to make it pass.
   path, and test a new approach against that list.
 - Before the full check, fix every confirmed problem in this change and record
   the others where the project keeps open issues.
-- When a confirmed mistake is of a kind that could recur, propose a project rule
-  or an automatic check that would catch it; add it only if the user agrees.
+- When a confirmed mistake could recur, propose a rule or check that would catch
+  it, preferring to extend an existing one; add it only if the user agrees.
 
 ## 8. Full check
 
