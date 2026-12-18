@@ -1,6 +1,8 @@
 #!/usr/bin/env bash
 # Links every skill of this checkout into Claude Code and Codex, so an edit or a
 # `git pull` reaches both at once. It replaces only links, never a real folder.
+# Use it only to try a change before it is pushed: a linked skill changes with
+# every edit, and appears twice beside the installed plugin.
 set -euo pipefail
 
 repo="$(cd "$(dirname "$0")/.." && pwd)"

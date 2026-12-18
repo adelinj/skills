@@ -10,8 +10,11 @@ Use the `implement-and-verify` skill for a fix, a feature or a refactor.
 - **Full check:** `python3 scripts/check.py` and
   `claude plugin validate . --strict`; both exit 0
 - **Land:** commit on `main`; push only when the owner asks
-- **After landing:** run `scripts/link-skills.sh` after adding, renaming or
-  removing a skill
+- **After landing:** once pushed, update the installed plugin
+  (`claude plugin update adelinj-skills@adelinj`; for Codex,
+  `codex plugin marketplace upgrade`). `scripts/link-skills.sh` links this
+  checkout instead, only to try a change before it is pushed; remove the links
+  afterwards
 
 ## Layout
 

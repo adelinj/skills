@@ -37,7 +37,8 @@ including documents. Keep the list: the tests and the review use it.
 - **Refactor:** make sure tests cover what must not change.
 - **Reuse:** extend an existing test where one already exercises the path.
 - **Combinations:** test all of them in a table when they are few. When many
-  interact, also compare the code with a simple, separate model in random cases.
+  interact, also compare the code with a simple, separate model in random cases
+  and at the edges where an answer changes.
 - **Tests that can fail:** take expected values from the request or a worked
   example, never computed as the code does, and watch each new test fail once.
 - **No test practical:** say why and check the behavior directly.
@@ -85,12 +86,11 @@ raise a limit or update an expected result only to make it pass.
 
 ## 8. Full check
 
-Run the project's full check as it defines it for this kind of change, on the
-final version, and read its own result, not a wrapper's or a notification's.
-Where it defines none, run its tests and linters, and slower tests (a real
-database, messaging) when the change depends on them. Look at a change people
-can see running, before and after. After a later edit, repeat the affected
-checks, and review again if the edit changes behavior.
+Run the project's full check for this kind of change on the final version, and
+read its own result, not a wrapper's or a notification's. Without one, run its
+tests and linters, and slower tests (a real database, messaging) when the change
+depends on them. Look at a visible change running, before and after. Repeat
+affected checks after a later edit, and the review if it changes behavior.
 
 ## 9. Land and hand off
 

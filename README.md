@@ -44,7 +44,10 @@ Coding agents often fail in the same few ways:
 
 ## Install
 
-Pick one way per agent; using two gives you every skill twice.
+Pick one way per agent; using two gives you every skill twice. Install it
+rather than linking a copy of this repository: an installed skill changes only
+when a new version is published, so your sessions never load a half-finished
+edit.
 
 **Claude Code**
 
@@ -88,6 +91,18 @@ Use the `implement-and-verify` skill for a fix, a feature or a refactor.
 - **After landing:** delete the branch
 - **Open issues:** GitHub Issues
 ```
+
+The facts are the same in any language; only the commands change. In a Maven
+project the checks might read:
+
+```markdown
+- **Fast checks:** `./mvnw -q test -Dtest=OrderServiceTest`
+- **Full check:** `./mvnw verify -DskipITs`; passed when it exits 0; also
+  `./mvnw verify` for changes to persistence or messaging
+```
+
+A Gradle project names its tasks the same way, such as `./gradlew test` and
+`./gradlew check`.
 
 Then ask for a change as you always do. The agent picks the skill up by itself.
 
