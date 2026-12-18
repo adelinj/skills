@@ -36,9 +36,9 @@ including documents. Keep the list: the tests and the review use it.
 - **Feature:** test the result the person asked for.
 - **Refactor:** make sure tests cover what must not change.
 - **Reuse:** extend an existing test where one already exercises the path.
-- **Combinations:** test all of them in a table when they are few. When many
-  interact, also compare the code with a simple, separate model in random cases
-  and at the edges where an answer changes.
+- **Combinations:** when they are few, count them and test every one in a table.
+  When many interact, also compare the code with a simple, separate model in
+  random cases and at the edges where an answer changes.
 - **Tests that can fail:** take expected values from the request or a worked
   example, never computed as the code does, and watch each new test fail once.
 - **No test practical:** say why and check the behavior directly.
@@ -70,8 +70,8 @@ raise a limit or update an expected result only to make it pass.
 - Brief an independent reviewer with [reviewer-brief.md](reviewer-brief.md),
   never with your conclusions, when the project requires it or a mistake could
   lose or corrupt data, weaken access control, break a contract others rely on
-  (an API, an event, a stored format), or change behavior that several places
-  show or decide. Otherwise review it yourself, and say so at hand-off.
+  (an API, an event, a stored format), or change what several places show or
+  decide, however small. Otherwise review it yourself, and say so at hand-off.
 - Look for defects, above all in cases the tests skip, and for repeated logic,
   mixed responsibilities, misleading names and what the change does not need.
 - Confirm each finding before fixing it, with a failing test where possible.
