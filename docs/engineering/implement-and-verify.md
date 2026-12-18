@@ -4,10 +4,23 @@
 
 ## What it does
 
-It gives the agent an order of work for a fix, a feature or a refactor: read the
-project's guidance, list what the change touches, test first, change, review, run
-the full check and hand off. A small change goes through the same steps in a
-line each.
+It gives the agent an order of work for a fix, a feature or a refactor. A small
+change goes through the same steps in a line each.
+
+1. **Read the project's guidance** for its commands, rules and owners.
+2. **Start:** state the outcome, and check for work that overlaps.
+3. **List what the change touches:** its callers and everything that reads,
+   writes or shows the same data or behavior.
+4. **Test first:** a failing test for a bug, the asked-for result for a
+   feature, and tests that cover what a refactor must not change.
+5. **Change:** fix the cause with the smallest change, reusing what exists.
+6. **Check early:** run the fast checks.
+7. **Review:** call an independent reviewer when a mistake would be costly;
+   otherwise review the whole diff itself.
+8. **Full check:** run the project's own on the final version, and look at a
+   visible change running.
+9. **Land and hand off:** only as the project allows, saying what was not
+   checked.
 
 The skill holds no commands. It reads them from the project.
 
@@ -55,8 +68,8 @@ depends on them.
 rule; without one, it asks for a review when a mistake could lose or corrupt
 data, weaken access control or break a contract others rely on, such as an API,
 an event or a stored format, or when the change alters behavior that several
-places show or decide. Otherwise the
-agent reads the whole diff itself. The reviewer gets a fixed
+places show or decide. Otherwise the agent reads the whole diff itself. The
+reviewer gets a fixed
 [brief](../../skills/engineering/implement-and-verify/reviewer-brief.md): the
 request, the rules, the diff and the affected places, but not the agent's
 conclusions.
@@ -77,6 +90,25 @@ confirms a kind of mistake that could happen again, it proposes an automatic
 check if the mistake is mechanical, or else a rule for reviewers, extending one
 you already have where it fits, and adds it if you say yes. That is how a
 project's own rules grow.
+
+**How does it differ from Superpowers or Matt Pocock's skills?** Those are
+collections of many skills with practices of their own, such as planning,
+brainstorming and test-driven development. This is one skill that makes the
+agent follow your project's process in a fixed order. It has not been tested
+beside Superpowers yet, whose process skills start on the same requests.
+
+**What if it does not start?** Name it in your request, or add the line that
+names it to your project's guidance, as in the
+[README](../../README.md#tell-it-about-your-project).
+
+**What if it runs a slow check I did not want?** Say under **Full check** what
+must pass for each kind of change.
+
+**What if it skips a review I wanted?** Write your rule under **Review**. The
+skill's own reasons for a review apply only where your project says nothing.
+
+**What if it asks too many questions?** Write down what it asked about, often
+**Owners** or **Land**, so it can read the answer next time.
 
 **Where do its ideas come from?** Mostly from mistakes seen in real changes. A
 few are borrowed: the reported result, tests that cannot fail and checks for

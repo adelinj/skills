@@ -5,10 +5,23 @@
 **Make the change. Run the checks. Know what remains unverified.**
 
 Code in Check guides your coding agent through a fix, feature or refactor
-using your project's own commands and rules.
+using your project's own commands and rules. It adds no commands or process of
+its own: it makes the agent follow your project's, in a fixed order
+([how it works](docs/engineering/implement-and-verify.md#what-it-does)).
 
 For Claude Code, Codex and other agents that read
 [Agent Skills](https://agentskills.io).
+
+## Who it's for
+
+People who let a coding agent change code in a repository with tests and
+checks, alone or in a team. It helps most where a missed place or a skipped
+check is costly: stored data, shared contracts, a fact that several screens
+show. It works without written rules, and better with them.
+
+It is not for questions, a review on its own, or throwaway scripts, where its
+steps cost more than the mistakes they prevent. Each change takes longer and
+uses more tokens than without it, and more when it calls a reviewer.
 
 ## The problem
 
@@ -78,22 +91,24 @@ Use the `implement-and-verify` skill for a fix, a feature or a refactor.
 
 Then ask for a change as you always do. The agent picks the skill up by itself.
 
-## Early results
+## Examples
 
-We gave two fresh Codex sessions the same real bug to fix, one with
-`implement-and-verify` and one without. Both produced essentially the same
-fix and passed all four independent checks.
+Requests like these are what it is for:
 
-After reviewing both fixes, we deliberately introduced the same regression
-in each. We cleared an error as soon as an operation started, so the message
-disappeared even when the operation failed. Only the tests written with the
-skill caught it.
+- *"Fix: an order with a single item ignores its discount code."* It writes a
+  test with a one-item order that fails first, fixes the cause, and checks the
+  other places that apply discounts.
+- *"Add a CSV export to the invoices list."* It tests the export against the
+  columns the list shows, and asks for an independent review if the export
+  could show invoices to someone who should not see them.
+- *"Move the tax calculation out of the checkout page into its own module,
+  without changing any total."* It makes sure tests cover the totals before
+  moving code, and keeps what the calculation accepts and how it fails.
 
-The session with the skill also kept an existing test that the other session
-replaced, updated the documentation and made five more shell calls (27 vs. 22).
+## Results
 
-One comparison can't tell us how often the skill helps. We'll share future
-results either way.
+How well it works is not measured yet. A controlled comparison with and without
+the skill is planned, and its results will be published here either way.
 
 ## License
 
