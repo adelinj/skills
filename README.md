@@ -55,8 +55,9 @@ npx skills@latest add adelinj/skills
 
 ## Tell it about your project
 
-Add a section like this one to your project's `AGENTS.md` or `CLAUDE.md`, with
-your own commands. Leave out what does not apply.
+The skill reads your project's own guidance, wherever it is. If your `AGENTS.md`
+or `CLAUDE.md` does not say these things yet, a section like this one is the
+quickest way, with your own commands. Leave out what does not apply.
 
 ```markdown
 ## Project Facts
@@ -66,7 +67,9 @@ Use the `implement-and-verify` skill for a fix, a feature or a refactor.
 - **Start:** branch from `main`; run `npm ci` in a fresh checkout
 - **Fast checks:** `npm run lint` and the tests beside the changed file
 - **Review:** independent for changes to payments or stored data
-- **Full check:** `npm run verify`; passed when it exits 0
+- **Full check:** `npm run verify`; passed when it exits 0; also
+  `npm run test:integration` for changes to transactions or events
+- **Owners:** the payments team reviews `src/billing/`
 - **Code limits:** 50 lines per function, complexity 10; ESLint enforces both
 - **Land:** open a pull request; a person merges it
 - **After landing:** delete the branch
