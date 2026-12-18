@@ -21,7 +21,8 @@ show. It works without written rules, and better with them.
 
 It is not for questions, a review on its own, or throwaway scripts, where its
 steps cost more than the mistakes they prevent. Each change takes longer and
-uses more tokens than without it, and more when it calls a reviewer.
+uses more tokens than without it, mostly for the independent review of every
+change to code or tests.
 
 ## The problem
 

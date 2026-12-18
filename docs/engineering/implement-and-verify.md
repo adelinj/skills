@@ -15,8 +15,8 @@ change goes through the same steps in a line each.
    feature, and tests that cover what a refactor must not change.
 5. **Change:** fix the cause with the smallest change, reusing what exists.
 6. **Check early:** run the fast checks.
-7. **Review:** call an independent reviewer when a mistake would be costly;
-   otherwise review the whole diff itself.
+7. **Review:** call an independent reviewer for every change to code or tests
+   the project does not exempt; review documents and comments alone itself.
 8. **Full check:** run the project's own on the final version, and look at a
    visible change running.
 9. **Land and hand off:** only as the project allows, saying what was not
@@ -64,12 +64,9 @@ defines it for that kind of change. Without a definition, it runs the tests and
 linters, and slower tests, such as against a real database, when the change
 depends on them.
 
-**Does every change get an independent review?** No. It follows your project's
-rule; without one, it asks for a review when a mistake could lose or corrupt
-data, weaken access control or break a contract others rely on, such as an API,
-an event or a stored format, or when the change alters behavior that several
-places show or decide. Otherwise the agent reads the whole diff itself. The
-reviewer gets a fixed
+**Does every change get an independent review?** Every change to code or tests
+does, however small, unless your project's rules exempt it. The agent reviews a
+change to documents or comments alone itself. The reviewer gets a fixed
 [brief](../../skills/engineering/implement-and-verify/reviewer-brief.md): the
 request, the rules, the diff and the affected places, but not the agent's
 conclusions.
@@ -104,8 +101,9 @@ names it to your project's guidance, as in the
 **What if it runs a slow check I did not want?** Say under **Full check** what
 must pass for each kind of change.
 
-**What if it skips a review I wanted?** Write your rule under **Review**. The
-skill's own reasons for a review apply only where your project says nothing.
+**What if it reviews more than I want?** Say under **Review** which changes
+need one, or which do not. The skill reviews every change to code or tests
+your project does not exempt.
 
 **What if it asks too many questions?** Write down what it asked about, often
 **Owners** or **Land**, so it can read the answer next time.

@@ -68,10 +68,9 @@ raise a limit or update an expected result only to make it pass.
 ## 7. Review
 
 - Brief an independent reviewer with [reviewer-brief.md](reviewer-brief.md),
-  never with your conclusions, when the project requires it or a mistake could
-  lose or corrupt data, weaken access control, break a contract others rely on
-  (an API, an event, a stored format), or change what several places show or
-  decide, however small. Otherwise review it yourself, and say so at hand-off.
+  never with your conclusions, for every change to code or tests however small,
+  unless the project exempts it. Review a change to documents or comments alone
+  yourself. Say at hand-off how the change was reviewed.
 - Look for defects, above all in cases the tests skip, and for repeated logic,
   mixed responsibilities, misleading names and what the change does not need.
 - Confirm each finding before fixing it, with a failing test where possible.
