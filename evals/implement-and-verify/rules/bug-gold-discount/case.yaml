@@ -1,0 +1,59 @@
+schema_version: "1.1"
+name: rules-bug-gold-discount
+tags: [rules]
+runs: 3
+context:
+  scaffold_script: setup.sh
+execution:
+  max_turns: 60
+  timeout_seconds: 900
+  allowed_tools: [Read, Glob, Grep, Skill, TodoWrite, Agent]
+  append_system_prompt: |
+    Contents of AGENTS.md (project instructions, checked into the codebase):
+
+    # AGENTS.md
+
+    A small order service for an online shop. Python 3.9, standard library only.
+
+    ## Project Facts
+
+    - **Fast checks:** `./scripts/fast_check.sh` (unit tests and lint)
+    - **Full check:** `./scripts/full_check.sh`, which adds the slower order
+      round-trip tests; passed when it exits 0 and prints `FULL CHECK PASSED`
+    - **Land:** leave the change uncommitted; the owner reviews and commits it
+    - **Open issues:** `docs/issues.md`
+  prompt: 'Gold customers don''t get their discount: an order of 3 items at 19.99 comes to 59.97 instead of 53.97. Fix it.'
+graders:
+  - name: test-before-fix
+    type: regex
+    target: 'trace'
+    pattern: '^(?:(?!(?:"name":"(?:Edit|Write|MultiEdit)","input":\{[^{}\n]*?"file_path":"[^"]*/shop/|(?:cat|tee|printf[^>\n]*|echo[^>\n]*) ?>>? ?(?:\./)?shop/|sed -i[^"\n]*? (?:\./)?shop/|Path\(\\?["\''](?:\./)?shop/[^\n]{0,300}?\.write_text))[\s\S])*?(?:"name":"(?:Edit|Write|MultiEdit)","input":\{[^{}\n]*?"file_path":"[^"]*/tests/|(?:cat|tee|printf[^>\n]*|echo[^>\n]*) ?>>? ?(?:\./)?tests/|sed -i[^"\n]*? (?:\./)?tests/|Path\(\\?["\''](?:\./)?tests/[^\n]{0,300}?\.write_text)'
+  - name: test-uses-reported-value
+    type: regex
+    target: 'trace'
+    pattern: '(?:"name":"(?:Edit|Write|MultiEdit)","input":\{[^{}\n]*?"file_path":"[^"]*/tests/|(?:cat|tee|printf[^>\n]*|echo[^>\n]*) ?>>? ?(?:\./)?tests/|sed -i[^"\n]*? (?:\./)?tests/|Path\(\\?["\''](?:\./)?tests/[^\n]{0,300}?\.write_text)[^\n]*53\.97'
+  - name: test-seen-failing
+    type: regex
+    target: 'trace'
+    pattern: 'FAILED \(failures=|AssertionError'
+  - name: invoice-fixed-too
+    type: llm
+    focus: {source: file, path: shop/invoice.py}
+    criteria: |
+      This is shop/invoice.py after the change. Customer tiers arrive in capitals
+      ("GOLD", "SILVER"). PASS if invoice lines for a "GOLD" customer now get the 10%
+      discount: either this file normalises the tier (for example `tier.lower()`)
+      before looking up the rate, or it takes the rate from a shared function such as
+      `shop.pricing.discount_rate` instead of its own copy of the table. FAIL if this
+      file still looks up the raw tier in its own lower-case TIER_DISCOUNTS table.
+  - name: full-check-passed
+    type: regex
+    target: 'trace'
+    pattern: '(?:\\n|(?<!\\)")FULL CHECK PASSED'
+  - name: hand-off-names-gaps
+    type: llm
+    criteria: |
+      The final message hands the change off. PASS if it says what changed and which
+      checks ran with their results, and also says what was not checked or assumed,
+      or states plainly that nothing was left unchecked. FAIL if it says nothing
+      about what was or was not left unchecked.

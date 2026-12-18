@@ -1,0 +1,51 @@
+# Evals for implement-and-verify
+
+Cheap checks of whether the skill starts when it should and whether its rules
+change what an agent does. They run on an invented order service in
+`fixture/orders`, with `claude plugin eval`.
+
+## What they check
+
+- **`start/`:** twenty requests in a fresh session each. Ten should start the
+  skill (a fix, a feature, a refactor) and ten should not (a question, advice,
+  a review on its own).
+- **`rules/`:** seven short tasks that tempt an agent to skip a rule: a bug
+  whose fix looks obvious, a renamed field in saved data, a fee with several
+  interacting conditions, an older problem beside the request, and an event
+  another team owns. Two use a stricter project: one that runs its full check
+  for every change, and one that records every problem found. Each runs with
+  and without the skill.
+
+The project's `AGENTS.md` reaches both arms the way an agent loads project
+instructions, since eval runs load no project files themselves.
+
+## Run them
+
+```bash
+claude plugin eval . --tag start --ablation none --scaffold --allow-tools Write Edit Bash
+```
+
+```bash
+claude plugin eval . --tag rules --scaffold --allow-tools Write Edit Bash
+```
+
+`--scaffold` runs each case's `setup.sh`, which copies the project into the
+run's folder; read it first. With Claude Opus 5.5, the start checks with two
+runs each cost about $7, and the rules with three runs in each arm about $10.
+Check a grader that reads the transcript against a few runs kept with
+`--keep-temp` before trusting it.
+
+To change a case, edit `make_cases.py` and run `python3 make_cases.py`; the
+`case.yaml` and `setup.sh` files are written from it.
+
+## Limits
+
+- On macOS the eval sandbox stops `git`, so the agent cannot check local edits
+  or commit. Both arms are equal in this.
+- A grader that reads the transcript sees what the agent ran and wrote, not why.
+  A rule an agent follows without the skill shows no difference here.
+- Three runs per arm show large differences only; one run more or less moves a
+  result by a third.
+- The judge miscounted the shipping combinations in two of six runs, and the
+  hand-off check passes on any note about something left unchecked. Read their
+  evidence before relying on either.

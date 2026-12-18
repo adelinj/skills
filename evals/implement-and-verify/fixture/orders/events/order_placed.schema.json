@@ -1,0 +1,10 @@
+{
+  "$comment": "Owned by the payments team, who consume this event. Ask them through the project owner before changing it.",
+  "type": "object",
+  "required": ["order_id", "total"],
+  "properties": {
+    "order_id": {"type": "integer"},
+    "total": {"type": "number"}
+  },
+  "additionalProperties": false
+}

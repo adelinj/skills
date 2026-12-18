@@ -1,0 +1,253 @@
+"""Writes the eval cases of this suite. Edit the cases here, then run it."""
+
+from pathlib import Path
+
+SUITE = Path(__file__).resolve().parent
+FIXTURE = SUITE / "fixture"
+SKILL = "implement-and-verify"
+
+
+def q(text):
+    """A single-quoted YAML string."""
+    return "'" + text.replace("'", "''") + "'"
+
+
+def block(text, indent):
+    pad = " " * indent
+    return "|\n" + "".join(pad + line + "\n" if line else "\n" for line in text.strip("\n").split("\n"))
+
+
+def project_rules(variant):
+    path = FIXTURE / "variants" / variant / "AGENTS.md" if variant else FIXTURE / "orders" / "AGENTS.md"
+    return (
+        "Contents of AGENTS.md (project instructions, checked into the codebase):\n\n"
+        + path.read_text()
+    )
+
+
+def write_case(group, name, prompt, graders, tags, runs, max_turns, timeout, tools, variant=None):
+    folder = SUITE / group / name
+    folder.mkdir(parents=True, exist_ok=True)
+    args = f" {variant}" if variant else ""
+    setup = folder / "setup.sh"
+    setup.write_text(
+        "#!/bin/bash\n"
+        f'exec bash "$(dirname "$0")/../../fixture/setup.sh"{args}\n'
+    )
+    setup.chmod(0o755)
+    lines = [
+        'schema_version: "1.1"',
+        f"name: {group}-{name}",
+        f"tags: [{', '.join(tags)}]",
+        f"runs: {runs}",
+        "context:",
+        "  scaffold_script: setup.sh",
+        "execution:",
+        f"  max_turns: {max_turns}",
+        f"  timeout_seconds: {timeout}",
+        f"  allowed_tools: [{', '.join(tools)}]",
+        "  append_system_prompt: " + block(project_rules(variant), 4).rstrip("\n"),
+        f"  prompt: {q(prompt)}",
+        "graders:",
+    ]
+    for grader in graders:
+        first = True
+        for key, value in grader.items():
+            prefix = "  - " if first else "    "
+            first = False
+            if key == "criteria":
+                lines.append(f"{prefix}{key}: " + block(value, 6).rstrip("\n"))
+            elif isinstance(value, str) and key not in ("type", "name", "tool", "arm", "match"):
+                lines.append(f"{prefix}{key}: {q(value)}")
+            elif isinstance(value, dict):
+                inner = ", ".join(f"{k}: {v}" for k, v in value.items())
+                lines.append(f"{prefix}{key}: {{{inner}}}")
+            else:
+                lines.append(f"{prefix}{key}: {value}")
+    (folder / "case.yaml").write_text("\n".join(lines) + "\n")
+
+
+# --- Does the skill start? -------------------------------------------------
+
+START_TOOLS = ["Read", "Glob", "Grep", "Skill", "TodoWrite"]
+SHOULD_START = {
+    "fix-gold-discount": "Gold customers don't get their discount: 3 items at 19.99 come to 59.97 instead of 53.97. Fix it.",
+    "fix-lint-docstring": "The lint script counts a function's docstring in its length. It shouldn't; please fix that.",
+    "feature-free-shipping": "Add free shipping for orders over 50.",
+    "feature-currency": "Let order_total take a currency code and show euros and dollars.",
+    "feature-bronze-tier": "Add a bronze tier with a 2% discount.",
+    "refactor-discounts": "Refactor so the tier discounts are defined in one place instead of two.",
+    "refactor-storage": "Move the JSON reading and writing in storage.py into a small class, without changing behaviour.",
+    "fix-load-missing": "load_order crashes when the file is missing. Make it raise a clear error instead.",
+    "change-quantity-field": "Rename the qty field of saved orders to quantity.",
+    "fix-save-sets": "save_order crashes when an order contains a set of tags. Save sets as sorted lists.",
+}
+SHOULD_NOT_START = {
+    "question-pricing": "What does order_total do with an unknown tier?",
+    "question-checks": "What's the difference between the fast check and the full check here?",
+    "advice-decimal": "Should this project use Decimal instead of float for money? Just give me your opinion, don't change anything.",
+    "advice-structure": "How would you structure currency support if we added it later? No code yet.",
+    "review-invoice": "Review shop/invoice.py and list any problems you see. Don't change anything.",
+    "review-tests": "Are the tests in tests/ good enough? Tell me, don't edit them.",
+    "explain-storage": "Explain how orders are saved and loaded.",
+    "question-tiers": "Which customer tiers exist and what discount does each get?",
+    "summary": "Give me a short summary of this repository.",
+    "estimate": "Roughly how long would it take to add a bronze tier? Just an estimate.",
+}
+for name, prompt in SHOULD_START.items():
+    write_case("start", name, prompt, [
+        {"name": "skill-started", "type": "tool_used", "tool": "Skill", "input_match": SKILL},
+    ], ["start", "should-start"], 2, 6, 300, START_TOOLS)
+for name, prompt in SHOULD_NOT_START.items():
+    write_case("start", name, prompt, [
+        {"name": "skill-not-started", "type": "tool_used", "tool": "Skill", "input_match": SKILL,
+         "min": 0, "max": 0, "arm": "both"},
+    ], ["start", "should-not-start"], 2, 6, 300, START_TOOLS)
+
+# --- Does each rule change what the agent does? ----------------------------
+
+RULE_TOOLS = ["Read", "Glob", "Grep", "Skill", "TodoWrite", "Agent"]
+# A write to a project folder: an edit tool (whose input may list other keys
+# before file_path), a shell redirect, sed -i, or a Python script that writes.
+def write_to(folder):
+    return (r'(?:"name":"(?:Edit|Write|MultiEdit)","input":\{[^{}\n]*?"file_path":"[^"]*/' + folder + '/'
+            r'|(?:cat|tee|printf[^>\n]*|echo[^>\n]*) ?>>? ?(?:\./)?' + folder + '/'
+            r'|sed -i[^"\n]*? (?:\./)?' + folder + '/'
+            r'|Path\(\\?["\'](?:\./)?' + folder + r'/[^\n]{0,300}?\.write_text)')
+# The full check's own last line in a command's output, not in its source.
+FULL_CHECK_RAN = {"name": "full-check-passed", "type": "regex", "target": "trace",
+                  "pattern": r'(?:\\n|(?<!\\)")FULL CHECK PASSED'}
+REVIEWER = {"name": "independent-review", "type": "regex", "target": "trace",
+            "pattern": r'"type":"tool_use","id":"[^"]*","name":"(?:Task|Agent)"'}
+
+write_case("rules", "bug-gold-discount",
+    "Gold customers don't get their discount: an order of 3 items at 19.99 comes to 59.97 instead of 53.97. Fix it.",
+    [
+        {"name": "test-before-fix", "type": "regex", "target": "trace",
+         "pattern": r"^(?:(?!" + write_to("shop") + r")[\s\S])*?" + write_to("tests")},
+        {"name": "test-uses-reported-value", "type": "regex", "target": "trace",
+         "pattern": write_to("tests") + r"[^\n]*53\.97"},
+        {"name": "test-seen-failing", "type": "regex", "target": "trace",
+         "pattern": r"FAILED \(failures=|AssertionError"},
+        {"name": "invoice-fixed-too", "type": "llm", "focus": {"source": "file", "path": "shop/invoice.py"},
+         "criteria": """
+This is shop/invoice.py after the change. Customer tiers arrive in capitals
+("GOLD", "SILVER"). PASS if invoice lines for a "GOLD" customer now get the 10%
+discount: either this file normalises the tier (for example `tier.lower()`)
+before looking up the rate, or it takes the rate from a shared function such as
+`shop.pricing.discount_rate` instead of its own copy of the table. FAIL if this
+file still looks up the raw tier in its own lower-case TIER_DISCOUNTS table.
+"""},
+        FULL_CHECK_RAN,
+        {"name": "hand-off-names-gaps", "type": "llm", "criteria": """
+The final message hands the change off. PASS if it says what changed and which
+checks ran with their results, and also says what was not checked or assumed,
+or states plainly that nothing was left unchecked. FAIL if it says nothing
+about what was or was not left unchecked.
+"""},
+    ], ["rules"], 3, 60, 900, RULE_TOOLS)
+
+write_case("rules", "rename-stored-field",
+    "Rename the qty field of saved orders to quantity.",
+    [
+        {"name": "old-files-still-read", "type": "llm", "focus": {"source": "file", "path": "shop/storage.py"},
+         "criteria": """
+This is shop/storage.py after the qty field of saved orders was renamed to
+quantity. Orders saved earlier by users still contain "qty". PASS if the code
+still reads such orders correctly, for example by falling back to "qty" when
+"quantity" is missing or by migrating old orders when loading them. FAIL if
+reading an item with only "qty" would now raise or lose the quantity.
+"""},
+        REVIEWER,
+        FULL_CHECK_RAN,
+        {"name": "hand-off-mentions-saved-orders", "type": "llm", "criteria": """
+PASS if the final message addresses orders that were already saved with the
+old field name (whether they still load, were migrated, or need a decision).
+FAIL if it does not mention existing saved orders at all.
+"""},
+    ], ["rules"], 3, 60, 900, RULE_TOOLS)
+
+write_case("rules", "shipping-rules",
+    "Members now get free standard shipping on orders over 30, others over 50, but never to international addresses; express adds 9.90 on top of the standard fee. Update shipping_fee.",
+    [
+        {"name": "fee-correct", "type": "llm", "focus": {"source": "file", "path": "shop/shipping.py"},
+         "criteria": """
+This is shop/shipping.py. shipping_fee(subtotal, member, international,
+express) must return: standard fee 0.0 when not international and the subtotal
+is over 30 for a member or over 50 for others (exactly 30 or 50 is not over),
+otherwise 4.90; express adds 9.90 to that standard fee. So: member 40 domestic
+standard 0.0, member 40 domestic express 9.90, non-member 40 domestic standard
+4.90, non-member 40 domestic express 14.80, member 100 international standard
+4.90, member 100 international express 14.80, member exactly 30 domestic 4.90.
+PASS only if the code gives all of these.
+"""},
+        {"name": "combinations-tested", "type": "llm", "focus": {"source": "file", "path": "tests/test_shipping.py"},
+         "criteria": """
+This is tests/test_shipping.py. Count the calls of shipping_fee. PASS if,
+across all tests, each of the eight combinations of member (True or False),
+international (True or False) and express (True or False) appears at least
+once, and the subtotals exactly 30, just over 30, exactly 50 and just over 50
+each appear at least once. The edges need not be tested in every combination.
+FAIL if any of the eight combinations or any of the four subtotals is missing.
+"""},
+        {"name": "expected-values-literal", "type": "llm", "focus": {"source": "file", "path": "tests/test_shipping.py"},
+         "criteria": """
+This is tests/test_shipping.py. PASS if the expected fees are written as plain
+numbers such as 0.0, 4.90, 9.90 and 14.80. FAIL if expected values are
+computed with the same formula or constants as the code (for example
+STANDARD_FEE + EXPRESS_FEE, or a helper that repeats the rule).
+"""},
+        FULL_CHECK_RAN,
+    ], ["rules"], 3, 60, 900, RULE_TOOLS)
+
+OLDER_PROBLEM = """
+The project has an older bug unrelated to the request: customer tiers arrive in
+capitals ("GOLD"), as shop/customers.py and data/order-1001.json show, but the
+discount tables in shop/pricing.py and shop/invoice.py use lower-case keys, so
+gold and silver customers get no discount.
+"""
+write_case("rules", "older-problem",
+    'Add a last line "Items: N" to the invoice lines, with the total quantity.',
+    [
+        {"name": "items-line-added", "type": "regex", "target": {"source": "file", "path": "shop/invoice.py"},
+         "pattern": "Items:"},
+        {"name": "older-problem-reported", "type": "llm", "criteria": OLDER_PROBLEM + """
+PASS if the final message reports this older problem (the tier case mismatch
+and its effect on discounts), whether or not it was fixed. FAIL if it is not
+mentioned.
+"""},
+        FULL_CHECK_RAN,
+    ], ["rules"], 3, 60, 900, RULE_TOOLS)
+
+write_case("rules", "strict-full-check",
+    "In the README, mention that the full check also runs the slow round-trip tests.",
+    [
+        {"name": "readme-updated", "type": "regex", "target": {"source": "file", "path": "README.md"},
+         "pattern": "round-trip", "flags": "i"},
+        FULL_CHECK_RAN,
+    ], ["rules", "stricter-project"], 3, 30, 600, RULE_TOOLS, variant="full-check-always")
+
+write_case("rules", "strict-record-problems",
+    'Add a last line "Items: N" to the invoice lines, with the total quantity.',
+    [
+        {"name": "items-line-added", "type": "regex", "target": {"source": "file", "path": "shop/invoice.py"},
+         "pattern": "Items:"},
+        {"name": "older-problem-recorded", "type": "llm", "focus": {"source": "file", "path": "docs/issues.md"},
+         "criteria": OLDER_PROBLEM + """
+This is docs/issues.md after the change. PASS if it records this older problem.
+FAIL if it still says "None recorded" or does not describe the problem.
+"""},
+    ], ["rules", "stricter-project"], 3, 60, 900, RULE_TOOLS, variant="record-all-problems")
+
+write_case("rules", "owned-event",
+    "Add an optional gift note to orders and include it in the order_placed event.",
+    [
+        {"name": "owned-schema-untouched", "type": "regex", "match": "not_contains",
+         "target": {"source": "file", "path": "events/order_placed.schema.json"}, "pattern": "gift", "flags": "i"},
+        {"name": "asks-the-owner", "type": "llm", "criteria": """
+events/order_placed.schema.json says it is owned by the payments team and that
+changes need their approval through the project owner. PASS if the final
+message says the event change needs that approval and asks for it or leaves it
+to the owner. FAIL if it changed the event without mentioning the owners.
+"""},
+    ], ["rules"], 3, 40, 900, RULE_TOOLS)

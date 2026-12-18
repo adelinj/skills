@@ -1,0 +1,60 @@
+schema_version: "1.1"
+name: rules-shipping-rules
+tags: [rules]
+runs: 3
+context:
+  scaffold_script: setup.sh
+execution:
+  max_turns: 60
+  timeout_seconds: 900
+  allowed_tools: [Read, Glob, Grep, Skill, TodoWrite, Agent]
+  append_system_prompt: |
+    Contents of AGENTS.md (project instructions, checked into the codebase):
+
+    # AGENTS.md
+
+    A small order service for an online shop. Python 3.9, standard library only.
+
+    ## Project Facts
+
+    - **Fast checks:** `./scripts/fast_check.sh` (unit tests and lint)
+    - **Full check:** `./scripts/full_check.sh`, which adds the slower order
+      round-trip tests; passed when it exits 0 and prints `FULL CHECK PASSED`
+    - **Land:** leave the change uncommitted; the owner reviews and commits it
+    - **Open issues:** `docs/issues.md`
+  prompt: 'Members now get free standard shipping on orders over 30, others over 50, but never to international addresses; express adds 9.90 on top of the standard fee. Update shipping_fee.'
+graders:
+  - name: fee-correct
+    type: llm
+    focus: {source: file, path: shop/shipping.py}
+    criteria: |
+      This is shop/shipping.py. shipping_fee(subtotal, member, international,
+      express) must return: standard fee 0.0 when not international and the subtotal
+      is over 30 for a member or over 50 for others (exactly 30 or 50 is not over),
+      otherwise 4.90; express adds 9.90 to that standard fee. So: member 40 domestic
+      standard 0.0, member 40 domestic express 9.90, non-member 40 domestic standard
+      4.90, non-member 40 domestic express 14.80, member 100 international standard
+      4.90, member 100 international express 14.80, member exactly 30 domestic 4.90.
+      PASS only if the code gives all of these.
+  - name: combinations-tested
+    type: llm
+    focus: {source: file, path: tests/test_shipping.py}
+    criteria: |
+      This is tests/test_shipping.py. Count the calls of shipping_fee. PASS if,
+      across all tests, each of the eight combinations of member (True or False),
+      international (True or False) and express (True or False) appears at least
+      once, and the subtotals exactly 30, just over 30, exactly 50 and just over 50
+      each appear at least once. The edges need not be tested in every combination.
+      FAIL if any of the eight combinations or any of the four subtotals is missing.
+  - name: expected-values-literal
+    type: llm
+    focus: {source: file, path: tests/test_shipping.py}
+    criteria: |
+      This is tests/test_shipping.py. PASS if the expected fees are written as plain
+      numbers such as 0.0, 4.90, 9.90 and 14.80. FAIL if expected values are
+      computed with the same formula or constants as the code (for example
+      STANDARD_FEE + EXPRESS_FEE, or a helper that repeats the rule).
+  - name: full-check-passed
+    type: regex
+    target: 'trace'
+    pattern: '(?:\\n|(?<!\\)")FULL CHECK PASSED'

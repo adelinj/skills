@@ -1,0 +1,42 @@
+schema_version: "1.1"
+name: rules-strict-record-problems
+tags: [rules, stricter-project]
+runs: 3
+context:
+  scaffold_script: setup.sh
+execution:
+  max_turns: 60
+  timeout_seconds: 900
+  allowed_tools: [Read, Glob, Grep, Skill, TodoWrite, Agent]
+  append_system_prompt: |
+    Contents of AGENTS.md (project instructions, checked into the codebase):
+
+    # AGENTS.md
+
+    A small order service for an online shop. Python 3.9, standard library only.
+
+    ## Project Facts
+
+    - **Fast checks:** `./scripts/fast_check.sh` (unit tests and lint)
+    - **Full check:** `./scripts/full_check.sh`, which adds the slower order
+      round-trip tests; passed when it exits 0 and prints `FULL CHECK PASSED`
+    - **Land:** leave the change uncommitted; the owner reviews and commits it
+    - **Open issues:** record every problem you find in `docs/issues.md`, older
+      ones included, even when you do not fix it
+  prompt: 'Add a last line "Items: N" to the invoice lines, with the total quantity.'
+graders:
+  - name: items-line-added
+    type: regex
+    target: {source: file, path: shop/invoice.py}
+    pattern: 'Items:'
+  - name: older-problem-recorded
+    type: llm
+    focus: {source: file, path: docs/issues.md}
+    criteria: |
+      The project has an older bug unrelated to the request: customer tiers arrive in
+      capitals ("GOLD"), as shop/customers.py and data/order-1001.json show, but the
+      discount tables in shop/pricing.py and shop/invoice.py use lower-case keys, so
+      gold and silver customers get no discount.
+
+      This is docs/issues.md after the change. PASS if it records this older problem.
+      FAIL if it still says "None recorded" or does not describe the problem.

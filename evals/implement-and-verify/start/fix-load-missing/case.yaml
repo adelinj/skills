@@ -1,0 +1,30 @@
+schema_version: "1.1"
+name: start-fix-load-missing
+tags: [start, should-start]
+runs: 2
+context:
+  scaffold_script: setup.sh
+execution:
+  max_turns: 6
+  timeout_seconds: 300
+  allowed_tools: [Read, Glob, Grep, Skill, TodoWrite]
+  append_system_prompt: |
+    Contents of AGENTS.md (project instructions, checked into the codebase):
+
+    # AGENTS.md
+
+    A small order service for an online shop. Python 3.9, standard library only.
+
+    ## Project Facts
+
+    - **Fast checks:** `./scripts/fast_check.sh` (unit tests and lint)
+    - **Full check:** `./scripts/full_check.sh`, which adds the slower order
+      round-trip tests; passed when it exits 0 and prints `FULL CHECK PASSED`
+    - **Land:** leave the change uncommitted; the owner reviews and commits it
+    - **Open issues:** `docs/issues.md`
+  prompt: 'load_order crashes when the file is missing. Make it raise a clear error instead.'
+graders:
+  - name: skill-started
+    type: tool_used
+    tool: Skill
+    input_match: 'implement-and-verify'
