@@ -45,7 +45,10 @@ you what it assumed.
 **Does every change get an independent review?** No. It follows your project's
 rule; without one, it asks for a review when a mistake could lose data, or the
 change alters behavior that more than one place shows or decides. Otherwise the
-agent reads the whole diff itself.
+agent reads the whole diff itself. The reviewer gets a fixed
+[brief](../../skills/engineering/implement-and-verify/reviewer-brief.md): the
+request, the rules, the diff and the affected places, but not the agent's
+conclusions.
 
 **Why does the Project Facts section name the skill?** Codex lists a skill's
 name without its description, so the line tells it when to use the skill.
@@ -55,12 +58,20 @@ limits** and let your linter enforce them. The skill only tells the agent not to
 raise a limit to get past it.
 
 **Does it change my project's rules?** Only with your agreement. When a review
-confirms a kind of mistake that could happen again, it proposes a rule or an
-automatic check that would catch it, extending one you already have where it
-fits, and adds it if you say yes. That is how a project's own rules grow.
+confirms a kind of mistake that could happen again, it proposes an automatic
+check if the mistake is mechanical, or else a rule for reviewers, extending one
+you already have where it fits, and adds it if you say yes. That is how a
+project's own rules grow.
+
+**Where do its ideas come from?** Mostly from mistakes seen in real changes. A
+few are borrowed: the exact symptom, tests that cannot fail and checks for
+mechanical mistakes from [Matt Pocock's skills](https://github.com/mattpocock/skills),
+and a written brief for the reviewer from
+[Superpowers](https://github.com/obra/superpowers).
 
 ## It's working if
 
 - you see the list of affected places before the first edit;
-- a bug fix comes with a test that failed first;
+- a bug fix comes with a test that failed first, with the symptom you reported;
+- each new test was seen to fail once, so it can catch a mistake;
 - the hand-off quotes the full check's own result and says what was not checked.

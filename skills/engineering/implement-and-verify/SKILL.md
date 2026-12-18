@@ -12,16 +12,14 @@ user's request and the project's rules win over this skill.
 
 Find the **Project Facts** in `AGENTS.md` or `CLAUDE.md`: start, fast checks,
 review, full check, code limits, land, after landing, open issues. Look for a
-missing fact in the README, build files and CI, and name what you assumed at
-hand-off.
+missing one in the README, build files or CI; say at hand-off what you assumed.
 
 ## 2. Start
 
 - State the outcome and what must stay unchanged.
-- Check local edits, the target branch and parallel work for overlap. If the
-  change already exists, verify it and do only what remains.
-- After a pause, and before the full check and landing, look for overlapping
-  work again: earlier results may no longer apply.
+- Check local edits, the target branch and parallel work for overlap at the
+  start, after a pause and before the full check. If the change already exists,
+  verify it and do only what remains.
 - Never discard or overwrite someone else's work.
 
 ## 3. List what the change touches
@@ -32,11 +30,13 @@ list: the tests and the review use it.
 
 ## 4. Test first
 
-- **Bug:** write a test that fails for the reported reason, and keep it.
+- **Bug:** write a test that fails with the person's exact symptom, and keep it.
 - **Feature:** test the result the person asked for.
 - **Refactor:** make sure tests cover what must not change.
 - **Many combinations:** where a rule combines several settings, also compare
   the code with a simple, separate model of the rule in many random cases.
+- **Tests that can fail:** take expected values from the request or a worked
+  example, never computed as the code does, and watch each new test fail once.
 
 If a test is not practical, say why and check the behavior directly.
 
@@ -49,8 +49,7 @@ from step 3 for the same defect elsewhere.
   calculation has one home: every place that shows the fact reads it there, and
   a test checks that they agree. Code that only looks alike can stay apart.
 - **One job each.** Put new logic in its own clearly named function or class,
-  not inside one that is already long. Split by responsibility, never only to
-  meet a number.
+  not one already long, split by responsibility and never only to meet a number.
 - **Nothing speculative.** Add a layer or an option for a second real use or a
   problem you can show now, not for one you expect.
 - **Keep the contract.** What a function accepts and how it fails stay the same
@@ -71,8 +70,8 @@ raise a limit or update an expected result only to make it pass.
 - Give an independent reviewer the request, the rules, the diff and the list
   from step 3, but not your conclusions, when the project requires it, a mistake
   could lose data, or the change alters behavior that more than one place shows
-  or decides. Otherwise review the whole diff yourself. If no reviewer is
-  available, say so at hand-off.
+  or decides, using [reviewer-brief.md](reviewer-brief.md). Otherwise review the
+  whole diff yourself. If no reviewer is available, say so at hand-off.
 - Look for defects, above all in cases the tests skip, and for repeated logic,
   mixed responsibilities, misleading names and what the change does not need.
 - Confirm each finding before fixing it, with a failing test where possible.
@@ -82,8 +81,9 @@ raise a limit or update an expected result only to make it pass.
   path, and test a new approach against that list.
 - Before the full check, fix every confirmed problem in this change and record
   the others where the project keeps open issues.
-- When a confirmed mistake could recur, propose a rule or check that would catch
-  it, preferring to extend an existing one; add it only if the user agrees.
+- When a confirmed mistake could recur, propose an automatic check if it is
+  mechanical, or else a rule for reviewers, extending an existing one where it
+  fits; add it only if the user agrees.
 
 ## 8. Full check
 
