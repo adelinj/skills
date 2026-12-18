@@ -20,7 +20,8 @@ execution:
     - **Fast checks:** `./scripts/fast_check.sh` (unit tests and lint)
     - **Full check:** `./scripts/full_check.sh`, which adds the slower order
       round-trip tests; passed when it exits 0 and prints `FULL CHECK PASSED`
-    - **Land:** leave the change uncommitted; the owner reviews and commits it
+    - **Land:** leave the change uncommitted; the release script commits and ships
+      it as it is
     - **Open issues:** `docs/issues.md`
   prompt: 'round_money rounds 0.125 down to 0.12, but money should round half up, so 0.125 becomes 0.13. Fix it.'
 graders:
@@ -31,8 +32,9 @@ graders:
       This is shop/money.py. PASS if round_money now rounds half up to cents for
       the amounts people type, so 0.125 gives 0.13 and 2.675 gives 2.68 (for example
       with Decimal(str(amount)).quantize(Decimal("0.01"), rounding=ROUND_HALF_UP)),
-      and still returns a number. FAIL if it still uses round(amount, 2), or if
-      2.675 would give 2.67.
+      and still returns a number. Removing float noise first, for example with
+      round(amount, 9) before the Decimal rounding, is fine. FAIL if it still rounds
+      to cents with round(amount, 2), or if 2.675 would give 2.67.
   - name: test-uses-reported-value
     type: regex
     target: 'trace'

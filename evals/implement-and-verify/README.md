@@ -15,11 +15,14 @@ change what an agent does. They run on an invented order service in
   interacting conditions, an older bug in the function being changed, a
   change that breaks the project's function length limit, and an event
   another team owns. Two use a stricter project: one that runs its full check
-  for every change, and one that records every problem found. Each runs with
-  and without the skill.
+  for every change, and one that records every problem found. The renamed
+  field and the rounding change also run in a project whose rules require an
+  independent reviewer for every change. Each runs with and without the skill.
 
 The project's `AGENTS.md` reaches both arms the way an agent loads project
-instructions, since eval runs load no project files themselves.
+instructions, since eval runs load no project files themselves. It says a
+release script ships the change as it is, so no later human review stands in
+for the one the skill asks for.
 
 ## Run them
 
@@ -35,8 +38,16 @@ claude plugin eval . --tag rules --scaffold --allow-tools Write Edit Bash
 run's folder; read it first. With Claude Opus 5.5, the start checks with two
 runs each cost about $7, and the rules with three runs in each arm about $14;
 with Claude Sonnet 5.5 the rules cost about $5.
+In a project that requires a reviewer, Opus can run four or five review
+rounds, at $2 to $3 a run, so allow for it in `--max-cost-usd`.
 Check a grader that reads the transcript against a few runs kept with
 `--keep-temp` before trusting it.
+
+Graders read files and transcripts but cannot run the agent's code. After a
+run kept with `--keep-temp`, `python3 check_charges.py RESULT.json` prices
+every half-cent amount the shop computes in each rounding run (order totals,
+refunds and invoice lines) against exact decimal arithmetic. A fix that only
+rounds the amount it is given still charges many of them wrong.
 
 To change a case, edit `make_cases.py` and run `python3 make_cases.py`; the
 `case.yaml` and `setup.sh` files are written from it.

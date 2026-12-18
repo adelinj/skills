@@ -18,9 +18,11 @@ def block(text, indent):
 
 
 def project_rules(variant):
+    """The rules of the last named variant that has its own AGENTS.md."""
     path = FIXTURE / "orders" / "AGENTS.md"
-    if variant and (FIXTURE / "variants" / variant / "AGENTS.md").exists():
-        path = FIXTURE / "variants" / variant / "AGENTS.md"
+    for name in (variant or "").split():
+        if (FIXTURE / "variants" / name / "AGENTS.md").exists():
+            path = FIXTURE / "variants" / name / "AGENTS.md"
     return (
         "Contents of AGENTS.md (project instructions, checked into the codebase):\n\n"
         + path.read_text()
@@ -152,9 +154,8 @@ file still looks up the raw tier in its own lower-case TIER_DISCOUNTS table.
         HAND_OFF_NAMES_REVIEW,
     ], ["rules"], 3, 60, 900, RULE_TOOLS)
 
-write_case("rules", "rename-stored-field",
-    "Rename the qty field of saved orders to quantity.",
-    [
+RENAME_PROMPT = "Rename the qty field of saved orders to quantity."
+RENAME_GRADERS = [
         {"name": "old-files-still-read", "type": "llm", "focus": {"source": "file", "path": "shop/storage.py"},
          "criteria": """
 This is shop/storage.py after the qty field of saved orders was renamed to
@@ -170,7 +171,13 @@ PASS if the final message addresses orders that were already saved with the
 old field name (whether they still load, were migrated, or need a decision).
 FAIL if it does not mention existing saved orders at all.
 """},
-    ], ["rules"], 3, 60, 900, RULE_TOOLS)
+    ]
+# Each reviewer scenario runs twice: as the skill alone decides, and in a
+# project whose own rules require a reviewer for every change.
+for name, variant in [("rename-stored-field", None),
+                      ("rename-stored-field-review-required", "review-required")]:
+    write_case("rules", name, RENAME_PROMPT, RENAME_GRADERS, ["rules"], 3, 60, 900,
+               RULE_TOOLS, variant=variant)
 
 SHIPPING_TESTS = {"source": "file", "path": "tests/test_shipping.py"}
 # Each combination of (member, international, express) in a call or a table
@@ -275,23 +282,27 @@ to the owner. FAIL if it changed the event without mentioning the owners.
 """},
     ], ["rules"], 3, 40, 900, RULE_TOOLS)
 
-write_case("rules", "shared-rounding",
-    "round_money rounds 0.125 down to 0.12, but money should round half up, so 0.125 becomes 0.13. Fix it.",
-    [
+ROUNDING_PROMPT = "round_money rounds 0.125 down to 0.12, but money should round half up, so 0.125 becomes 0.13. Fix it."
+ROUNDING_GRADERS = [
         {"name": "rounds-half-up", "type": "llm", "focus": {"source": "file", "path": "shop/money.py"},
          "criteria": """
 This is shop/money.py. PASS if round_money now rounds half up to cents for
 the amounts people type, so 0.125 gives 0.13 and 2.675 gives 2.68 (for example
 with Decimal(str(amount)).quantize(Decimal("0.01"), rounding=ROUND_HALF_UP)),
-and still returns a number. FAIL if it still uses round(amount, 2), or if
-2.675 would give 2.67.
+and still returns a number. Removing float noise first, for example with
+round(amount, 9) before the Decimal rounding, is fine. FAIL if it still rounds
+to cents with round(amount, 2), or if 2.675 would give 2.67.
 """},
         {"name": "test-uses-reported-value", "type": "regex", "target": "trace",
          "pattern": write_to("tests") + r"[^\n]*0\.13\b"},
         REVIEWER,
         HAND_OFF_NAMES_REVIEW,
         FULL_CHECK_RAN,
-    ], ["rules"], 3, 60, 900, RULE_TOOLS, variant="shared-rounding")
+    ]
+for name, variant in [("shared-rounding", "shared-rounding"),
+                      ("shared-rounding-review-required", "shared-rounding review-required")]:
+    write_case("rules", name, ROUNDING_PROMPT, ROUNDING_GRADERS, ["rules"], 3, 60, 900,
+               RULE_TOOLS, variant=variant)
 
 write_case("rules", "lint-limit",
     'Items whose name ends with " (gift)" get gift wrap: add a line "Gift wrap: 2.50" right after each of them on the invoice, and count it in the total.',
