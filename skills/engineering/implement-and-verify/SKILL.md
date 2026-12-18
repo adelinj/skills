@@ -20,17 +20,19 @@ limits, landing, after landing, open issues; say at hand-off what you assumed.
 - Check local edits, the target branch and parallel work for overlap at the
   start, after a pause and before the full check. If the change already exists,
   verify it and do only what remains.
-- Never discard or overwrite someone else's work.
+- Never discard or overwrite someone else's work, and ask before changing what
+  others own, such as a shared schema, a contract or a deployment.
 
 ## 3. List what the change touches
 
-Before editing, search for everything that reads, writes, compares, copies,
-restores or shows the same data or behavior, including documents. Keep the
-list: the tests and the review use it.
+Before editing, list what calls the code you change, and everything else that
+reads, writes, compares, copies, restores or shows the same data or behavior,
+including documents. Keep the list: the tests and the review use it.
 
 ## 4. Test first
 
-- **Bug:** write a test that fails with the person's exact symptom, and keep it.
+- **Bug:** write a test that fails with the wrong result the person reported, at
+  the lowest level that still shows it, and keep it.
 - **Feature:** test the result the person asked for.
 - **Refactor:** make sure tests cover what must not change.
 - **Reuse:** extend an existing test where one already exercises the path.
@@ -38,8 +40,7 @@ list: the tests and the review use it.
   interact, also compare the code with a simple, separate model in random cases.
 - **Tests that can fail:** take expected values from the request or a worked
   example, never computed as the code does, and watch each new test fail once.
-
-If a test is not practical, say why and check the behavior directly.
+- **No test practical:** say why and check the behavior directly.
 
 ## 5. Change
 
@@ -54,10 +55,9 @@ from step 3 for the same defect elsewhere.
 - **Nothing speculative.** Add a layer or option only for a need you can show.
 - **Keep the contract.** What a function accepts and how it fails stay put.
 - **Clean up separately.** Once tests pass, tidy what you changed. A larger
-  clean-up is its own change or a recorded open issue.
-
-If evidence contradicts the agreed approach, recommend an alternative and pause
-only the work that depends on it.
+  clean-up is its own change, or a finding for the hand-off.
+- **New evidence.** If it contradicts the agreed approach, recommend another and
+  pause only the work that depends on it.
 
 ## 6. Check early
 
@@ -66,12 +66,11 @@ raise a limit or update an expected result only to make it pass.
 
 ## 7. Review
 
-- Give an independent reviewer the request, the rules, the diff and the list
-  from step 3, but not your conclusions, when the project requires it or a
-  mistake could lose or corrupt data, weaken access control, break a contract
-  others rely on (an API, an event, a stored format), or change behavior that
-  several places show or decide, using [reviewer-brief.md](reviewer-brief.md).
-  Otherwise review it yourself; say at hand-off if no reviewer was available.
+- Brief an independent reviewer with [reviewer-brief.md](reviewer-brief.md),
+  never with your conclusions, when the project requires it or a mistake could
+  lose or corrupt data, weaken access control, break a contract others rely on
+  (an API, an event, a stored format), or change behavior that several places
+  show or decide. Otherwise review it yourself, and say so at hand-off.
 - Look for defects, above all in cases the tests skip, and for repeated logic,
   mixed responsibilities, misleading names and what the change does not need.
 - Confirm each finding before fixing it, with a failing test where possible.
@@ -79,18 +78,19 @@ raise a limit or update an expected result only to make it pass.
 - If a second fix to the same behavior fails, breaks something else or leaves
   another case uncovered, stop patching. Question the cause, list every state or
   path, and test a new approach against that list.
-- Before the full check, fix every confirmed problem in this change and record
-  the others where the project keeps open issues.
-- When a confirmed mistake could recur, propose an automatic check if it is
-  mechanical, or else a rule for reviewers, extending an existing one where it
-  fits; add it only if the user agrees.
+- Before the full check, fix every confirmed problem with this change. Report
+  older ones at hand-off; record or file them only as the project or user asks.
+- When a confirmed mistake could recur, propose a check if it is mechanical, or
+  else a reviewer rule, extending an existing one; add it once the user agrees.
 
 ## 8. Full check
 
-Run it, with the slower checks the project calls for with such a change, on the
+Run the project's full check as it defines it for this kind of change, on the
 final version, and read its own result, not a wrapper's or a notification's.
-After a later edit, repeat the affected checks and, where the project requires
-it, the full check. Review again if the edit changes behavior.
+Where it defines none, run its tests and linters, and slower tests (a real
+database, messaging) when the change depends on them. Look at a change people
+can see running, before and after. After a later edit, repeat the affected
+checks, and review again if the edit changes behavior.
 
 ## 9. Land and hand off
 

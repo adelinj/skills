@@ -31,18 +31,25 @@ Project Facts section to copy.
 | Start | Preparing a fresh checkout, and which branch to work from |
 | Fast checks | Finding mistakes early, before the review and the full check |
 | Review | Which changes need an independent reviewer |
-| Full check | The one result that says the change is ready, how to read it, and slower checks for some kinds of change |
-| Owners | Who owns which code, and what the agent must not touch |
+| Full check | What must pass before hand-off for each kind of change, and how to read its result |
+| Owners | Who owns which code, schemas, contracts and deployments, so the agent asks before changing them |
 | Code limits | The length and complexity your tools enforce |
 | Land | How a change gets in, and what only a person may do |
 | After landing | Cleaning up and installing |
-| Open issues | Where a problem it found but did not fix is recorded |
+| Open issues | Whether and where to record a problem the change did not cause; without this, the agent reports it at hand-off |
 
 Where one is missing, the agent tells you at hand-off what it assumed.
 
 ## Common questions
 
-**Does it commit or push?** Only as your project's guidance or you allow.
+**Does it commit, push or file issues?** Only as your project's guidance or you
+allow. It fixes what its own change breaks and reports older problems at
+hand-off.
+
+**Does it always run every test?** It runs your full check as your project
+defines it for that kind of change. Without a definition, it runs the tests and
+linters, and slower tests, such as against a real database, when the change
+depends on them.
 
 **Does every change get an independent review?** No. It follows your project's
 rule; without one, it asks for a review when a mistake could lose or corrupt
@@ -72,7 +79,7 @@ you already have where it fits, and adds it if you say yes. That is how a
 project's own rules grow.
 
 **Where do its ideas come from?** Mostly from mistakes seen in real changes. A
-few are borrowed: the exact symptom, tests that cannot fail and checks for
+few are borrowed: the reported result, tests that cannot fail and checks for
 mechanical mistakes from [Matt Pocock's skills](https://github.com/mattpocock/skills),
 and a written brief for the reviewer from
 [Superpowers](https://github.com/obra/superpowers).
@@ -80,6 +87,8 @@ and a written brief for the reviewer from
 ## It's working if
 
 - you see the list of affected places before the first edit;
-- a bug fix comes with a test that failed first, with the symptom you reported;
+- a bug fix comes with a test that failed first, with the wrong result you
+  reported;
 - each new test was seen to fail once, so it can catch a mistake;
+- a change you can see was looked at running, before and after;
 - the hand-off quotes the full check's own result and says what was not checked.

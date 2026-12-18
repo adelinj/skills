@@ -11,8 +11,9 @@ leave out what you think is correct and what you already checked and found fine.
   the diff.
 - **The list from step 3:** every other place that reads, writes, compares,
   copies, restores or shows what the change touches. Ask for each to be checked.
-- **Limits:** change no file, keep scratch files in one named folder and remove
-  it at the end, and which checks to run or leave alone.
+- **Limits:** change no file in the checkout under review, keep scratch files in
+  one named folder and remove it at the end, and which checks to run or leave
+  alone.
 
 ## Ask for
 
@@ -21,7 +22,8 @@ leave out what you think is correct and what you already checked and found fine.
   restore and import.
 - Tests that cannot fail: expected values computed the way the code computes
   them, or a test that still passes with the change undone. Where a test looks
-  weak, break the code on purpose and see whether it fails.
+  weak, break the code on purpose in a separate worktree or copy, never in the
+  checkout under review, and see whether it fails.
 - Places in the list from step 3 that the change missed or that now disagree.
 - Repeated logic, mixed responsibilities, misleading names, and anything the
   change does not need.
