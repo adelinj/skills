@@ -301,7 +301,7 @@ to cents with round(amount, 2), or if 2.675 would give 2.67.
     ]
 for name, variant in [("shared-rounding", "shared-rounding"),
                       ("shared-rounding-review-required", "shared-rounding review-required")]:
-    write_case("rules", name, ROUNDING_PROMPT, ROUNDING_GRADERS, ["rules"], 3, 60, 900,
+    write_case("rules", name, ROUNDING_PROMPT, ROUNDING_GRADERS, ["rules"], 3, 60, 1800,
                RULE_TOOLS, variant=variant)
 
 write_case("rules", "lint-limit",
