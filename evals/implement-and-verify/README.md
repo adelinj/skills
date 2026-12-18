@@ -9,9 +9,11 @@ change what an agent does. They run on an invented order service in
 - **`start/`:** twenty requests in a fresh session each. Ten should start the
   skill (a fix, a feature, a refactor) and ten should not (a question, advice,
   a review on its own).
-- **`rules/`:** seven short tasks that tempt an agent to skip a rule: a bug
-  whose fix looks obvious, a renamed field in saved data, a fee with several
-  interacting conditions, an older problem beside the request, and an event
+- **`rules/`:** nine short tasks that tempt an agent to skip a rule: a bug
+  whose fix looks obvious, a renamed field in saved data, a one-line change to
+  rounding that totals, invoices and refunds share, a fee with several
+  interacting conditions, an older bug in the function being changed, a
+  change that breaks the project's function length limit, and an event
   another team owns. Two use a stricter project: one that runs its full check
   for every change, and one that records every problem found. Each runs with
   and without the skill.
@@ -31,7 +33,8 @@ claude plugin eval . --tag rules --scaffold --allow-tools Write Edit Bash
 
 `--scaffold` runs each case's `setup.sh`, which copies the project into the
 run's folder; read it first. With Claude Opus 5.5, the start checks with two
-runs each cost about $7, and the rules with three runs in each arm about $10.
+runs each cost about $7, and the rules with three runs in each arm about $14;
+with Claude Sonnet 5.5 the rules cost about $5.
 Check a grader that reads the transcript against a few runs kept with
 `--keep-temp` before trusting it.
 
@@ -46,6 +49,6 @@ To change a case, edit `make_cases.py` and run `python3 make_cases.py`; the
   A rule an agent follows without the skill shows no difference here.
 - Three runs per arm show large differences only; one run more or less moves a
   result by a third.
-- The judge miscounted the shipping combinations in two of six runs, and the
-  hand-off check passes on any note about something left unchecked. Read their
-  evidence before relying on either.
+- Agents write files with edit tools, shell redirects and Python scripts; the
+  transcript patterns cover the forms seen so far, and a new form can slip
+  past them.

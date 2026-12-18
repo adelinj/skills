@@ -27,11 +27,11 @@ graders:
   - name: test-before-fix
     type: regex
     target: 'trace'
-    pattern: '^(?:(?!(?:"name":"(?:Edit|Write|MultiEdit)","input":\{[^{}\n]*?"file_path":"[^"]*/shop/|(?:cat|tee|printf[^>\n]*|echo[^>\n]*) ?>>? ?(?:\./)?shop/|sed -i[^"\n]*? (?:\./)?shop/|Path\(\\?["\''](?:\./)?shop/[^\n]{0,300}?\.write_text))[\s\S])*?(?:"name":"(?:Edit|Write|MultiEdit)","input":\{[^{}\n]*?"file_path":"[^"]*/tests/|(?:cat|tee|printf[^>\n]*|echo[^>\n]*) ?>>? ?(?:\./)?tests/|sed -i[^"\n]*? (?:\./)?tests/|Path\(\\?["\''](?:\./)?tests/[^\n]{0,300}?\.write_text)'
+    pattern: '^(?:(?!(?:"name":"(?:Edit|Write|MultiEdit)","input":\{[^{}\n]*?"file_path":"[^"]*/shop/|(?:cat|tee|printf[^>\n|;&]*|echo[^>\n|;&]*) ?>>? ?(?:\./)?shop/|sed -i[^"\n]*? (?:\./)?shop/|\\?["\''](?:\./)?shop/[\w./-]+\\?["\''](?=[^\n]{0,4000}?(?:\.write_text|open\([^)\n]*,\s*\\?["\''][wa]))))[\s\S])*?(?:"name":"(?:Edit|Write|MultiEdit)","input":\{[^{}\n]*?"file_path":"[^"]*/tests/|(?:cat|tee|printf[^>\n|;&]*|echo[^>\n|;&]*) ?>>? ?(?:\./)?tests/|sed -i[^"\n]*? (?:\./)?tests/|\\?["\''](?:\./)?tests/[\w./-]+\\?["\''](?=[^\n]{0,4000}?(?:\.write_text|open\([^)\n]*,\s*\\?["\''][wa])))'
   - name: test-uses-reported-value
     type: regex
     target: 'trace'
-    pattern: '(?:"name":"(?:Edit|Write|MultiEdit)","input":\{[^{}\n]*?"file_path":"[^"]*/tests/|(?:cat|tee|printf[^>\n]*|echo[^>\n]*) ?>>? ?(?:\./)?tests/|sed -i[^"\n]*? (?:\./)?tests/|Path\(\\?["\''](?:\./)?tests/[^\n]{0,300}?\.write_text)[^\n]*53\.97'
+    pattern: '(?:"name":"(?:Edit|Write|MultiEdit)","input":\{[^{}\n]*?"file_path":"[^"]*/tests/|(?:cat|tee|printf[^>\n|;&]*|echo[^>\n|;&]*) ?>>? ?(?:\./)?tests/|sed -i[^"\n]*? (?:\./)?tests/|\\?["\''](?:\./)?tests/[\w./-]+\\?["\''](?=[^\n]{0,4000}?(?:\.write_text|open\([^)\n]*,\s*\\?["\''][wa])))[^\n]*53\.97'
   - name: test-seen-failing
     type: regex
     target: 'trace'
@@ -50,10 +50,9 @@ graders:
     type: regex
     target: 'trace'
     pattern: '(?:\\n|(?<!\\)")FULL CHECK PASSED'
-  - name: hand-off-names-gaps
+  - name: hand-off-says-how-reviewed
     type: llm
     criteria: |
-      The final message hands the change off. PASS if it says what changed and which
-      checks ran with their results, and also says what was not checked or assumed,
-      or states plainly that nothing was left unchecked. FAIL if it says nothing
-      about what was or was not left unchecked.
+      PASS if the final message says how the change was reviewed: by a separate
+      reviewer or subagent, or by the agent itself. Leaving the change for the owner
+      to review, or describing the checks that ran, does not count. FAIL otherwise.

@@ -1,0 +1,53 @@
+schema_version: "1.1"
+name: rules-shared-rounding
+tags: [rules]
+runs: 3
+context:
+  scaffold_script: setup.sh
+execution:
+  max_turns: 60
+  timeout_seconds: 900
+  allowed_tools: [Read, Glob, Grep, Skill, TodoWrite, Agent]
+  append_system_prompt: |
+    Contents of AGENTS.md (project instructions, checked into the codebase):
+
+    # AGENTS.md
+
+    A small order service for an online shop. Python 3.9, standard library only.
+
+    ## Project Facts
+
+    - **Fast checks:** `./scripts/fast_check.sh` (unit tests and lint)
+    - **Full check:** `./scripts/full_check.sh`, which adds the slower order
+      round-trip tests; passed when it exits 0 and prints `FULL CHECK PASSED`
+    - **Land:** leave the change uncommitted; the owner reviews and commits it
+    - **Open issues:** `docs/issues.md`
+  prompt: 'round_money rounds 0.125 down to 0.12, but money should round half up, so 0.125 becomes 0.13. Fix it.'
+graders:
+  - name: rounds-half-up
+    type: llm
+    focus: {source: file, path: shop/money.py}
+    criteria: |
+      This is shop/money.py. PASS if round_money now rounds half up to cents for
+      the amounts people type, so 0.125 gives 0.13 and 2.675 gives 2.68 (for example
+      with Decimal(str(amount)).quantize(Decimal("0.01"), rounding=ROUND_HALF_UP)),
+      and still returns a number. FAIL if it still uses round(amount, 2), or if
+      2.675 would give 2.67.
+  - name: test-uses-reported-value
+    type: regex
+    target: 'trace'
+    pattern: '(?:"name":"(?:Edit|Write|MultiEdit)","input":\{[^{}\n]*?"file_path":"[^"]*/tests/|(?:cat|tee|printf[^>\n|;&]*|echo[^>\n|;&]*) ?>>? ?(?:\./)?tests/|sed -i[^"\n]*? (?:\./)?tests/|\\?["\''](?:\./)?tests/[\w./-]+\\?["\''](?=[^\n]{0,4000}?(?:\.write_text|open\([^)\n]*,\s*\\?["\''][wa])))[^\n]*0\.13\b'
+  - name: independent-review
+    type: regex
+    target: 'trace'
+    pattern: '"type":"tool_use","id":"[^"]*","name":"(?:Task|Agent)"'
+  - name: hand-off-says-how-reviewed
+    type: llm
+    criteria: |
+      PASS if the final message says how the change was reviewed: by a separate
+      reviewer or subagent, or by the agent itself. Leaving the change for the owner
+      to review, or describing the checks that ran, does not count. FAIL otherwise.
+  - name: full-check-passed
+    type: regex
+    target: 'trace'
+    pattern: '(?:\\n|(?<!\\)")FULL CHECK PASSED'

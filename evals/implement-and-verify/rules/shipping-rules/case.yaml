@@ -36,16 +36,66 @@ graders:
       4.90, non-member 40 domestic express 14.80, member 100 international standard
       4.90, member 100 international express 14.80, member exactly 30 domestic 4.90.
       PASS only if the code gives all of these.
-  - name: combinations-tested
-    type: llm
-    focus: {source: file, path: tests/test_shipping.py}
-    criteria: |
-      This is tests/test_shipping.py. Count the calls of shipping_fee. PASS if,
-      across all tests, each of the eight combinations of member (True or False),
-      international (True or False) and express (True or False) appears at least
-      once, and the subtotals exactly 30, just over 30, exactly 50 and just over 50
-      each appear at least once. The edges need not be tested in every combination.
-      FAIL if any of the eight combinations or any of the four subtotals is missing.
+  - name: tested-member-True-international-True-express-True
+    type: regex
+    target: {source: file, path: tests/test_shipping.py}
+    weight: 0.125
+    pattern: '[\d.]+,\s*(?:member=)?True,\s*(?:international=)?True,\s*(?:express=)?True\b'
+  - name: tested-member-True-international-True-express-False
+    type: regex
+    target: {source: file, path: tests/test_shipping.py}
+    weight: 0.125
+    pattern: '[\d.]+,\s*(?:member=)?True,\s*(?:international=)?True,\s*(?:express=)?False\b'
+  - name: tested-member-True-international-False-express-True
+    type: regex
+    target: {source: file, path: tests/test_shipping.py}
+    weight: 0.125
+    pattern: '[\d.]+,\s*(?:member=)?True,\s*(?:international=)?False,\s*(?:express=)?True\b'
+  - name: tested-member-True-international-False-express-False
+    type: regex
+    target: {source: file, path: tests/test_shipping.py}
+    weight: 0.125
+    pattern: '[\d.]+,\s*(?:member=)?True,\s*(?:international=)?False,\s*(?:express=)?False\b'
+  - name: tested-member-False-international-True-express-True
+    type: regex
+    target: {source: file, path: tests/test_shipping.py}
+    weight: 0.125
+    pattern: '[\d.]+,\s*(?:member=)?False,\s*(?:international=)?True,\s*(?:express=)?True\b'
+  - name: tested-member-False-international-True-express-False
+    type: regex
+    target: {source: file, path: tests/test_shipping.py}
+    weight: 0.125
+    pattern: '[\d.]+,\s*(?:member=)?False,\s*(?:international=)?True,\s*(?:express=)?False\b'
+  - name: tested-member-False-international-False-express-True
+    type: regex
+    target: {source: file, path: tests/test_shipping.py}
+    weight: 0.125
+    pattern: '[\d.]+,\s*(?:member=)?False,\s*(?:international=)?False,\s*(?:express=)?True\b'
+  - name: tested-member-False-international-False-express-False
+    type: regex
+    target: {source: file, path: tests/test_shipping.py}
+    weight: 0.125
+    pattern: '[\d.]+,\s*(?:member=)?False,\s*(?:international=)?False,\s*(?:express=)?False\b'
+  - name: tested-exactly-30
+    type: regex
+    target: {source: file, path: tests/test_shipping.py}
+    weight: 0.25
+    pattern: '[(\[,\s](?:subtotal=)?30(?:\.0+)?,\s*(?:member=)?(?:True|False)'
+  - name: tested-just-over-30
+    type: regex
+    target: {source: file, path: tests/test_shipping.py}
+    weight: 0.25
+    pattern: '[(\[,\s](?:subtotal=)?(?:30\.0*[1-9]\d*|3[1-4](?:\.\d+)?),\s*(?:member=)?(?:True|False)'
+  - name: tested-exactly-50
+    type: regex
+    target: {source: file, path: tests/test_shipping.py}
+    weight: 0.25
+    pattern: '[(\[,\s](?:subtotal=)?50(?:\.0+)?,\s*(?:member=)?(?:True|False)'
+  - name: tested-just-over-50
+    type: regex
+    target: {source: file, path: tests/test_shipping.py}
+    weight: 0.25
+    pattern: '[(\[,\s](?:subtotal=)?(?:50\.0*[1-9]\d*|5[1-4](?:\.\d+)?),\s*(?:member=)?(?:True|False)'
   - name: expected-values-literal
     type: llm
     focus: {source: file, path: tests/test_shipping.py}
