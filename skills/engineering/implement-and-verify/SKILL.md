@@ -1,6 +1,7 @@
 ---
 name: implement-and-verify
 description: Carry a fix, feature or refactor from request to checked hand-off, using the project's own commands and rules. Use when asked to change code or behavior in a repository. Skip for questions, advice and review-only requests.
+metadata: {version: "0.4.5"}
 ---
 
 # Implement and verify a change
@@ -68,9 +69,9 @@ raise a limit or update an expected result only to make it pass.
 ## 7. Review
 
 - Brief an independent reviewer with [reviewer-brief.md](reviewer-brief.md),
-  never with your conclusions, for every change to code or tests however small,
-  unless the project exempts it. Review a change to documents or comments alone
-  yourself. Say at hand-off how the change was reviewed.
+  never with your conclusions, for every change to code, tests or configuration
+  however small, unless the project exempts it. Review a change to documents or
+  comments alone yourself. Say at hand-off how the change was reviewed.
 - Look for defects, above all in cases the tests skip, and for repeated logic,
   mixed responsibilities, misleading names and what the change does not need.
 - Confirm each finding before fixing it, with a failing test where possible.

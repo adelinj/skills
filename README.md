@@ -5,8 +5,8 @@
 **Make the change. Run the checks. Know what remains unverified.**
 
 Code in Check guides your coding agent through a fix, feature or refactor
-using your project's own commands and rules. It adds no commands or process of
-its own: it makes the agent follow your project's, in a fixed order
+using your project's own commands and rules, in a fixed order. Where your rules
+say nothing, it adds a test that fails first and an independent review
 ([how it works](docs/engineering/implement-and-verify.md#what-it-does)).
 
 For Claude Code, Codex and other agents that read
@@ -22,7 +22,7 @@ show. It works without written rules, and better with them.
 It is not for questions, a review on its own, or throwaway scripts, where its
 steps cost more than the mistakes they prevent. Each change takes longer and
 uses more tokens than without it, mostly for the independent review of every
-change to code or tests.
+change to code, tests or configuration.
 
 ## The problem
 
@@ -74,7 +74,8 @@ npx skills@latest add adelinj/skills
 
 The skill reads your project's own guidance, wherever it is. If your `AGENTS.md`
 or `CLAUDE.md` does not say these things yet, a section like this one is the
-quickest way, with your own commands. Leave out what does not apply.
+quickest way, with your own commands. Leave out what does not apply. Codex reads
+`AGENTS.md` but not `CLAUDE.md`, so with Codex put it in `AGENTS.md`.
 
 ```markdown
 ## Project Facts
@@ -83,7 +84,8 @@ Use the `implement-and-verify` skill for a fix, a feature or a refactor.
 
 - **Start:** branch from `main`; run `npm ci` in a fresh checkout
 - **Fast checks:** `npm run lint` and the tests beside the changed file
-- **Review:** independent for changes to payments or stored data
+- **Review:** independent for changes to payments or stored data; the agent
+  reviews other changes itself
 - **Full check:** `npm run verify`; passed when it exits 0; also
   `npm run test:integration` for changes to transactions or events
 - **Owners:** the payments team reviews `src/billing/`
@@ -115,16 +117,17 @@ Requests like these are what it is for:
   test with a one-item order that fails first, fixes the cause, and checks the
   other places that apply discounts.
 - *"Add a CSV export to the invoices list."* It tests the export against the
-  columns the list shows, and asks for an independent review if the export
-  could show invoices to someone who should not see them.
+  columns the list shows, and has an independent reviewer check, among the
+  rest, that it shows no invoice to someone who should not see it.
 - *"Move the tax calculation out of the checkout page into its own module,
   without changing any total."* It makes sure tests cover the totals before
   moving code, and keeps what the calculation accepts and how it fails.
 
 ## Results
 
-How well it works is not measured yet. A controlled comparison with and without
-the skill is planned, and its results will be published here either way.
+How well it works is still being measured. A controlled comparison with and
+without the skill is planned, and its results will be published here either
+way.
 
 ## License
 

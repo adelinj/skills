@@ -15,8 +15,9 @@ change goes through the same steps in a line each.
    feature, and tests that cover what a refactor must not change.
 5. **Change:** fix the cause with the smallest change, reusing what exists.
 6. **Check early:** run the fast checks.
-7. **Review:** call an independent reviewer for every change to code or tests
-   the project does not exempt; review documents and comments alone itself.
+7. **Review:** call an independent reviewer for every change to code, tests or
+   configuration the project does not exempt; review documents and comments
+   alone itself.
 8. **Full check:** run the project's own on the final version, and look at a
    visible change running.
 9. **Land and hand off:** only as the project allows, saying what was not
@@ -64,9 +65,11 @@ defines it for that kind of change. Without a definition, it runs the tests and
 linters, and slower tests, such as against a real database, when the change
 depends on them.
 
-**Does every change get an independent review?** Every change to code or tests
-does, however small, unless your project's rules exempt it. The agent reviews a
-change to documents or comments alone itself. The reviewer gets a fixed
+**Does every change get an independent review?** Every change to code, tests
+or configuration does, however small, unless your project's rules exempt it.
+The agent reviews a change to documents or comments alone itself. An agent
+that cannot brief a reviewer, such as one without subagents, can only review
+the change itself, and the hand-off says how each change was reviewed. The reviewer gets a fixed
 [brief](../../skills/engineering/implement-and-verify/reviewer-brief.md): the
 request, the rules, the diff and the affected places, but not the agent's
 conclusions.
@@ -102,8 +105,8 @@ names it to your project's guidance, as in the
 must pass for each kind of change.
 
 **What if it reviews more than I want?** Say under **Review** which changes
-need one, or which do not. The skill reviews every change to code or tests
-your project does not exempt.
+need one, or which do not. The skill reviews every change to code, tests or
+configuration your project does not exempt.
 
 **What if it asks too many questions?** Write down what it asked about, often
 **Owners** or **Land**, so it can read the answer next time.

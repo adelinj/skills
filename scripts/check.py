@@ -17,7 +17,7 @@ def frontmatter(text):
     return dict(line.split(": ", 1) for line in lines if ": " in line)
 
 
-def skill_problems(skill_file, listed, readme):
+def skill_problems(skill_file, listed, readme, version):
     folder = skill_file.parent
     path = folder.relative_to(ROOT).as_posix()
     text = skill_file.read_text()
@@ -35,15 +35,19 @@ def skill_problems(skill_file, listed, readme):
         "its guide in docs/ is missing": guide.is_file(),
         "README.md does not link it": f"({path}/SKILL.md)" in readme,
         "plugin.json does not list it": f"./{path}" in listed,
+        f"its metadata version is not plugin.json's {version}":
+            re.fullmatch(r'\{version: "' + re.escape(version) + r'"\}', facts.get("metadata", ""))
+            is not None,
     }
     return [f"{path}: {problem}" for problem, passed in checks.items() if not passed]
 
 
 def main():
-    listed = json.loads((ROOT / ".claude-plugin/plugin.json").read_text())["skills"]
+    plugin = json.loads((ROOT / ".claude-plugin/plugin.json").read_text())
+    listed, version = plugin["skills"], plugin["version"]
     readme = (ROOT / "README.md").read_text()
     skills = sorted((ROOT / "skills").glob("*/*/SKILL.md"))
-    problems = [p for skill in skills for p in skill_problems(skill, listed, readme)]
+    problems = [p for skill in skills for p in skill_problems(skill, listed, readme, version)]
     problems += [
         f"plugin.json lists {path}, which has no SKILL.md"
         for path in listed
