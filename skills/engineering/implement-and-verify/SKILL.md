@@ -1,7 +1,7 @@
 ---
 name: implement-and-verify
 description: Carry a fix, feature or refactor from request to checked hand-off, using the project's own commands and rules. Use when asked to change code or behavior in a repository. Skip for questions, advice and review-only requests.
-metadata: {version: "0.4.5"}
+metadata: {version: "0.4.6"}
 ---
 
 # Implement and verify a change
@@ -17,7 +17,7 @@ limits, landing, after landing, open issues; say at hand-off what you assumed.
 
 ## 2. Start
 
-- State the outcome and what must stay unchanged.
+- State the outcome and what must stay unchanged, such as loading saved data.
 - Check local edits, the target branch and parallel work for overlap at the
   start, after a pause and before the full check. If the change already exists,
   verify it and do only what remains.

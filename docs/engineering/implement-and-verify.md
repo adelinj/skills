@@ -8,7 +8,8 @@ It gives the agent an order of work for a fix, a feature or a refactor. A small
 change goes through the same steps in a line each.
 
 1. **Read the project's guidance** for its commands, rules and owners.
-2. **Start:** state the outcome, and check for work that overlaps.
+2. **Start:** state the outcome and what must stay unchanged, such as loading
+   saved data, and check for work that overlaps.
 3. **List what the change touches:** its callers and everything that reads,
    writes or shows the same data or behavior.
 4. **Test first:** a failing test for a bug, the asked-for result for a
