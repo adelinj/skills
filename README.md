@@ -110,6 +110,9 @@ A Gradle project names its tasks the same way, such as `./gradlew test` and
 
 Then ask for a change as you always do. The agent picks the skill up by itself.
 
+When several agents work in your repository, or one works in it for days,
+[Working rules](docs/working-rules.md) has more facts and rules to copy.
+
 ## Examples
 
 Requests like these are what it is for:

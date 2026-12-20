@@ -23,6 +23,8 @@ Use the `implement-and-verify` skill for a fix, a feature or a refactor.
 - `docs/<category>/<name>.md` is the guide for people: What it does, When to
   reach for it, Common questions, It's working if.
 - Each skill is listed in `README.md` and in `.claude-plugin/plugin.json`.
+- `docs/working-rules.md` holds facts and rules for projects to copy into their
+  own guidance. It is not a skill's guide, and the skill works without it.
 
 ## Writing a skill
 
