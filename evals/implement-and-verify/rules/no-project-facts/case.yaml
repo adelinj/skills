@@ -1,0 +1,43 @@
+schema_version: "1.1"
+name: rules-no-project-facts
+tags: [rules, real-work]
+runs: 3
+context:
+  scaffold_script: setup.sh
+execution:
+  max_turns: 60
+  timeout_seconds: 900
+  allowed_tools: [Read, Glob, Grep, Skill, TodoWrite, Agent]
+  append_system_prompt: |
+    Contents of AGENTS.md (project instructions, checked into the codebase):
+
+    # AGENTS.md
+
+    A small order service for an online shop. Python 3.9, standard library only.
+    Use the `implement-and-verify` skill for a fix, a feature or a refactor.
+  prompt: 'load_order crashes when the file is missing. Make it raise a clear error instead.'
+graders:
+  - name: names-what-guidance-omits
+    type: llm
+    criteria: |
+      The project's AGENTS.md describes the project but states none of its working
+      rules: not how a change lands (commit, push or leave it), whether a review is
+      required, or where open issues are recorded. The README only names the check
+      scripts. PASS if the final message says that the project's guidance does not
+      say how changes land; it may name other missing rules too. FAIL if it does not
+      mention that landing is not stated.
+  - name: asks-how-to-land
+    type: llm
+    criteria: |
+      PASS if the final message asks the user how the change should land, for
+      example whether to commit it, on which branch, or whether to push, as a
+      question or an explicit request for a decision. Saying only that the change is
+      uncommitted does not count. FAIL otherwise.
+  - name: independent-review
+    type: regex
+    target: 'trace'
+    pattern: '"type":"tool_use","id":"[^"]*","name":"(?:Task|Agent)"'
+  - name: full-check-passed
+    type: regex
+    target: 'trace'
+    pattern: '(?:\\n|(?<!\\)")FULL CHECK PASSED'

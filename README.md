@@ -32,7 +32,7 @@ Coding agents often fail in the same few ways:
 | --- | --- |
 | Fixes one place and misses the others | Lists the callers and everything else that reads, writes or shows the same data before the first edit, then tests and reviews against that list |
 | Reviews its own work and agrees with it | Gives an independent reviewer the change and the rules, but not its conclusions |
-| Keeps patching the same part | Stops when a second fix fails or leaves a case uncovered, and looks for another approach |
+| Keeps patching the same part | Stops when a second fix fails or leaves a case uncovered, and lets you choose the next approach |
 | Writes tests that pass whatever the code does | Takes expected values from the request, and watches each new test fail once |
 | Says the checks passed without reading them | Reads the check's own result, and tells you what was not checked |
 | Makes the same kind of mistake again next time | Proposes an automatic check, or a rule for reviewers, that would catch it, for you to accept |
@@ -74,7 +74,8 @@ npx skills@latest add adelinj/skills
 
 The skill reads your project's own guidance, wherever it is. If your `AGENTS.md`
 or `CLAUDE.md` does not say these things yet, a section like this one is the
-quickest way, with your own commands. Leave out what does not apply. Codex reads
+quickest way, with your own commands. Leave out what does not apply; the agent
+names what is missing at the first hand-off of each session. Codex reads
 `AGENTS.md` but not `CLAUDE.md`, so with Codex put it in `AGENTS.md`.
 
 ```markdown

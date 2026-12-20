@@ -3,6 +3,11 @@
 What to give an independent reviewer in step 7. Send facts, never conclusions:
 leave out what you think is correct and what you already checked and found fine.
 
+Start a new reviewer for each change you land or hand off, with none of your
+conversation. A fork of your session carries your conclusions, and a reviewer
+kept from an earlier change carries its own verdicts on that one. Only fixes to
+its own findings go back to the same reviewer.
+
 ## Send
 
 - **The request** in the person's words, and what must stay unchanged.
@@ -34,4 +39,5 @@ leave out what you think is correct and what you already checked and found fine.
 ## After the report
 
 Confirm each finding before fixing it. Send a fix that changes more than its
-finding back to the same reviewer, with only the new diff.
+finding back to the same reviewer, with only the new diff; the next change gets
+a new reviewer.

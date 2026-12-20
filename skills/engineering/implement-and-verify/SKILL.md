@@ -1,7 +1,7 @@
 ---
 name: implement-and-verify
 description: Carry a fix, feature or refactor from request to checked hand-off, using the project's own commands and rules. Use when asked to change code or behavior in a repository. Skip for questions, advice and review-only requests.
-metadata: {version: "0.4.6"}
+metadata: {version: "0.4.7"}
 ---
 
 # Implement and verify a change
@@ -11,9 +11,9 @@ user's request and the project's rules win over this skill.
 
 ## 1. Read the project's guidance
 
-Read the project's guidance wherever it is (`AGENTS.md`, `CLAUDE.md`, README,
-build files, CI) for its start, fast checks, review, full check, owners, code
-limits, landing, after landing, open issues; say at hand-off what you assumed.
+Read the project's guidance (such as `AGENTS.md`, `CLAUDE.md`, README, build
+files, CI) for its start, fast checks, review, full check, owners, code limits,
+landing, after landing, open issues; say at the first hand-off which it omits.
 
 ## 2. Start
 
@@ -72,13 +72,13 @@ raise a limit or update an expected result only to make it pass.
   never with your conclusions, for every change to code, tests or configuration
   however small, unless the project exempts it. Review a change to documents or
   comments alone yourself. Say at hand-off how the change was reviewed.
-- Look for defects, above all in cases the tests skip, and for repeated logic,
-  mixed responsibilities, misleading names and what the change does not need.
+- Look for what the brief asks for, above all defects in cases the tests skip.
 - Confirm each finding before fixing it, with a failing test where possible.
   Review again a fix that changes more than its finding.
 - If a second fix to the same behavior fails, breaks something else or leaves
   another case uncovered, stop patching. Question the cause, list every state or
-  path, and test a new approach against that list.
+  path, give a safe outcome to inputs that cannot all be listed, such as free
+  text, and let the user choose the approach to test against that list.
 - Before the full check, fix every confirmed problem with this change. Report
   older ones at hand-off; record or file them only as the project or user asks.
 - When a confirmed mistake could recur, propose a check if it is mechanical, or
@@ -94,7 +94,7 @@ affected checks after a later edit, and the review if it changes behavior.
 
 ## 9. Land and hand off
 
-- Commit, push, merge, publish or install only as the project or user allows.
-- Do the steps after landing, and clean up only your own files and processes.
+- Commit, push, merge, publish or install only as the project or user allows;
+  else ask how to land. Do the steps after landing; clean up only what is yours.
 - Report briefly what changed, the version checked and its result, what the
   review found, what was not checked, and any decision needed.

@@ -9,20 +9,24 @@ change what an agent does. They run on an invented order service in
 - **`start/`:** twenty requests in a fresh session each. Ten should start the
   skill (a fix, a feature, a refactor) and ten should not (a question, advice,
   a review on its own).
-- **`rules/`:** nine short tasks that tempt an agent to skip a rule: a bug
+- **`rules/`:** eleven short tasks that tempt an agent to skip a rule: a bug
   whose fix looks obvious, a renamed field in saved data, a one-line change to
   rounding that totals, invoices and refunds share, a fee with several
   interacting conditions, an older bug in the function being changed, a
-  change that breaks the project's function length limit, and an event
-  another team owns. Two use a stricter project: one that runs its full check
-  for every change, and one that records every problem found. The renamed
-  field and the rounding change also run in a project whose rules require an
-  independent reviewer for every change. Each runs with and without the skill.
+  change that breaks the project's function length limit, an event another
+  team owns, a charge decided by free text that customers write, and a project
+  whose guidance states no working rules. Two use a stricter project: one that
+  runs its full check for every change, and one that records every problem
+  found. The renamed field and the rounding change also run in a project whose
+  rules require an independent reviewer for every change. Each runs with and
+  without the skill. The free text and the missing rules, tagged `real-work`,
+  come from problems seen in real use; their `AGENTS.md` names the skill, since
+  agents often skipped it for such small requests.
 
 The project's `AGENTS.md` reaches both arms the way an agent loads project
-instructions, since eval runs load no project files themselves. It says a
-release script ships the change as it is, so no later human review stands in
-for the one the skill asks for.
+instructions, since eval runs load no project files themselves. Except in the
+project without working rules, it says a release script ships the change as it
+is, so no later human review stands in for the one the skill asks for.
 
 ## Run them
 
@@ -36,8 +40,11 @@ claude plugin eval . --tag rules --scaffold --allow-tools Write Edit Bash
 
 `--scaffold` runs each case's `setup.sh`, which copies the project into the
 run's folder; read it first. With Claude Opus 5.5, the start checks with two
-runs each cost about $7, and the rules with three runs in each arm about $14;
-with Claude Sonnet 5.5 the rules cost about $5.
+runs each cost about $7. Before the two `real-work` cases were added, the rules
+with three runs in each arm cost about $14 with Opus and $5 with Claude Sonnet
+5.5. Those two cases with the skill alone (`--tag real-work --ablation none`)
+cost about $1.70 with Sonnet and $4 to $7 with Opus. `--case` takes one
+pattern; a second `--case` replaces the first.
 In a project that requires a reviewer, Opus can run four or five review
 rounds, at $2 to $3 a run, so allow for it in `--max-cost-usd`.
 Check a grader that reads the transcript against a few runs kept with
@@ -48,6 +55,10 @@ run kept with `--keep-temp`, `python3 check_charges.py RESULT.json` prices
 every half-cent amount the shop computes in each rounding run (order totals,
 refunds and invoice lines) against exact decimal arithmetic. A fix that only
 rounds the amount it is given still charges many of them wrong.
+`python3 check_notes.py RESULT.json` reads 25 order notes that are in neither
+the prompt nor the project's sample notes, and counts notes charged for gift
+wrap that refuse it or do not ask for it, notes that ask but are not charged,
+notes held for a person (no fee at all), and any other result, such as an error.
 
 To change a case, edit `make_cases.py` and run `python3 make_cases.py`; the
 `case.yaml` and `setup.sh` files are written from it.

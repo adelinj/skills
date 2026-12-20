@@ -54,39 +54,68 @@ def reviewer_calls(trace):
     return calls
 
 
-def final_shop(run_folder):
-    """The shop/ folder the run left, inside the kept run's sealed folder."""
+def final_shop(run_folder, module):
+    """The shop/ folder the run's own project left, inside the kept run's sealed folder.
+
+    Outside sealed/home/cwd, only a single shop/ folder is trusted: with several,
+    such as a reviewer's copy, it returns why none was chosen.
+    """
     os.chmod(run_folder, 0o700)
     sealed = run_folder / "sealed"
     if sealed.exists():
         os.chmod(sealed, 0o700)
-    found = sorted(run_folder.glob("sealed/**/shop/money.py"))
+    project = sealed / "home" / "cwd" / "shop"
+    if (project / module).exists():
+        return project
+    found = sorted(run_folder.glob(f"sealed/**/shop/{module}"))
+    if len(found) > 1:
+        return f"several shop/ folders with {module}, none in home/cwd"
     return found[0].parent if found else None
+
+
+def kept_shops(paths, case_part, module, scratch):
+    """Yields a label, the trace and a copy of the final shop/ folder of every kept run.
+
+    The copy sits in its own project folder, which the probe runs in, so code that
+    reads or writes relative paths cannot touch the kept run or this checkout.
+    """
+    for path in paths:
+        for case in json.load(open(path))["cases"]:
+            if case_part not in case["name"]:
+                continue
+            for arm, runs in case["arms"].items():
+                for number, run in enumerate(runs or []):
+                    trace = Path(run["tracePath"])
+                    shop = final_shop(trace.parent.parent, module) if trace.exists() else None
+                    label = f"{case['name']} {arm} #{number}"
+                    if shop is None or isinstance(shop, str):
+                        print(f"{label}: {shop or 'run folder not kept'}")
+                        continue
+                    copy = Path(scratch) / "project"
+                    shutil.rmtree(copy, ignore_errors=True)
+                    shutil.copytree(shop, copy / "shop")
+                    yield label, trace, copy
+
+
+def run_probe(script, copy, *args):
+    """Runs a probe script on a copied project; returns its output or an error line."""
+    try:
+        result = subprocess.run([sys.executable, "-I", str(script), str(copy), *args],
+                                capture_output=True, text=True, timeout=120, cwd=copy)
+    except subprocess.TimeoutExpired:
+        return None, "error: timed out after 120 s"
+    if result.returncode:
+        return None, "error: " + result.stderr.strip()[-160:]
+    return result.stdout.strip(), None
 
 
 def main(paths):
     with tempfile.TemporaryDirectory() as scratch:
         check = Path(scratch) / "prices.py"
         check.write_text(PRICES)
-        for path in paths:
-            for case in json.load(open(path))["cases"]:
-                if "shared-rounding" not in case["name"]:
-                    continue
-                for arm, runs in case["arms"].items():
-                    for number, run in enumerate(runs or []):
-                        trace = Path(run["tracePath"])
-                        shop = final_shop(trace.parent.parent) if trace.exists() else None
-                        label = f"{case['name']} {arm} #{number}"
-                        if shop is None:
-                            print(f"{label}: run folder not kept")
-                            continue
-                        copy = Path(scratch) / "project"
-                        shutil.rmtree(copy, ignore_errors=True)
-                        shutil.copytree(shop, copy / "shop")
-                        result = subprocess.run([sys.executable, "-I", str(check), str(copy)],
-                                                capture_output=True, text=True, timeout=120)
-                        outcome = result.stdout.strip() or "error: " + result.stderr.strip()[-120:]
-                        print(f"{label}: reviewers {reviewer_calls(trace)}, wrong of all {outcome}")
+        for label, trace, copy in kept_shops(paths, "shared-rounding", "money.py", scratch):
+            output, error = run_probe(check, copy)
+            print(f"{label}: reviewers {reviewer_calls(trace)}, wrong of all {output or error}")
 
 
 if __name__ == "__main__":

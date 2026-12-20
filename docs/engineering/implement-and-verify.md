@@ -7,7 +7,8 @@
 It gives the agent an order of work for a fix, a feature or a refactor. A small
 change goes through the same steps in a line each.
 
-1. **Read the project's guidance** for its commands, rules and owners.
+1. **Read the project's guidance** for its commands, rules and owners, and
+   say at its first hand-off which of them it leaves out.
 2. **Start:** state the outcome and what must stay unchanged, such as loading
    saved data, and check for work that overlaps.
 3. **List what the change touches:** its callers and everything that reads,
@@ -16,13 +17,14 @@ change goes through the same steps in a line each.
    feature, and tests that cover what a refactor must not change.
 5. **Change:** fix the cause with the smallest change, reusing what exists.
 6. **Check early:** run the fast checks.
-7. **Review:** call an independent reviewer for every change to code, tests or
-   configuration the project does not exempt; review documents and comments
-   alone itself.
+7. **Review:** call a new, independent reviewer for every change to code, tests
+   or configuration the project does not exempt; review documents and comments
+   alone itself. When a second fix to the same behavior fails, stop patching and
+   let you choose the next approach.
 8. **Full check:** run the project's own on the final version, and look at a
    visible change running.
-9. **Land and hand off:** only as the project allows, saying what was not
-   checked.
+9. **Land and hand off:** only as the project allows, or ask you how,
+   saying what was not checked.
 
 The skill holds no commands. It reads them from the project.
 
@@ -53,13 +55,21 @@ Project Facts section to copy.
 | After landing | Cleaning up and installing |
 | Open issues | Whether and where to record a problem the change did not cause; without this, the agent reports it at hand-off |
 
-Where one is missing, the agent tells you at hand-off what it assumed.
+Where one is missing, the agent names it at its first hand-off. Without
+**Land**, it leaves the change unlanded and asks how to land it.
 
 ## Common questions
 
 **Does it commit, push or file issues?** Only as your project's guidance or you
-allow. It fixes what its own change breaks and reports older problems at
+allow; when neither says, it leaves the change unlanded and asks how to land
+it. It fixes what its own change breaks and reports older problems at
 hand-off.
+
+**What if another agent works in the same checkout?** Give each agent its own
+worktree where your project allows. Otherwise say under **Start**, or in your
+request, that each agent keeps a diff of only its own edits for its review and
+its commit. The skill itself checks local edits for overlap and never discards
+or overwrites the other's work, but its diff can then hold both agents' edits.
 
 **Does it always run every test?** It runs your full check as your project
 defines it for that kind of change. Without a definition, it runs the tests and
@@ -70,10 +80,18 @@ depends on them.
 or configuration does, however small, unless your project's rules exempt it.
 The agent reviews a change to documents or comments alone itself. An agent
 that cannot brief a reviewer, such as one without subagents, can only review
-the change itself, and the hand-off says how each change was reviewed. The reviewer gets a fixed
+the change itself, and the hand-off says how each change was reviewed. Each
+change gets a new reviewer with a fixed
 [brief](../../skills/engineering/implement-and-verify/reviewer-brief.md): the
 request, the rules, the diff and the affected places, but not the agent's
-conclusions.
+conclusions. A fork of the agent's own session would carry them, and a reviewer
+kept from an earlier change would carry its own verdicts on it.
+
+**What if each fix breaks another case?** After a second fix to the same
+behavior fails, the agent stops patching, looks for the cause and lists every
+case. Where the cases cannot all be listed, as with free text people write, it
+gives the rest a safe outcome, such as leaving them to a person, and lets you
+choose the next approach rather than redesigning on its own.
 
 **Why name the skill in a Project Facts section?** Codex lists a skill's
 name without its description, so the line tells it when to use the skill.
@@ -125,4 +143,9 @@ and a written brief for the reviewer from
   reported;
 - each new test was seen to fail once, so it can catch a mistake;
 - a change you can see was looked at running, before and after;
-- the hand-off quotes the full check's own result and says what was not checked.
+- the hand-off quotes the full check's own result when it ran, and says what was
+  not checked;
+- the first hand-off names the rules your guidance leaves out, and the agent
+  asks how to land when nothing says;
+- after a second fix to the same behavior fails, you get a choice of approach,
+  not a third patch.
