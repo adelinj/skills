@@ -25,7 +25,7 @@ brackets.
   and include the other worktrees (`git worktree list`). Re-read this file
   before a task if it changed since your session began, since other sessions
   change it. In a new worktree, run `<setup command>` first.
-- **Land:** <one of the two below>
+- **Land:** <one of the three below>
 - **After landing:** remove your worktree by name with `git worktree remove`
   once its branch has landed and it holds no uncommitted work. Check
   `git status --ignored` in it first, since removing it deletes its ignored
@@ -54,15 +54,26 @@ Or straight onto `main`, when no person merges:
   full check, push, then fast-forward the main checkout (`git pull --ff-only`).
 ```
 
-Where a person pushes, end it at the commit: "commit on `main`; push only when
-asked."
+Or onto `main` without pushing, where a person pushes:
+
+```markdown
+- **Land:** commit on `main`; push only when asked.
+```
 
 When a heavy full check slows the machine down with several agents at once,
-add to **Other sessions**: "Only one full check runs at a time; a second one
-waits." The check itself then needs a lock that makes it wait.
+add this to **Other sessions**, and give the check a lock that makes a second
+one wait:
 
-To see how often the skill is used, add to **Land**: "The commit message ends
-with the trailer `Skill: implement-and-verify <version>`, or `Skill: none`."
+```markdown
+Only one full check runs at a time; a second one waits.
+```
+
+To see how often the skill is used, add this to **Land**:
+
+```markdown
+The commit message ends with the trailer
+`Skill: implement-and-verify <version>`, or `Skill: none`.
+```
 
 When agents in the same checkout cannot each have a worktree, see
 [What if another agent works in the same checkout?](engineering/implement-and-verify.md#common-questions)
@@ -90,8 +101,8 @@ When agents in the same checkout cannot each have a worktree, see
 - After agreement, put the rule in one place: this file for what every change
   needs, <a linked guide> for detail. Add a check when the rule can be tested,
   and date it: "(agreed 3 March 2026)".
-- Keep this file under 24 KB, checked by a test. By default Codex reads at most
-  32 KiB of `AGENTS.md` files, all of them together, and drops the rest
+- Keep this file within 24 KiB, checked by a test. By default Codex reads at
+  most 32 KiB of `AGENTS.md` files, all of them together, and drops the rest
   without saying so.
 
 ## Documents
@@ -100,3 +111,27 @@ When agents in the same checkout cannot each have a worktree, see
   others link to. How the contract came about belongs in the commit message; a
   dated reason for a rule stays.
 ```
+
+## Adding a rule to this page
+
+A rule joins this page when it passes four tests:
+
+- **General:** it holds beyond the project it came from, written without that
+  project's product, language, framework or machine.
+- **Not covered:** neither the skill, its reviewer brief nor this page says it
+  already. Extending a line here beats adding one.
+- **Earned:** it came from a mistake seen in real work. The commit that adds it
+  here names the mistake, in general terms, and when the rule was agreed.
+- **Transfers:** a second project needs it or has adopted it. This
+  repository's owner can waive this test for a rule that is plainly general.
+
+A project whose rules feed this page marks such a rule when it agrees it: a
+"Shared rule candidate:" line where it keeps open issues, with the rule's
+general wording, the date and the mistake behind it, so it can be found later.
+That step belongs in the project's own rules rather than in the rules to copy,
+since only a project that feeds this page needs it.
+
+The text to copy, every fenced block on this page, stays within 4 KiB, which
+`scripts/check.py` checks. Past that, a new rule replaces or merges with one
+already here. A rule leaves when the projects using it drop it, or when the
+skill comes to cover it.

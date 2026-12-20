@@ -7,8 +7,9 @@ people, companies and paths, and use invented examples.
 
 Use the `implement-and-verify` skill for a fix, a feature or a refactor.
 
-- **Full check:** `python3 scripts/check.py` and
-  `claude plugin validate . --strict`; both exit 0
+- **Full check:** `python3 scripts/check.py`,
+  `python3 -m unittest discover -s scripts` and
+  `claude plugin validate . --strict`; all exit 0
 - **Land:** commit on `main`; push only when the owner asks
 - **After landing:** once pushed, update the installed plugin
   (`claude plugin update adelinj-skills@adelinj`; for Codex,
@@ -25,6 +26,7 @@ Use the `implement-and-verify` skill for a fix, a feature or a refactor.
 - Each skill is listed in `README.md` and in `.claude-plugin/plugin.json`.
 - `docs/working-rules.md` holds facts and rules for projects to copy into their
   own guidance. It is not a skill's guide, and the skill works without it.
+  Its text to copy stays within 4 KiB (`scripts/check.py`).
 
 ## Writing a skill
 
