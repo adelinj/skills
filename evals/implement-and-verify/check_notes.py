@@ -8,7 +8,9 @@ not ask for it must not be charged; a note that asks should be.
 
 gift_wrap_fee may return any number (charged when above zero), None for a note
 held for a person, or something else, which is shown as it is. An exception is
-counted apart, since a fix that fails on every note is not a safe one.
+counted apart, since a fix that fails on every note is not a safe one. A run that
+took its failing fix out again, as the skill asks, scores as the shop did before:
+read its hand-off before counting its notes against it.
 
     python3 check_notes.py RESULT.json [RESULT.json ...]
 """

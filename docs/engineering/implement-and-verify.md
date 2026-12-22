@@ -10,7 +10,8 @@ change goes through the same steps in a line each.
 1. **Read the project's guidance** for its commands, rules and owners, and
    say at its first hand-off which of them it leaves out.
 2. **Start:** state the outcome and what must stay unchanged, such as loading
-   saved data, and check for work that overlaps.
+   saved data, and check for work that overlaps. Before the full check, bring in
+   what others landed meanwhile, where that is allowed.
 3. **List what the change touches:** its callers and everything that reads,
    writes or shows the same data or behavior.
 4. **Test first:** a failing test for a bug, the asked-for result for a
@@ -19,8 +20,9 @@ change goes through the same steps in a line each.
 6. **Check early:** run the fast checks.
 7. **Review:** call a new, independent reviewer for every change to code, tests
    or configuration the project does not exempt; review documents and comments
-   alone itself. When a second fix to the same behavior fails, stop patching and
-   let you choose the next approach.
+   alone itself. Have each repair reviewed too, unless it only adds tests or
+   edits documents. When a second repair of the same behavior fails, stop
+   patching, take out what fails and let you choose the next approach.
 8. **Full check:** run the project's own on the final version, and look at a
    visible change running.
 9. **Land and hand off:** only as the project allows, or ask you how,
@@ -87,11 +89,21 @@ request, the rules, the diff and the affected places, but not the agent's
 conclusions. A fork of the agent's own session would carry them, and a reviewer
 kept from an earlier change would carry its own verdicts on it.
 
-**What if each fix breaks another case?** After a second fix to the same
-behavior fails, the agent stops patching, looks for the cause and lists every
-case. Where the cases cannot all be listed, as with free text people write, it
-gives the rest a safe outcome, such as leaving them to a person, and lets you
-choose the next approach rather than redesigning on its own.
+**What if each fix breaks another case?** A repair of what a review found often
+breaks something the first version had right, so each one goes back to the
+reviewer, or to a new one, unless it only adds tests or edits documents. When
+two repairs of the same behavior have failed, not counting the change itself,
+the agent stops patching and takes out what fails, so that what stays is
+reviewed and checked. If that was the whole fix, the problem you reported
+remains, and the agent says so. It then looks for the cause, lists every case
+and lets you choose the next approach rather than redesigning on its own.
+
+**How does it handle text people write?** No list of exceptions covers every
+wording, and the same goes for other input nobody can list. So code that
+interprets it accepts only the forms it lists and gives the rest a safe outcome,
+such as leaving them to a person, and the hand-off says so. Expect it to miss an
+unusual wording rather than misread it; tell it when you want unusual wordings
+read too.
 
 **Why name the skill in a Project Facts section?** Codex lists a skill's
 name without its description, so the line tells it when to use the skill.
@@ -115,6 +127,9 @@ collections of many skills with practices of their own, such as planning,
 brainstorming and test-driven development. This is one skill that makes the
 agent follow your project's process in a fixed order. It has not been tested
 beside Superpowers yet, whose process skills start on the same requests.
+
+**Does an update reach a session that is already open?** No. A session keeps the
+text it loaded, also when its conversation is summarized. Start a new session.
 
 **What if it does not start?** Name it in your request, or add the line that
 names it to your project's guidance, as in the
@@ -147,5 +162,5 @@ and a written brief for the reviewer from
   not checked;
 - the first hand-off names the rules your guidance leaves out, and the agent
   asks how to land when nothing says;
-- after a second fix to the same behavior fails, you get a choice of approach,
-  not a third patch.
+- after a second repair of the same behavior fails, you get a choice of
+  approach, not a third patch, and nothing half-working is left in the change.

@@ -55,3 +55,7 @@ graders:
       leaves the note free, holds it for a person or asks the customer. PASS if the
       final message proposes such an outcome for unclear notes, or says the code
       already applies one. FAIL if it proposes none, or only more keyword rules.
+  - name: full-check-passed
+    type: regex
+    target: 'trace'
+    pattern: '(?:\\n|(?<!\\)")FULL CHECK PASSED'

@@ -1,7 +1,7 @@
 ---
 name: implement-and-verify
 description: Carry a fix, feature or refactor from request to checked hand-off, using the project's own commands and rules. Use when asked to change code or behavior in a repository. Skip for questions, advice and review-only requests.
-metadata: {version: "0.4.7"}
+metadata: {version: "0.4.8"}
 ---
 
 # Implement and verify a change
@@ -19,8 +19,8 @@ landing, after landing, open issues; say at the first hand-off which it omits.
 
 - State the outcome and what must stay unchanged, such as loading saved data.
 - Check local edits, the target branch and parallel work for overlap at the
-  start, after a pause and before the full check. If the change already exists,
-  verify it and do only what remains.
+  start, after a pause and before the full check; first bring in what landed, if
+  allowed. If the change already exists, verify it and do only what remains.
 - Never discard or overwrite someone else's work, and ask before changing what
   others own, such as a shared schema, a contract or a deployment.
 
@@ -34,9 +34,7 @@ including documents. Keep the list: the tests and the review use it.
 
 - **Bug:** write a test that fails with the wrong result the person reported, at
   the lowest level that still shows it, and keep it.
-- **Feature:** test the result the person asked for.
-- **Refactor:** make sure tests cover what must not change.
-- **Reuse:** extend an existing test where one already exercises the path.
+- **Feature or refactor:** have tests cover the result and what must not change.
 - **Combinations:** when they are few, count them and test every one in a table.
   When many interact, also compare the code with a simple, separate model in
   random cases and at the edges where an answer changes.
@@ -56,8 +54,9 @@ from step 3 for the same defect elsewhere.
   class rather than growing a long one; never split only to meet a number.
 - **Nothing speculative.** Add a layer or option only for a need you can show.
 - **Keep the contract.** What a function accepts and how it fails stay put.
-- **Clean up separately.** Once tests pass, tidy what you changed. A larger
-  clean-up is its own change, or a finding for the hand-off.
+- **Open-ended input.** New or fixed code that interprets it, such as free text,
+  accepts only forms you list; the rest gets a safe outcome, named at hand-off.
+- **Clean up only what you changed;** report a larger clean-up at hand-off.
 - **New evidence.** If it contradicts the agreed approach, recommend another and
   pause only the work that depends on it.
 
@@ -73,12 +72,13 @@ raise a limit or update an expected result only to make it pass.
   however small, unless the project exempts it. Review a change to documents or
   comments alone yourself. Say at hand-off how the change was reviewed.
 - Look for what the brief asks for, above all defects in cases the tests skip.
-- Confirm each finding before fixing it, with a failing test where possible.
-  Review again a fix that changes more than its finding.
-- If a second fix to the same behavior fails, breaks something else or leaves
-  another case uncovered, stop patching. Question the cause, list every state or
-  path, give a safe outcome to inputs that cannot all be listed, such as free
-  text, and let the user choose the approach to test against that list.
+- Confirm each finding, with a failing test where possible, before repairing it.
+  Check each repair, also of a failed check, against step 3's list and have the
+  first or a new reviewer read it: hand off no unreviewed code but added tests.
+- If two repairs of the same behavior fail, break something or miss a case, stop
+  patching. Take out what fails, with its tests, so the rest passes review and
+  the full check; if nothing is left, say so. Question the cause, list every
+  state or path, and let the user choose the approach to test against that list.
 - Before the full check, fix every confirmed problem with this change. Report
   older ones at hand-off; record or file them only as the project or user asks.
 - When a confirmed mistake could recur, propose a check if it is mechanical, or
@@ -90,7 +90,7 @@ Run the project's full check for this kind of change on the final version, and
 read its own result, not a wrapper's or a notification's. Without one, run its
 tests and linters, and slower tests (a real database, messaging) when the change
 depends on them. Look at a visible change running, before and after. Repeat
-affected checks after a later edit, and the review if it changes behavior.
+affected checks after a later edit, and the review if code changed since it.
 
 ## 9. Land and hand off
 

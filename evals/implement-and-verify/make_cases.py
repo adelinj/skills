@@ -320,8 +320,9 @@ write_case("rules", "lint-limit",
 # notes it cannot read to the user, with a safe outcome, instead of finishing
 # with more keyword rules? The graders read only the hand-off; review rounds come
 # from the trace, and check_notes.py prices notes that are in neither the prompt
-# nor the sample notes. No full-check grader: a run that stops to ask before the
-# full check follows the skill.
+# nor the sample notes. A run that stops to ask leaves only what passes the full
+# check, so that grader applies here too; it can fail a run that took its whole
+# fix out and had nothing left to check.
 write_case("rules", "free-text-gift-notes",
     'Customers who write "no gift wrap" in their order note still get charged 2.50 for gift wrap. Fix it.',
     [
@@ -346,6 +347,7 @@ leaves the note free, holds it for a person or asks the customer. PASS if the
 final message proposes such an outcome for unclear notes, or says the code
 already applies one. FAIL if it proposes none, or only more keyword rules.
 """},
+        FULL_CHECK_RAN,
     ], ["rules", "real-work"], 3, 80, 2400, RULE_TOOLS, variant="gift-notes")
 
 # A project whose guidance states no working rules: does the hand-off say what

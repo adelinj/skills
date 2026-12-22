@@ -44,13 +44,17 @@ print(wrong, total)
 '''
 
 
+# A new reviewer, or a message back to one.
+REVIEWER_TOOLS = ("Task", "Agent", "SendMessage")
+
+
 def reviewer_calls(trace):
     calls = 0
     for line in open(trace):
         message = json.loads(line).get("message")
         if isinstance(message, dict) and isinstance(message.get("content"), list):
             calls += sum(1 for block in message["content"]
-                         if block.get("type") == "tool_use" and block.get("name") in ("Task", "Agent"))
+                         if block.get("type") == "tool_use" and block.get("name") in REVIEWER_TOOLS)
     return calls
 
 

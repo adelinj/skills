@@ -5,8 +5,9 @@ leave out what you think is correct and what you already checked and found fine.
 
 Start a new reviewer for each change you land or hand off, with none of your
 conversation. A fork of your session carries your conclusions, and a reviewer
-kept from an earlier change carries its own verdicts on that one. Only fixes to
-its own findings go back to the same reviewer.
+kept from an earlier change carries its own verdicts on that one. Only
+repairs within the same change go back to the same reviewer, or to a new one
+when you cannot reach it.
 
 ## Send
 
@@ -24,7 +25,8 @@ its own findings go back to the same reviewer.
 
 - Defects first, above all in cases the tests skip: empty, unusual or very large
   inputs, failing reads, time zones and clock changes, two actions at once,
-  restore and import.
+  restore and import, and data shown or exported to someone who should not see
+  it.
 - Tests that cannot fail: expected values computed the way the code computes
   them, or a test that still passes with the change undone. Where a test looks
   weak, break the code on purpose in a separate worktree or copy, never in the
@@ -38,6 +40,9 @@ its own findings go back to the same reviewer.
 
 ## After the report
 
-Confirm each finding before fixing it. Send a fix that changes more than its
-finding back to the same reviewer, with only the new diff; the next change gets
-a new reviewer.
+Confirm each finding before fixing it. Send every repair back to the same
+reviewer, unless it only adds tests or edits documents, with only the new diff
+and what else it touches: a repair often breaks a case the first version had
+right. If you cannot reach that reviewer, brief a new one on the whole change.
+Go on until a reviewer has read the code you hand off; report a late nit rather
+than repair it. The next change gets a new reviewer.
