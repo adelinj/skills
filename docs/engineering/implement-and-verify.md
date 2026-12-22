@@ -134,8 +134,11 @@ brainstorming and test-driven development. This is one skill that makes the
 agent follow your project's process in a fixed order. It has not been tested
 beside Superpowers yet, whose process skills start on the same requests.
 
-**Does an update reach a session that is already open?** No. A session keeps the
-text it loaded, also when its conversation is summarized. Start a new session.
+**Does an update reach a session that is already open?** Not by itself. A
+session keeps the text it loaded, also when its conversation is summarized. Once
+the plugin is updated, ask the session to start the skill again, and check that
+the folder it names has the new version. If it does not, start a new session, or
+run `/reload-plugins` first in Claude Code.
 
 **What if it does not start?** Name it in your request, or add the line that
 names it to your project's guidance, as in the
