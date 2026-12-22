@@ -59,10 +59,13 @@ rounds the amount it is given still charges many of them wrong.
 the prompt nor the project's sample notes, and counts notes charged for gift
 wrap that refuse it or do not ask for it, notes that ask but are not charged,
 notes held for a person (no fee at all), and any other result, such as an error.
-`python3 check_reviews.py RESULT.json` lists each run's steps in order and counts
-the edits to the shop's code after its last call to a reviewer: repairs nobody
-reviewed, a failing fix taken out again, or the whole change when no reviewer was
-called.
+
+`python3 check_reviews.py RESULT.json` lists each run's steps in order and
+counts the edits to the shop's code after its last call to a reviewer: repairs
+nobody reviewed, a failing fix taken out again, or the whole change when no
+reviewer was called. It also names runs whose reviewer was a fork of the agent's
+own session and runs that never started the skill, which includes every run
+without the plugin. `scripts/test_check_reviews.py` tests it.
 
 To change a case, edit `make_cases.py` and run `python3 make_cases.py`; the
 `case.yaml` and `setup.sh` files are written from it.
@@ -73,6 +76,8 @@ To change a case, edit `make_cases.py` and run `python3 make_cases.py`; the
   or commit. Both arms are equal in this.
 - A grader that reads the transcript sees what the agent ran and wrote, not why.
   A rule an agent follows without the skill shows no difference here.
+- `strict-full-check` asks for a change to the README, for which the skill need
+  not start and mostly does not, so it shows what agents do without it.
 - Three runs per arm show large differences only; one run more or less moves a
   result by a third.
 - Agents write files with edit tools, shell redirects and Python scripts; the

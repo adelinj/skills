@@ -105,6 +105,12 @@ such as leaving them to a person, and the hand-off says so. Expect it to miss an
 unusual wording rather than misread it; tell it when you want unusual wordings
 read too.
 
+**How do I see what a changed rule changes?** When the rule decides over saved
+or real inputs, such as orders, notes or files, ask the agent to run the old and
+the new code over them and to explain every answer that changed. That can show
+cases nobody thought to test, but only among the inputs you have. The skill does
+not ask for this by itself.
+
 **Why name the skill in a Project Facts section?** Codex lists a skill's
 name without its description, so the line tells it when to use the skill.
 
