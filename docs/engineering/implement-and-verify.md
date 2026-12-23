@@ -14,8 +14,8 @@ change goes through the same steps in a line each.
    what others landed meanwhile, where that is allowed.
 3. **List what the change touches:** its callers and everything that reads,
    writes or shows the same data or behavior.
-4. **Test first:** a failing test for a bug, the asked-for result for a
-   feature, and tests that cover what a refactor must not change.
+4. **Test first:** a failing test for a bug, the asked-for result for a feature,
+   and for every change, tests of what must stay unchanged, where practical.
 5. **Change:** fix the cause with the smallest change, reusing what exists.
 6. **Check early:** run the fast checks.
 7. **Review:** call a new, independent reviewer for every change to code, tests
@@ -23,8 +23,9 @@ change goes through the same steps in a line each.
    alone itself. Have each repair reviewed too, unless it only adds tests or
    edits documents. When a second repair of the same behavior fails, stop
    patching, take out what fails and let you choose the next approach.
-8. **Full check:** run the project's own on the final version, and look at a
-   visible change running.
+8. **Full check:** run the project's own on the final version. Before landing or
+   handing off, run a visible change and look at everything it can alter beside
+   the version before it.
 9. **Land and hand off:** only as the project allows, or ask you how,
    saying what was not checked.
 
@@ -50,7 +51,7 @@ Project Facts section to copy.
 | Start | Preparing a fresh checkout, and which branch to work from |
 | Fast checks | Finding mistakes early, before the review and the full check |
 | Review | Which changes need an independent reviewer |
-| Full check | What must pass before hand-off for each kind of change, and how to read its result |
+| Full check | What must pass before hand-off for each kind of change, how to read its result, and what to look at when the whole result takes long to produce |
 | Owners | Who owns which code, schemas, contracts and deployments, so the agent asks before changing them |
 | Code limits | The length and complexity your tools enforce |
 | Land | How a change gets in, and what only a person may do |
@@ -85,9 +86,10 @@ that cannot brief a reviewer, such as one without subagents, can only review
 the change itself, and the hand-off says how each change was reviewed. Each
 change gets a new reviewer with a fixed
 [brief](../../skills/engineering/implement-and-verify/reviewer-brief.md): the
-request, the rules, the diff and the affected places, but not the agent's
-conclusions. A fork of the agent's own session would carry them, and a reviewer
-kept from an earlier change would carry its own verdicts on it.
+request, what must stay unchanged and the test for each point, the rules, the
+diff and the affected places, but not the agent's conclusions. A fork of the
+agent's own session would carry them, and a reviewer kept from an earlier change
+would carry its own verdicts on it.
 
 **What if each fix breaks another case?** A repair of what a review found often
 breaks something the first version had right, so each one goes back to the
@@ -145,7 +147,8 @@ names it to your project's guidance, as in the
 [README](../../README.md#tell-it-about-your-project).
 
 **What if it runs a slow check I did not want?** Say under **Full check** what
-must pass for each kind of change.
+must pass for each kind of change, and what to look at when the whole result
+takes long to produce.
 
 **What if it reviews more than I want?** Say under **Review** which changes
 need one, or which do not. The skill reviews every change to code, tests or
@@ -165,8 +168,10 @@ and a written brief for the reviewer from
 - you see the list of affected places before the first edit;
 - a bug fix comes with a test that failed first, with the wrong result you
   reported;
-- each new test was seen to fail once, so it can catch a mistake;
-- a change you can see was looked at running, before and after;
+- each new test was seen to fail once, so it can catch a mistake, and the
+  reviewer gets a test, or "no test", for each thing that must stay unchanged;
+- before it landed or was handed to you, a change you can see was run and looked
+  at beside the version before it;
 - the hand-off quotes the full check's own result when it ran, and says what was
   not checked;
 - the first hand-off names the rules your guidance leaves out, and the agent

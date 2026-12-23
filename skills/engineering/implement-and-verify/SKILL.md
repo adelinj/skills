@@ -1,9 +1,8 @@
 ---
 name: implement-and-verify
 description: Carry a fix, feature or refactor from request to checked hand-off, using the project's own commands and rules. Use when asked to change code or behavior in a repository. Skip for questions, advice and review-only requests.
-metadata: {version: "0.4.8"}
+metadata: {version: "0.4.9"}
 ---
-
 # Implement and verify a change
 
 Follow these steps in order; in a small change a step can take one line. The
@@ -34,7 +33,7 @@ including documents. Keep the list: the tests and the review use it.
 
 - **Bug:** write a test that fails with the wrong result the person reported, at
   the lowest level that still shows it, and keep it.
-- **Feature or refactor:** have tests cover the result and what must not change.
+- **Every change:** have tests cover its result and what must stay unchanged.
 - **Combinations:** when they are few, count them and test every one in a table.
   When many interact, also compare the code with a simple, separate model in
   random cases and at the edges where an answer changes.
@@ -73,7 +72,7 @@ raise a limit or update an expected result only to make it pass.
   comments alone yourself. Say at hand-off how the change was reviewed.
 - Look for what the brief asks for, above all defects in cases the tests skip.
 - Confirm each finding, with a failing test where possible, before repairing it.
-  Check each repair, also of a failed check, against step 3's list and have the
+  Check each repair, also of a failed check, against steps 2 and 3 and have the
   first or a new reviewer read it: hand off no unreviewed code but added tests.
 - If two repairs of the same behavior fail, break something or miss a case, stop
   patching. Take out what fails, with its tests, so the rest passes review and
@@ -89,12 +88,13 @@ raise a limit or update an expected result only to make it pass.
 Run the project's full check for this kind of change on the final version, and
 read its own result, not a wrapper's or a notification's. Without one, run its
 tests and linters, and slower tests (a real database, messaging) when the change
-depends on them. Look at a visible change running, before and after. Repeat
-affected checks after a later edit, and the review if code changed since it.
+depends on them. Before you land or hand off, run a visible change on realistic
+data and look at everything it can alter beside the version before it. Repeat
+any check or look that a later edit affects, and the review if code changed.
 
 ## 9. Land and hand off
 
 - Commit, push, merge, publish or install only as the project or user allows;
   else ask how to land. Do the steps after landing; clean up only what is yours.
 - Report briefly what changed, the version checked and its result, what the
-  review found, what was not checked, and any decision needed.
+  review found, what was not checked or seen, and any decision needed.

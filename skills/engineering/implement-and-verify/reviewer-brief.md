@@ -11,7 +11,10 @@ when you cannot reach it.
 
 ## Send
 
-- **The request** in the person's words, and what must stay unchanged.
+- **The request** in the person's words, and what must stay unchanged: each
+  point with the name of the test meant to show it, or "no test". If the change
+  could break a point that has no test and one is practical, add it before the
+  review and break the code once to see it fail.
 - **The rules** that apply, as paths and section names.
 - **The change:** where it is, its base and commits, and the command that shows
   the diff.
@@ -27,10 +30,12 @@ when you cannot reach it.
   inputs, failing reads, time zones and clock changes, two actions at once,
   restore and import, and data shown or exported to someone who should not see
   it.
+- Each point that must stay unchanged: look for a case where the change breaks
+  it, also where a test is named.
 - Tests that cannot fail: expected values computed the way the code computes
-  them, or a test that still passes with the change undone. Where a test looks
-  weak, break the code on purpose in a separate worktree or copy, never in the
-  checkout under review, and see whether it fails.
+  them, or a test of the new result that still passes with the change undone.
+  Where a test looks weak, break the code on purpose in a separate worktree or
+  copy, never in the checkout under review, and see whether it fails.
 - Places in the list from step 3 that the change missed or that now disagree.
 - Repeated logic, mixed responsibilities, misleading names, and anything the
   change does not need.
@@ -41,8 +46,8 @@ when you cannot reach it.
 ## After the report
 
 Confirm each finding before fixing it. Send every repair back to the same
-reviewer, unless it only adds tests or edits documents, with only the new diff
-and what else it touches: a repair often breaks a case the first version had
-right. If you cannot reach that reviewer, brief a new one on the whole change.
-Go on until a reviewer has read the code you hand off; report a late nit rather
-than repair it. The next change gets a new reviewer.
+reviewer, unless it only adds tests or edits documents, with only the new diff,
+what else it touches and what must stay unchanged: a repair often breaks a case
+the first version had right. If you cannot reach that reviewer, brief a new one
+on the whole change. Go on until a reviewer has read the code you hand off;
+report a late nit rather than repair it. The next change gets a new reviewer.
