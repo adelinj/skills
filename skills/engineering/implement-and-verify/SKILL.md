@@ -1,7 +1,7 @@
 ---
 name: implement-and-verify
 description: Carry a fix, feature or refactor from request to checked hand-off, using the project's own commands and rules. Use when asked to change code or behavior in a repository. Skip for questions, advice and review-only requests.
-metadata: {version: "0.4.9"}
+metadata: {version: "0.4.10"}
 ---
 # Implement and verify a change
 
@@ -95,6 +95,6 @@ any check or look that a later edit affects, and the review if code changed.
 ## 9. Land and hand off
 
 - Commit, push, merge, publish or install only as the project or user allows;
-  else ask how to land. Do the steps after landing; clean up only what is yours.
-- Report briefly what changed, the version checked and its result, what the
-  review found, what was not checked or seen, and any decision needed.
+  else ask how to land. Do the steps after landing; remove only what you or your
+  reviewers left. Report briefly what changed, the version checked, its result,
+  what the review found, what was not checked or seen, and any decision needed.

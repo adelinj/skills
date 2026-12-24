@@ -39,6 +39,8 @@ brackets.
 - **Temporary files:** in the session's scratchpad where there is one,
   otherwise in one `/tmp/<project>-<task>/` folder, never as loose files, so
   they can be found. Remove them at hand-off unless asked to keep them.
+  Give each subagent a new folder inside yours and remove what it leaves there,
+  since a subagent can stop early.
 ```
 
 For **Land**, with pull requests:

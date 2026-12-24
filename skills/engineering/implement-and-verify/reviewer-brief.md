@@ -20,9 +20,11 @@ when you cannot reach it.
   the diff.
 - **The list from step 3:** every other place that reads, writes, compares,
   copies, restores or shows what the change touches. Ask for each to be checked.
-- **Limits:** change no file in the checkout under review, keep scratch files in
-  one named folder and remove it at the end, and which checks to run or leave
-  alone.
+- **Limits:** change no file in the checkout under review; keep scratch files,
+  copies and worktrees in one new folder, written out as a full path without a
+  variable, and remove it at the end; and which checks to run or leave alone.
+  Put that folder in your own temporary folder if the reviewer can write there,
+  otherwise elsewhere outside the checkout.
 
 ## Ask for
 
@@ -51,3 +53,8 @@ what else it touches and what must stay unchanged: a repair often breaks a case
 the first version had right. If you cannot reach that reviewer, brief a new one
 on the whole change. Go on until a reviewer has read the code you hand off;
 report a late nit rather than repair it. The next change gets a new reviewer.
+
+At hand-off, look for each reviewer's folder and remove what is left, since a
+reviewer can stop early or be refused: first any worktree in it, through version
+control and without keeping its edits, then the folder. If you are refused too,
+report it.
