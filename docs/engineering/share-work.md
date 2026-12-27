@@ -10,10 +10,10 @@ whether they are Claude Code, Codex or others.
 1. **Read the project's facts:** where the work list is, who frees an item, what
    counts as heavy work, which command waits for its turn, and which agents work
    there.
-2. **Take an item:** write one owner line at it before starting, where every
+2. **Work in its own worktree,** so no session's edits mix with another's.
+3. **Take an item:** write one owner line at it before starting, where every
    session sees it, and remove the line when the work lands. Nobody takes an
    item that has an owner, or changes a file another line covers.
-3. **Work in its own worktree,** so no session's edits mix with another's.
 4. **Have the other agent review,** or an independent reviewer when it has not
    answered within half an hour.
 5. **Do heavy work one at a time,** through a command that waits for its turn,
@@ -50,19 +50,27 @@ item is free:
 
 ```markdown
 - Export invoices as CSV
-  Owner: Claude; session: invoice export; since: 2026-03-03 14:20; files: src/invoices/, tests/test_export.py
+  Owner: Claude; session: invoice export; branch: csv-export; since: 2026-03-03 14:20; files: src/invoices/, tests/test_export.py
 - Show the delivery date in the order list
 ```
 
 Its form is fixed, so a script or a dashboard can show who works on what, and
-flag two lines that cover the same file. In an issue tracker each line is a
-comment of its own: two agents that edit one description can erase each other's
-line without noticing.
+flag two lines that cover the same file. It names the branch because one session
+can work on several, and the work of a session that is gone is found there.
 
-**Why must the line land before the work?** Each session has its own copy of the
-files. A line on its own branch stays invisible to the others until the whole
-change lands, which is too late. So your project has to let that one line onto
-the shared branch at once, or keep the list outside the branches.
+**Where should the list be?** Where one line shows to every session at once. In
+a list that Git tracks, each session has its own copy, so a line stays invisible
+to the others until it lands; your project then has to let that one line onto
+the shared branch before the work. It also stops a job that wants to land when
+somebody's line came in during its check. A list outside Git has neither
+problem: one file that all sessions can write, or an issue tracker, where each
+line is a comment of its own.
+
+**What if two sessions take the same item at the same moment?** Each reads the
+list again after writing. The one that finds another line for the same item or
+file takes its own out and looks again, so two never start on one item. This
+holds only while each session changes its own line and never writes back an
+older copy of the whole list.
 
 **What if I ask for something another session has?** The agent agrees with that
 session who goes first, or tells you who has it and asks. It does the same when
@@ -86,18 +94,27 @@ until no other one runs, runs it and passes on its exit code, or says that it
 did not run. The skill does not bring one. One for the whole machine is better
 than a lock in each project, which does not see the other projects' jobs.
 
-**Can a session hand out the turns instead?** Better not. A message reaches some
-agents only when their turn has ended, which can be too late, while a command
+**Can a session hand out the turns instead?** Better not. A message can wait
+until a busy agent's current command ends, perhaps hours later, while a command
 that waits starts the job by itself. A coordinating session can still change the
 order.
 
-**What if there is no waiting command?** The agent uses your project's lock.
-Without one it looks at what is running and starts only when nothing heavy is.
-Two sessions that look at the same moment can still start together.
+**What if other work lands while a check waits?** The check can then pass on an
+outdated version and has to wait again. Where your project allows it, the agent
+puts bringing in what landed, the check and the landing into one job, which
+stops at the first step that fails.
 
-**Can one agent tell another that I said yes?** No. A message can bring a task or
-a finding and, where your project or you say so, a freed item. What needs your
-yes needs it from you in that session, or as a rule in your project's guidance.
+**What if there is no waiting command?** The agent uses your project's lock,
+looks at what is running and starts only when nothing heavy is. Where it cannot
+see that, as in some sandboxes, the lock is enough. Without a lock, or when a
+named command cannot start there, it tells you, with a line such as `Ready for
+the full check: 25 minutes`. Without a lock, two sessions that look at the same
+moment can still start together.
+
+**Can one agent tell another that I said yes?** No. A message can bring a task
+or a finding and, where your project or you say so, a freed item. What needs
+your yes needs it from you in that session, or as a rule in your project's
+guidance.
 
 **Does a small fix need an owner line too?** Yes, if it changes files and other
 sessions are at work. It costs one line, and nobody can tell beforehand which
