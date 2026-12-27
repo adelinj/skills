@@ -74,9 +74,9 @@ work.
 - **Work list:** `<docs/roadmap.md>` on `main`. An owner line, with a short item
   where there is none, lands there at once and by itself, without the full
   check. <The session "Coordinator"> frees an item whose session is gone.
-- **Heavy work:** <the full check, unless it takes seconds>, long test runs, <app
-  builds, large local models>. Start it with `<command>`, which waits for its
-  turn.
+- **Heavy work:** <the full check, if it takes two minutes or more>, long test
+  runs, <app builds, large local models>. Start it with `<command>`, which waits
+  for its turn.
 - **Agents:** Claude Code and Codex. To ask the other for a review: <how>.
 ```
 
@@ -86,8 +86,8 @@ path, that every session can write.
 
 Leave **Heavy work** out where every agent's own guidance for all projects
 already lists it and names the command; Claude Code and Codex read different
-files. Even then, say here when this project's full check takes only seconds and
-is not heavy, or it waits behind jobs of hours. Where there is no waiting
+files. Even then, say here when this project's full check is too short to count
+as heavy, or it waits behind jobs of hours. Where there is no waiting
 command, give the full check a lock that makes a second one wait, and name the
 lock instead.
 

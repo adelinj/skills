@@ -71,9 +71,9 @@ change instead. Say who did. A late answer counts; after landing, as a new bug.
 
 ## 5. Do heavy work one at a time
 
-Heavy work is what the guidance lists; without a list, what loads the machine
-for minutes: full checks, long test runs, app builds, large local models. Tell
-reviewers and subagents how to start it.
+Heavy work is what the guidance lists; without a list, what loads the machine for
+about two minutes or more, such as full checks, long test runs, app builds and
+large local models. Tell reviewers and subagents how to start it.
 
 - **A waiting command is named:** start the job through it in the background,
   even where the project has a lock, unless the job itself starts through that
