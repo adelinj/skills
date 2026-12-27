@@ -73,14 +73,16 @@ work.
 
 - **Work list:** `<docs/roadmap.md>` on `main`. An owner line, with a short item
   where there is none, lands there at once and by itself, without the full
-  check.
-- **Heavy work:** the full check, <app builds, large local models>. <The session
-  "Coordinator"> gives the word, and frees an item whose session is gone.
+  check. <The session "Coordinator"> frees an item whose session is gone.
+- **Heavy work:** the full check, <app builds, large local models>. Start it
+  with `<command>`, which waits for its turn.
 - **Agents:** Claude Code and Codex. To ask the other for a review: <how>.
 ```
 
 Where a person merges every change to `main`, keep the work list where a line can
-be added at once, such as GitHub Issues. Where nobody gives the word, give
+be added at once, such as GitHub Issues. Leave **Heavy work** out where every
+agent's own guidance for all projects already lists it and names the command;
+Claude Code and Codex read different files. Where there is no such command, give
 the full check a lock that makes a second one wait, and name the lock instead.
 
 To see how often `implement-and-verify` is used, add this to **Land**:
