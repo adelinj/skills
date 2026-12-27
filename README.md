@@ -42,6 +42,10 @@ Coding agents often fail in the same few ways:
 - [`implement-and-verify`](skills/engineering/implement-and-verify/SKILL.md):
   carry a fix, feature or refactor from the request to a checked hand-off.
   [Read the guide](docs/engineering/implement-and-verify.md).
+- [`share-work`](skills/engineering/share-work/SKILL.md): share one project
+  between several agents or sessions: one owner per open item, own worktrees,
+  and heavy work one at a time.
+  [Read the guide](docs/engineering/share-work.md).
 
 ## Install
 
@@ -72,7 +76,7 @@ npx skills@latest add adelinj/skills
 
 ## Tell it about your project
 
-The skill reads your project's own guidance, wherever it is. If your `AGENTS.md`
+The skills read your project's own guidance, wherever it is. If your `AGENTS.md`
 or `CLAUDE.md` does not say these things yet, a section like this one is the
 quickest way, with your own commands. Leave out what does not apply; the agent
 names what is missing at the first hand-off of each session. Codex reads
@@ -111,7 +115,8 @@ A Gradle project names its tasks the same way, such as `./gradlew test` and
 Then ask for a change as you always do. The agent picks the skill up by itself.
 
 When several agents work in your repository, or one works in it for days,
-[Working rules](docs/working-rules.md) has more facts and rules to copy.
+[Working rules](docs/working-rules.md) has more facts and rules to copy, among
+them the three facts `share-work` reads.
 
 ## Examples
 

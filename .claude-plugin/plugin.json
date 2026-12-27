@@ -1,8 +1,8 @@
 {
   "name": "adelinj-skills",
   "displayName": "Code in Check",
-  "version": "0.4.10",
-  "description": "Make a code change, run the project's checks and report what remains unverified.",
+  "version": "0.5.0",
+  "description": "Make a code change, run the project's checks and report what remains unverified; share a project between several agents.",
   "icon": "./skills/engineering/implement-and-verify/assets/icon.png",
   "author": {
     "name": "Adelin Jitea",
@@ -12,5 +12,8 @@
   "repository": "https://github.com/adelinj/skills",
   "license": "MIT",
   "keywords": ["engineering", "skills", "testing", "code-review"],
-  "skills": ["./skills/engineering/implement-and-verify"]
+  "skills": [
+    "./skills/engineering/implement-and-verify",
+    "./skills/engineering/share-work"
+  ]
 }

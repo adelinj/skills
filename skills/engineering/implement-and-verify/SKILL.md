@@ -1,7 +1,7 @@
 ---
 name: implement-and-verify
 description: Carry a fix, feature or refactor from request to checked hand-off, using the project's own commands and rules. Use when asked to change code or behavior in a repository. Skip for questions, advice and review-only requests.
-metadata: {version: "0.4.10"}
+metadata: {version: "0.5.0"}
 ---
 # Implement and verify a change
 

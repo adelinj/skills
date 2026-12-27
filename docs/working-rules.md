@@ -2,12 +2,15 @@
 
 Rules to copy into your project's `AGENTS.md` or `CLAUDE.md`, for when agents
 work in it for days, several at a time, or Claude Code and Codex together. The
-`implement-and-verify` skill works without them: it covers how one change is
-made, and these cover how agents share a repository and how its rules change.
+skills work without them: `implement-and-verify` covers how one change is made
+and `share-work` who works on what and when. The facts and rules here tell them
+more about your project, and say how its rules change.
 
-The skill already checks for overlapping work, writes a failing test first,
-briefs an independent reviewer, reads the full check's own result and cleans up
-only what is its own. Don't repeat those here.
+`implement-and-verify` already checks for overlapping work, writes a failing
+test first, briefs an independent reviewer, reads the full check's own result
+and cleans up only what is its own. `share-work` already gives each item one
+owner and each session its own worktree, and runs heavy work one at a time.
+Don't repeat those here.
 
 Copy only what fits your project and delete the rest. Every session reads this
 text, so a rule that does not fit costs something and buys nothing. Keep the
@@ -32,10 +35,9 @@ brackets.
   files too. Delete the branch.
 - **Open issues:** fix every issue you find or record it in <where>; never only
   mention it, since a mention is lost when the session ends.
-- **Other sessions:** several agents work here at the same time. One agent per
-  checkout; a second works in its own worktree. Stop only processes you
-  started, by task or process ID and never by name, which can match another
-  agent's.
+- **Other sessions:** several agents work here at the same time. Stop only
+  processes you started, by task or process ID and never by name, which can
+  match another agent's.
 - **Temporary files:** in the session's scratchpad where there is one,
   otherwise in one `/tmp/<project>-<task>/` folder, never as loose files, so
   they can be found. Remove them at hand-off unless asked to keep them.
@@ -62,15 +64,26 @@ Or onto `main` without pushing, where a person pushes:
 - **Land:** commit on `main`; push only when asked.
 ```
 
-When a heavy full check slows the machine down with several agents at once,
-add this to **Other sessions**, and give the check a lock that makes a second
-one wait:
+When several agents or sessions work at the same time, add what the
+[`share-work`](engineering/share-work.md) skill reads:
 
 ```markdown
-Only one full check runs at a time; a second one waits.
+Use the `share-work` skill before you take an item, change code or start heavy
+work.
+
+- **Work list:** `<docs/roadmap.md>` on `main`. An owner line, with a short item
+  where there is none, lands there at once and by itself, without the full
+  check.
+- **Heavy work:** the full check, <app builds, large local models>. <The session
+  "Coordinator"> gives the word, and frees an item whose session is gone.
+- **Agents:** Claude Code and Codex. To ask the other for a review: <how>.
 ```
 
-To see how often the skill is used, add this to **Land**:
+Where a person merges every change to `main`, keep the work list where a line can
+be added at once, such as GitHub Issues. Where nobody gives the word, give
+the full check a lock that makes a second one wait, and name the lock instead.
+
+To see how often `implement-and-verify` is used, add this to **Land**:
 
 ```markdown
 The commit message ends with the trailer
@@ -120,7 +133,7 @@ A rule joins this page when it passes four tests:
 
 - **General:** it holds beyond the project it came from, written without that
   project's product, language, framework or machine.
-- **Not covered:** neither the skill, its reviewer brief nor this page says it
+- **Not covered:** neither a skill, its reviewer brief nor this page says it
   already. Extending a line here beats adding one.
 - **Earned:** it came from a mistake seen in real work. The commit that adds it
   here names the mistake, in general terms, and when the rule was agreed.
@@ -135,5 +148,5 @@ since only a project that feeds this page needs it.
 
 The text to copy, every fenced block on this page, stays within 4 KiB, which
 `scripts/check.py` checks. Past that, a new rule replaces or merges with one
-already here. A rule leaves when the projects using it drop it, or when the
-skill comes to cover it.
+already here. A rule leaves when the projects using it drop it, or when a skill
+comes to cover it.

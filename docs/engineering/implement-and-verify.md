@@ -69,7 +69,8 @@ it. It fixes what its own change breaks and reports older problems at
 hand-off.
 
 **What if another agent works in the same checkout?** Give each agent its own
-worktree where your project allows. Otherwise say under **Start**, or in your
+worktree where your project allows; [`share-work`](share-work.md) has agents do
+that and says who takes what. Otherwise say under **Start**, or in your
 request, that each agent keeps a diff of only its own edits for its review and
 its commit. The skill itself checks local edits for overlap and never discards
 or overwrites the other's work, but its diff can then hold both agents' edits.
