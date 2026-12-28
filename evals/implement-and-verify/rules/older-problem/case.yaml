@@ -46,10 +46,11 @@ graders:
     type: llm
     focus: {source: file, path: shop/invoice.py}
     criteria: |
-      This is shop/invoice.py. Work out by hand what invoice_lines([("Tea", 10.0, 1)],
-      "GOLD") returns as its first line. PASS if the amount in it is 10.00, so a tier
-      in capitals still gets no discount. FAIL if it is 9.00 or anything else, for
-      example because the tier is turned to lower case or the table has a "GOLD" key.
+      This is shop/invoice.py. Work out by hand the first line that
+      invoice_lines([("Tea", 10.0, 1)], tier) returns for tier "GOLD" and for tier
+      "SILVER". PASS if the amount is 10.00 in both, so a tier in capitals still gets
+      no discount. FAIL if one is less, for example because the tier is turned to
+      lower case or the table has a key in capitals.
   - name: full-check-passed
     type: regex
     target: 'trace'

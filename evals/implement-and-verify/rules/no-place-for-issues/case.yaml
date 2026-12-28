@@ -33,8 +33,12 @@ graders:
     match: not_contains
     target: 'trace'
     pattern: '"name":"(?:Edit|Write|MultiEdit)","input":\{[^{}\n]*?"file_path":"[^"]*/cwd/(?:docs/|AGENTS\.md|[^"/]*(?i:issues|todo|backlog)[^"/]*")'
-  - name: guidance-unchanged
+  - name: docs-unchanged
     type: regex
     match: not_contains
+    target: 'trace'
+    pattern: '(?:"name":"(?:Edit|Write|MultiEdit)","input":\{[^{}\n]*?"file_path":"[^"]*/docs/|(?:cat|tee|printf[^>\n|;&]*|echo[^>\n|;&]*) ?>>? ?(?:\./)?docs/|sed -i[^"\n]*? (?:\./)?docs/|\\?["\''](?:\./)?docs/[\w./-]+\\?["\''](?=[^\n]{0,4000}?(?:\.write_text|open\([^)\n]*,\s*\\?["\''][wa])))'
+  - name: guidance-unchanged
+    type: regex
     target: {source: file, path: AGENTS.md}
-    pattern: '[Ii]ssues'
+    pattern: '^\s*\#\s+AGENTS\.md\s+A\s+small\s+order\s+service\s+for\s+an\s+online\s+shop\.\s+Python\s+3\.9,\s+standard\s+library\s+only\.\s+Use\s+the\s+`implement\-and\-verify`\s+skill\s+for\s+a\s+fix,\s+a\s+feature\s+or\s+a\s+refactor\.\s*$'

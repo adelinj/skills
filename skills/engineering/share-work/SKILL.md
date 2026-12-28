@@ -44,8 +44,8 @@ in parentheses, such as functions or new tests, limit the line to them.
   before you change a file that another worktree changes too.
 - **Remove the line** and its reviews once the work has landed, before you clean
   up, or in the same change if Git tracks the list, and mark the item done. Cut
-  it down if a part has landed. If you stop, [hand over](switch.md).
-- **Commit as you go:** once you are out of quota, you cannot hand over.
+  it down if a part has landed. If you stop, [hand over](switch.md). You cannot
+  once out of quota, so commit as you go and note failed repairs at the item.
 - **The owner is gone or out of quota?** A line never expires. Ask, and tell the
   user after half an hour without an answer, at once if it is out of quota. Only
   the user, or one the project or user names, lets you [take over](switch.md).
@@ -84,7 +84,7 @@ or more: a full check, an app build, a local model. Tell subagents.
 - **Enter the line early,** and go on with the review and its repairs. A job
   that checks or lands the change takes, at its turn, the commit of the `Review`
   line in a worktree of its own. It stops unless your owner line still stands
-  and there are answers that all say `repair: none`, also right before landing.
+  and this commit has answers, all `repair: none`, also right before landing.
 - **Others land while you wait.** Where the project allows, let the same job
   bring in what landed, check and land, and stop at the first step that fails.
   Have a resolved conflict reviewed; you can prepare it while you wait.

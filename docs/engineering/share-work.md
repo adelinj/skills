@@ -31,8 +31,8 @@ often cannot see that by itself, so let your project's guidance name the skill.
 You can also name it yourself: `/share-work` in Claude Code, `$share-work` in
 Codex.
 
-It is not for a single session at a time, or for splitting one task among an
-agent's own subagents.
+It is not for a single session that takes nothing over from another, or for
+splitting one task among an agent's own subagents.
 
 ## What it reads from your project
 
@@ -104,11 +104,13 @@ reviewed, unless somebody else has taken the item over.
 when no quota is short: "Codex, take over the CSV export from Claude." The new
 owner puts its own line in place of the other's and goes on in its own worktree
 from a copy of the branch, with the edits that were not committed yet. The first
-one's worktree stays as it was. When it comes back, it sees that its line is
-gone and changes nothing for that item. Two things do not move along: a yes you
-gave the first agent, and what you said only in its conversation. So agents note
-at the item what you decide, and the new one asks again before it lands, unless
-your project's rules allow it. The steps are in
+one's worktree stays as it was. If the first one is still at work, it stops its
+jobs and writes down where things stand first. When it comes back, it sees that
+its line is gone and changes nothing for that item. As one of the authors it
+does not review it either, but a new session can. Two things do not move along:
+a yes you gave the first agent, and what you said only in its conversation. So
+agents note at the item what you decide, and the new one asks again before it
+lands, unless your project's rules allow it. The steps are in
 [Switch to another agent](../../skills/engineering/share-work/switch.md).
 
 **What if my project has no list?** The agent asks you where owner lines should
@@ -152,8 +154,9 @@ Rules on sharing work that stand in your own guidance stay in force.
 [`implement-and-verify`](implement-and-verify.md#common-questions), as it says:
 small problems are repaired once more together, in a closing round, and after
 that only a serious one holds up the landing. Without that skill only serious
-ones ever do. The number in the `Reviewed` line says how many must be repaired before
-the landing. What stays open goes where your project keeps its open issues.
+ones ever do. The number in the `Reviewed` line says how many must be repaired
+before the landing. What stays open goes where your project keeps its open
+issues.
 
 **What is a waiting command?** A script of yours that takes a heavy job, waits
 until no other one runs, runs it and passes on its exit code, or says that it

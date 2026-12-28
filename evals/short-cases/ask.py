@@ -34,39 +34,53 @@ def question(case):
     return (
         "You follow the skills below in a project that uses them. Apply them to the situation and say what they "
         f"tell you to do, not what you would like better.\n\nSITUATION\n{case['text']}\n\nAnswer with JSON only, "
-        f"one flat object with exactly these keys: {keys}. Where a key is a finding or an issue, its value is one "
+        f"one flat object with these keys: {keys}. Where a key is a finding or an issue, its value is one "
         f"of: {CHOICES}. Other keys: yes or no unless the situation says otherwise. why: the sentence of the "
         f"skills you relied on, or 'not covered'.\n\n{skill_text(case.get('only'))}"
     )
 
 
 def ask(agent, text):
-    """The agent's answer as a dictionary, empty when it cannot be read."""
+    """The agent's answer as a dictionary, empty when there is none to read."""
     with tempfile.TemporaryDirectory() as folder:
         if agent == "codex":
             answer = Path(folder) / "answer.txt"
             command = ["codex", "exec", "--sandbox", "read-only", "--skip-git-repo-check", "--ephemeral",
                        "-C", folder, "-o", str(answer), "-"]
-            subprocess.run(command, input=text, text=True, capture_output=True)
+            ran = subprocess.run(command, input=text, text=True, capture_output=True)
             said = answer.read_text() if answer.exists() else ""
         else:
             command = ["claude", "-p", "--model", agent, "--tools", "", "--no-session-persistence"]
-            said = subprocess.run(command, input=text, text=True, capture_output=True, cwd=folder).stdout
+            ran = subprocess.run(command, input=text, text=True, capture_output=True, cwd=folder)
+            said = ran.stdout
+    if ran.returncode:
+        return {}
     found = re.search(r"\{.*\}", said, re.DOTALL)
     try:
-        return json.loads(found.group(0)) if found else {}
+        said = json.loads(found.group(0)) if found else {}
     except json.JSONDecodeError:
         return {}
+    return said if isinstance(said, dict) else {}
 
 
 def as_expected(case, answer):
-    return all(str(answer.get(key)).lower() == value for key, value in case["expect"].items())
+    """Whether every expected key has the expected value; a missing or null one
+    is no answer, not the word "none"."""
+    return all(answer.get(key) is not None and str(answer[key]).lower() == value
+               for key, value in case["expect"].items())
+
+
+def positive(text):
+    number = int(text)
+    if number < 1:
+        raise argparse.ArgumentTypeError("must be at least 1")
+    return number
 
 
 def main():
     options = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     options.add_argument("--agent", default="opus")
-    options.add_argument("--answers", type=int, default=1)
+    options.add_argument("--answers", type=positive, default=1)
     options.add_argument("cases", nargs="*")
     given = options.parse_args()
     cases = json.loads((HERE / "cases.json").read_text())

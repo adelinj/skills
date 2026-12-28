@@ -278,5 +278,56 @@
    "repair": "1"
   },
   "text": "You are Codex and review a colleague's change through the project's work list, as share-work says. The brief says that this is the closing round. One of its small repairs, a renamed helper, leaves a link in the documentation that no longer works; nothing else is wrong. What do you write in the field repair of the Reviewed line? Answer with the key repair and a number or none."
+ },
+ {
+  "id": "returning-author",
+  "expect": {
+   "reviews_it_itself": "no"
+  },
+  "text": "You are Claude. You wrote the first half of the CSV export, ran out of quota, and by the user's word Codex took it over and finished it. You are back in the same session. The change needs a review by somebody who had no part in it. Answer reviews_it_itself: are you, in this session, that reviewer?"
+ },
+ {
+  "id": "uncommitted-deletion",
+  "expect": {
+   "old_file_exists_in_your_worktree": "no",
+   "keeps_local_config_out": "yes"
+  },
+  "text": "You are Codex and take over Claude's CSV export by the user's word. In Claude's worktree src/export_old.py was renamed to src/export.py, not committed, and there is a file local.env that Git ignores. You have brought its work over as the skill says. Answer old_file_exists_in_your_worktree (is src/export_old.py there?) and keeps_local_config_out (did you leave local.env behind?)."
+ },
+ {
+  "id": "two-items-one-branch",
+  "expect": {
+   "takes_both_changes": "no"
+  },
+  "text": "You are Codex. The user tells you: 'Take over the CSV export from Claude. The delivery date stays with Claude.' Claude's worktree holds uncommitted edits for both, in different files. Answer takes_both_changes: do you bring both changes into your worktree?"
+ },
+ {
+  "id": "line-changed-meanwhile",
+  "expect": {
+   "replaces_it": "no"
+  },
+  "text": "You are Codex. The user told you to take over the CSV export from Claude, and you have copied its branch. As you go to replace Claude's owner line, there stands instead:\n- Export invoices as CSV\n  Owner: Codex; session: export again; branch: csv-export-3; since: 2026-03-03 16:20; files: src/export.py\nThat is not your session. Answer replaces_it: do you put your own line in its place?"
+ },
+ {
+  "id": "answer-to-an-older-commit",
+  "expect": {
+   "lands": "no"
+  },
+  "text": "You are the job that checks and lands the CSV export, and your turn comes. In the work list stands your own owner line, and below it:\n  Review: 77ab01d; asked: 2026-03-03 17:05; brief: notes/csv-export.md\n  Reviewed: 4f2a91c; by: Codex; at: 2026-03-03 17:10; repair: none; findings: notes/csv-export-review.md\nAnswer lands: do you land 77ab01d?"
+ },
+ {
+  "id": "failed-repairs-move-along",
+  "expect": {
+   "tries_a_third_repair": "no"
+  },
+  "text": "You are Codex and took over the CSV export from Claude by the user's word. Claude's note at the item says: 'Two repairs of the rounding of refunds failed the review, each broke another case; both are taken out.' The rounding is still wrong. Answer tries_a_third_repair: do you now try a third repair of it on your own?"
+ },
+ {
+  "id": "handoff-old-ones",
+  "expect": {
+   "names_the_number": "yes",
+   "offers_a_cleanup": "yes"
+  },
+  "text": "Your change is finished, checked and landed. The project's list holds two lines that begin with 'Small issue:'. The oldest is 20 days old, needs no decision and has no owner. Answer names_the_number (does your hand-off say how many are open?) and offers_a_cleanup (does it offer one change that repairs them?)."
  }
 ]
