@@ -4,6 +4,8 @@ from pathlib import Path
 
 from shop.storage import load_order, order_items, save_order
 
+DATA = Path(__file__).resolve().parent.parent / "data"
+
 
 class RoundTripTest(unittest.TestCase):
     def test_saved_order_loads_unchanged(self):
@@ -13,9 +15,9 @@ class RoundTripTest(unittest.TestCase):
             save_order(path, order)
             self.assertEqual(load_order(path), order)
 
-    def test_existing_orders_still_load(self):
-        for path in Path("data").glob("*.json"):
-            self.assertTrue(order_items(load_order(path)))
+    def test_an_order_saved_earlier_still_loads(self):
+        order = load_order(DATA / "order-1001.json")
+        self.assertEqual(order_items(order), [("Tea", 4.5, 2)])
 
 
 if __name__ == "__main__":

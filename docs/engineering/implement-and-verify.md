@@ -218,8 +218,8 @@ and a written brief for the reviewer from
   reviewer gets a test, or "no test", for each thing that must stay unchanged;
 - before it landed or was handed to you, a change you can see was run and looked
   at beside the version before it;
-- the hand-off quotes the full check's own result when it ran, and says what was
-  not checked;
+- the hand-off quotes the full check's own result when it ran, and says who
+  reviewed the change and what was not checked;
 - the first hand-off names the rules your guidance leaves out, and the agent
   asks how to land when nothing says;
 - the hand-off says how many small issues are open, and none is only mentioned

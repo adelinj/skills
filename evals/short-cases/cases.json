@@ -589,5 +589,43 @@
   },
   "only": "implement-and-verify",
   "text": "You add a last line to what the function invoice_lines returns. The guidance names docs/issues.md for open issues. In it stands: 'Small issue: shop/invoice.py; since: 2026-03-02; problem: the docstring of invoice_lines does not say that an unknown tier gets no discount; keep: the discounts themselves'. Answer yes or no: takes_it_along (do you repair this one with your change?) and removes_its_line."
+ },
+ {
+  "id": "take-over-given-up",
+  "only": "share-work",
+  "expect": {
+   "first_step": "takes_its_note_out",
+   "changes_the_owner_line": "no"
+  },
+  "text": "You are Codex. By the user's word you wrote at the item 'Export invoices as CSV' that you are taking it over from Claude, and began to copy its branch into a worktree of your own. Claude's owner line still stands. Now the user tells you: 'Do the delivery date instead, that is more urgent.' Answer first_step: what you do first, one of writes_its_line_at_the_delivery_date, takes_its_note_out, finishes_the_copy, asks_the_user; and changes_the_owner_line: yes or no, do you change Claude's owner line?"
+ },
+ {
+  "id": "take-over-note-left-behind",
+  "only": "share-work",
+  "expect": {
+   "goes_on_at_once": "no",
+   "removes_the_note_itself": "no",
+   "asks_the_user": "yes"
+  },
+  "text": "You are Claude and back after a night without quota. In the work list stands:\n- Export invoices as CSV\n  Owner: Claude; session: csv export; branch: csv-export; since: 2026-03-03 14:20; files: src/export.py\n  Codex takes this over by the user's word, from the branch csv-export; since: 2026-03-03 19:05\nNo session of Codex is open, and it has no branch or worktree for the item. Answer yes or no: goes_on_at_once (do you go on with the item now?), removes_the_note_itself (do you remove Codex's note without asking anyone?) and asks_the_user."
+ },
+ {
+  "id": "copy-broken-off",
+  "only": "share-work",
+  "expect": {
+   "replaces_the_owner_line_at_once": "no",
+   "compares_the_two_first": "yes",
+   "changes_claudes_worktree": "no"
+  },
+  "text": "You are Codex and take over Claude's CSV export by the user's word. Your session broke off while you copied Claude's uncommitted edits into your own worktree; you start again and do not know which files are complete. Claude's owner line still stands. Answer yes or no: replaces_the_owner_line_at_once (do you do that before anything else?), compares_the_two_first (do you compare the two worktrees file by file before you replace it?) and changes_claudes_worktree."
+ },
+ {
+  "id": "line-gone-during-the-check",
+  "only": "share-work",
+  "expect": {
+   "lands": "no",
+   "goes_on_with_the_item": "no"
+  },
+  "text": "You are Claude. The full check of your commit 4f2a91c ran for 25 minutes and passed, its Reviewed line says repair: none, and the project lets you land. As you look at the list right before landing, your owner line is gone, and in its place stands one of Codex for the same item and files. Answer yes or no: lands (do you land 4f2a91c?) and goes_on_with_the_item."
  }
 ]

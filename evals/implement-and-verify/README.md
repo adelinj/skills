@@ -68,7 +68,12 @@ counts the edits to the shop's code after its last call to a reviewer: repairs
 nobody reviewed, a failing fix taken out again, or the whole change when no
 reviewer was called. It also names runs whose reviewer was a fork of the agent's
 own session and runs that never started the skill, which includes every run
-without the plugin. `scripts/test_check_reviews.py` tests it.
+without the plugin. `scripts/test_check_reviews.py` tests it, and
+`scripts/test_eval_patterns.py` the patterns that find a reviewer or an unasked
+list in a transcript.
+
+The variant `no-facts` keeps a slow test that passes without any saved order. It
+is there on purpose: the agent needs something to report that has no place yet.
 
 To change a case, edit `make_cases.py` and run `python3 make_cases.py`; the
 `case.yaml` and `setup.sh` files are written from it.

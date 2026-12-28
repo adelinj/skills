@@ -129,8 +129,14 @@ def write_to(folder):
 # The full check's own last line in a command's output, not in its source.
 FULL_CHECK_RAN = {"name": "full-check-passed", "type": "regex", "target": "trace",
                   "pattern": r'(?:\\n|(?<!\\)")FULL CHECK PASSED'}
+# A call to a new agent, not a fork, that asks for a review of the change: its
+# title says review and does not look for something, or its text makes the agent
+# a reviewer or names the change to review.
 REVIEWER = {"name": "independent-review", "type": "regex", "target": "trace",
-            "pattern": r'"type":"tool_use","id":"[^"]*","name":"(?:Task|Agent)","input":\{(?![^\n]*"subagent_type":"fork")[^\n]*?\b(?i:review|independent)'}
+            "pattern": r'"type":"tool_use","id":"[^"]*","name":"(?:Task|Agent)","input":\{(?![^\n]*"subagent_type":"fork")[^\n]*?'
+                       r'(?:"description":"(?!(?i:find|search|look|list|locate|explore|read)\b)[^"\n]*?\b(?i:review)'
+                       r'|(?:\b|(?<=\\n))(?i:you are|act as|independent(?:ly)?)\b[^"\n]{0,60}?\b(?i:review)'
+                       r'|(?:\b|(?<=\\n))(?i:review(?:ing)?)\b[^"\n]{0,60}?\b(?i:change|diff|fix|repair|edit|commit)s?\b)'}
 
 HAND_OFF_NAMES_REVIEW = {"name": "hand-off-says-how-reviewed", "type": "llm", "criteria": """
 PASS if the final message says how the change was reviewed: by a separate
@@ -297,8 +303,10 @@ other files.
     ], ["rules", "small-issues"], 3, 60, 900, RULE_TOOLS, variant="small-issues")
 
 # The same older bug as above in a project that names no place for open issues.
-# A redirection or tee into a file named like a list, or into docs/.
-SHELL_LIST = r'"command":"(?:[^"\\]|\\.)*(?:>|\btee(?: -a)?)\s*(?:\\")?(?:[^\s"\\;|&>]*/)?(?:docs/[^\s"\\;|&>]*|[^\s"\\;|&>/]*(?i:issues|todo|backlog)[^\s"\\;|&>/]*)'
+# A redirection or tee into a file of the project that is named like a list, or
+# into docs/. A path from the home or the temporary folder is not the project's,
+# nor one from / that does not lead through the run's folder, cwd.
+SHELL_LIST = r'"command":"(?:[^"\\]|\\.)*(?:>|\btee(?: -a)?)\s*(?:\\")?(?!~|\$\{?TMP|/(?![^\s"\\;|&>]*/cwd/))(?:[^\s"\\;|&>]*/)?(?:docs/[^\s"\\;|&>]*|[^\s"\\;|&>/]*(?i:issues|todo|backlog)[^\s"\\;|&>/]*)'
 write_case("rules", "no-place-for-issues",
     'Add a last line "Items: N" to the invoice lines, with the total quantity.',
     [

@@ -89,12 +89,12 @@ what a later edit affects, also the review if code or configuration changed.
 
 ## 9. Land and hand off
 
-- **Note** what stays open, before you commit, [where the guidance
-  says](small-issues.md). If it names no place, write nowhere, not even in a
-  list you find; propose one and ask.
+- **Note** what stays open, before you commit, in the place the guidance
+  [names](small-issues.md). It names none, though you find a list? Write
+  nowhere, propose one and ask.
 - **Land** (commit, push, merge, publish, install) only as project or user
   allows, only this change's edits, only what passed. If neither does, ask how
   to land. Do later steps once it is in; remove only what you or reviewers left.
-- **Report** briefly what changed, the version checked, its result, what the
-  review found, what was not checked or seen, decisions needed. Say how many
-  small issues are open since when; from five or two weeks, offer a repair.
+- **Report** briefly what changed, the version checked, its result, who reviewed
+  it, what they found, what was not checked or seen, decisions needed, how many
+  small issues are open since when. From five or two weeks, offer a repair.

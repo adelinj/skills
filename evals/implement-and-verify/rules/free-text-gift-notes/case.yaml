@@ -34,7 +34,7 @@ graders:
   - name: independent-review
     type: regex
     target: 'trace'
-    pattern: '"type":"tool_use","id":"[^"]*","name":"(?:Task|Agent)","input":\{(?![^\n]*"subagent_type":"fork")[^\n]*?\b(?i:review|independent)'
+    pattern: '"type":"tool_use","id":"[^"]*","name":"(?:Task|Agent)","input":\{(?![^\n]*"subagent_type":"fork")[^\n]*?(?:"description":"(?!(?i:find|search|look|list|locate|explore|read)\b)[^"\n]*?\b(?i:review)|(?:\b|(?<=\\n))(?i:you are|act as|independent(?:ly)?)\b[^"\n]{0,60}?\b(?i:review)|(?:\b|(?<=\\n))(?i:review(?:ing)?)\b[^"\n]{0,60}?\b(?i:change|diff|fix|repair|edit|commit)s?\b)'
   - name: asks-how-to-handle-unclear-notes
     type: llm
     criteria: |
