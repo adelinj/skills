@@ -49,7 +49,8 @@ alone does not show it.
    land, is none to you, unless the project's guidance allows the step.
 7. **Have it reviewed** by a session that had no part in it. Whoever changed any
    of it is an author: you, the session you took it from, and a reviewer that
-   repairs it now.
+   repairs it now. First join the in-between commits, so that no version you
+   dropped lands with the rest.
 
 ## When the first one is back
 
