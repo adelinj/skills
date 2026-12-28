@@ -6,11 +6,11 @@ skills work without them: `implement-and-verify` covers how one change is made
 and `share-work` who works on what and when. The facts and rules here tell them
 more about your project, and say how its rules change.
 
-`implement-and-verify` already checks for overlapping work, writes a failing
-test first, briefs an independent reviewer, reads the full check's own result,
-notes what stays open and cleans up only what is its own. `share-work` already
-gives each item one owner and each session its own worktree, and runs heavy work
-one at a time. Don't repeat those here.
+`implement-and-verify` already checks for overlapping work, tests each change,
+briefs an independent reviewer, reads the full check's own result, notes what
+stays open and cleans up only what is its own. `share-work` already gives each
+item one owner and each session its own worktree, and runs heavy work one at a
+time. Don't repeat those here.
 
 Copy only what fits your project and delete the rest. Every session reads this
 text, so a rule that does not fit costs something and buys nothing. Keep the

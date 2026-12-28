@@ -9,8 +9,8 @@ Search the project's open issues for the files you change and the others on your
 list. Repair a small one with this change if you change that place anyway, and
 its repair fits the request, needs no decision and has no owner. It is then part
 of the change: test it, name it in the brief, and take its line out with the
-change. Leave the others; at hand-off, name those in the files you changed, and
-why you left them.
+change, or once that has landed if Git does not track the list. Leave the
+others; at hand-off, name those in the files you changed, and why you left them.
 
 ## Report and note what stays open (steps 7 and 9)
 

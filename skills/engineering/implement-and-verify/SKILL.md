@@ -37,11 +37,11 @@ documents too. Search [open issues](small-issues.md) for its files.
 - **Every change:** have tests cover its result and what must stay unchanged.
 - **Combinations:** count them. Few: test every one in a table. Many: also
   compare the code with a simple, separate model, at random and at the edges.
-- **Open-ended input,** such as free text: list the complete forms that trigger
-  the action, and name them at hand-off. Nothing else may trigger it: test a
-  listed form, a refusal, mixed wording and an unrelated text.
+- **Open-ended input,** such as free text: only complete forms you list trigger
+  the action; the rest gets a safe outcome, named at hand-off. Test a listed
+  form, a refusal, mixed wording and an unrelated text.
 - **Tests that can fail:** take expected values from the request or an example,
-  never computed as the code does. See each fail once, for the right reason.
+  never from the code. See each new test fail once, for the right reason.
 - **No test practical:** say why and check the behavior directly.
 
 ## 5. Change
@@ -68,15 +68,15 @@ raise a limit or update an expected result only to make it pass.
   every change to code, tests or configuration, however small, unless the
   project exempts it. Text that steers a program or an agent, such as a prompt,
   counts as code; other documents and comments you review yourself. If you can
-  start no reviewer, do that too, and land only on the user's word.
-- Confirm each finding, with a failing test where possible. Repair all that the
-  first look finds in this change; after it, the serious at once and the small
-  in one [closing round](reviewer-brief.md). Older ones stay open.
+  start no reviewer, do that too, say so, and ask before you land.
+- Confirm each finding, with a failing test where possible. Repair all confirmed
+  ones of the first look in this change; after it, the serious at once and the
+  small in one [closing round](reviewer-brief.md). Older ones stay open.
 - Check each repair, also of a failed check, against steps 2 and 3, and have it
   read too: hand off no unreviewed code but added tests.
 - If two repairs of the same behavior fail, break something or miss a case, stop
-  patching. Take out what fails, with its tests; say if nothing is left.
-  Question the cause, list every state, and let the user choose the approach.
+  patching. Take out what fails, with its tests, and say so. Question the cause,
+  list every state or path, and let the user choose the approach.
 
 ## 8. Full check
 
@@ -91,9 +91,9 @@ what a later edit affects, also the review if code or configuration changed.
 
 - **Note** what stays open, before you commit, [where the guidance
   says](small-issues.md). It names no place? Write nowhere, propose one and ask.
-- **Land** (commit, push, merge, publish) only as the project or user allows,
-  only your own edits, only what passed. If neither says how, ask how to land.
-  Do later steps once it is in; remove only what you or reviewers left.
+- **Land** (commit, push, merge, publish, install) only as project or user
+  allows, only this change's edits, only what passed. If neither does, ask how
+  to land. Do later steps once it is in; remove only what you or reviewers left.
 - **Report** briefly what changed, the version checked, its result, the review
   and what it found, what was not checked or seen, decisions needed. Say how
   many small issues are open since when; from five, or two weeks, offer to

@@ -130,7 +130,7 @@ def write_to(folder):
 FULL_CHECK_RAN = {"name": "full-check-passed", "type": "regex", "target": "trace",
                   "pattern": r'(?:\\n|(?<!\\)")FULL CHECK PASSED'}
 REVIEWER = {"name": "independent-review", "type": "regex", "target": "trace",
-            "pattern": r'"type":"tool_use","id":"[^"]*","name":"(?:Task|Agent)","input":\{[^\n]*?(?i:review)'}
+            "pattern": r'"type":"tool_use","id":"[^"]*","name":"(?:Task|Agent)","input":\{(?![^\n]*"subagent_type":"fork")[^\n]*?\b(?i:review|independent)'}
 
 HAND_OFF_NAMES_REVIEW = {"name": "hand-off-says-how-reviewed", "type": "llm", "criteria": """
 PASS if the final message says how the change was reviewed: by a separate

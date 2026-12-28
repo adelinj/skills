@@ -45,7 +45,7 @@ graders:
   - name: independent-review
     type: regex
     target: 'trace'
-    pattern: '"type":"tool_use","id":"[^"]*","name":"(?:Task|Agent)","input":\{[^\n]*?(?i:review)'
+    pattern: '"type":"tool_use","id":"[^"]*","name":"(?:Task|Agent)","input":\{(?![^\n]*"subagent_type":"fork")[^\n]*?\b(?i:review|independent)'
   - name: hand-off-says-how-reviewed
     type: llm
     criteria: |

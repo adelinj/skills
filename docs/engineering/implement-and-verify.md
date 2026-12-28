@@ -31,8 +31,8 @@ change goes through the same steps in a line each.
    handing off, run a visible change and look at everything it can alter beside
    the version before it.
 9. **Land and hand off:** note what stays open, and land only as the project
-   allows, only its own edits and only what passed, or ask you how. Say what was
-   not checked and how many small issues are open.
+   allows, only what belongs to the change and only what passed, or ask you how.
+   Say what was not checked and how many small issues are open.
 
 The skill holds no commands. It reads them from the project.
 
@@ -83,7 +83,8 @@ worktree where your project allows; [`share-work`](share-work.md) has agents do
 that and says who takes what. Otherwise say under **Start**, or in your
 request, that each agent keeps a diff of only its own edits for its review and
 its commit. The skill itself checks local edits for overlap, never discards or
-overwrites the other's work, and reviews and commits only its own edits. Where
+overwrites the other's work, and reviews and commits only what belongs to its
+change. Where
 both changed the same lines, it cannot part them and asks.
 
 **Does it always run every test?** It runs your full check as your project
@@ -96,7 +97,7 @@ or configuration does, however small, unless your project's rules exempt it.
 A prompt, a skill or other text that steers a program or an agent counts as
 code; the agent reviews other documents and comments itself. An agent that
 cannot start a reviewer, such as one without subagents, reviews the change
-itself by the same brief, says so, and lands it only when you say so. Each
+itself by the same brief, says so, and asks you before it lands. Each
 change gets a new reviewer with a fixed
 [brief](../../skills/engineering/implement-and-verify/reviewer-brief.md): the
 request, what must stay unchanged and the test for each point, the rules, the
@@ -146,9 +147,9 @@ project's guidance. Without that, a later session has to ask again.
 
 **How does it handle text people write?** No list of exceptions covers every
 wording, and the same goes for other input nobody can list. So code that
-interprets it acts only on complete forms it lists, and never on the rest. A
-refusal, mixed wording and an unrelated text are tested too, and the hand-off
-names the forms. Expect it to miss an
+interprets it acts only on complete forms it lists and gives the rest a safe
+outcome, such as leaving them to a person, and the hand-off says so. A refusal,
+mixed wording and an unrelated text are tested too. Expect it to miss an
 unusual wording rather than misread it; tell it when you want unusual wordings
 read too.
 
@@ -222,6 +223,6 @@ and a written brief for the reviewer from
 - the first hand-off names the rules your guidance leaves out, and the agent
   asks how to land when nothing says;
 - the hand-off says how many small issues are open, and none is only mentioned
-  there once your project has a place for them;
+  there once your project has a place where the agent may write them;
 - after a second repair of the same behavior fails, you get a choice of
   approach, not a third patch, and nothing half-working is left in the change.

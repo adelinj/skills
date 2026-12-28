@@ -15,7 +15,8 @@ kept from an earlier change carries its own verdicts on that one.
   review and break the code once to see it fail.
 - **The rules** that apply, as paths and section names.
 - **The change:** where it is, its base and commits, and the command that shows
-  the diff: your own edits, new files too, without what others did.
+  the diff: all of this change, new files and work you took over too, without
+  edits that belong to other work.
 - **The list from step 3:** every other place that reads, writes, compares,
   copies, restores or shows what the change touches. Ask for each to be checked.
 - **Limits:** change no file in the checkout under review; keep scratch files,

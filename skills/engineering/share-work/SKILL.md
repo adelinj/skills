@@ -65,8 +65,8 @@ line below it, which the reviewer writes, or hands to you to copy unchanged:
   the closing round of `implement-and-verify`, or without that skill, only these
   count: the change falls short of the request, works worse than before, loses,
   exposes or silently changes data, has a test that cannot fail, or a repair of
-  that round must come out again. The owner notes the rest as open issues.
-- **Before you change code again,** note what is open, remove both, ask anew.
+  that round breaks anything. The owner notes the rest as open issues.
+- **Before you edit again, also tests,** note what is open, drop both, ask anew.
 - **No other, out of quota or half an hour silent?** A new independent reviewer
   reads it all; write its line. Late answers count; after landing, as new items.
 
