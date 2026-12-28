@@ -120,18 +120,21 @@ where the other one looks anyway.
 
 **What happens while a check waits?** The review and its repairs go on. The
 agent enters the line early, and when the turn comes the job takes the commit
-that was sent to the review last, if that review found nothing to repair. So
-nobody loses a place over a repair, and nothing lands that nobody read. Other
-work can land meanwhile, and a check of the version before it proves little.
-Where your project allows it, one job therefore brings in what landed, checks
-and lands, and stops at the first step that fails. The next job in the line then
-starts from what it landed.
+that was sent to the review last, if nobody who read it found something to
+repair. It looks at the answers once more before it lands. So nobody loses a
+place over a repair, and nothing lands that nobody read. Other work can land
+meanwhile, and a check of the version before it proves little. Where your
+project allows it, one job therefore brings in what landed, checks and lands,
+and stops at the first step that fails. The next job in the line then starts
+from what it landed. A heavy job that belongs to no change under review, such as
+a model run, only waits for its turn.
 
 **What if there is no waiting command?** The agent uses your project's lock.
 Without one, or when a named command cannot start there, it starts only when it
 sees nothing heavy running, and looks again at once: of two that began together,
-the later one stops. Where it cannot see that, as in some sandboxes, it tells
-you, with a line such as `Ready for the full check: 25 minutes`.
+only the first goes on. For these seconds both run, which only a waiting command
+or a lock prevents. Where the agent cannot see what runs, as in some sandboxes,
+it tells you, with a line such as `Ready for the full check: 25 minutes`.
 
 **Can one agent tell another that I said yes?** No. A message can bring a task
 or a finding and, where your project or you say so, a freed item. What needs

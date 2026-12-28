@@ -26,17 +26,16 @@ item or, in an issue tracker, in a comment of its own:
 Keep these fields in this order on one line, with no `;` in a value. Write
 `unknown` for a session name you do not see, and the worktree's folder where it
 has no branch. Give the local time, and paths from the repository's root, as
-narrow as you know them, without the list itself. A folder ends in `/`;
-functions or tests in parentheses, new ones too, limit the line to these places.
+narrow as you know them, without the list itself. A folder ends in `/`; places
+in parentheses, such as functions or new tests, limit the line to them.
 
 - **Look first,** at the list as the others see it now, not at your worktree's
   copy. Never take an owned item or change what another line covers. Choose
   another or, if asked for this one, tell the user who has it and ask, or agree
   with the owner: each names its places in the file, or one gives it up.
-- **Write the line before you start,** where every session sees it at once. In a
-  list that Git tracks, commit it alone and land it as the project allows, or
-  ask: nobody sees it on your branch. In a shared file change only your lines,
-  never write back a copy you read earlier.
+- **Write the line before you start,** where all see it at once. In a list that
+  Git tracks, commit it alone and land it as the project allows, or ask: nobody
+  sees your branch. Change only your lines; never write back an older copy.
 - **Read it again,** then and after a pause. If another line now covers any of
   it, take out what you just added and look again. If yours is gone, start over.
 - **More files?** Add them first, the same way. Check this before every commit.
@@ -45,7 +44,7 @@ functions or tests in parentheses, new ones too, limit the line to these places.
   before you change a file that another worktree changes too.
 - **Remove the line** and its reviews once the work has landed, before you clean
   up, or in the same change if Git tracks the list, and mark the item done. Cut
-  it down if a part has landed. If you stop, note there where the work is.
+  it down if a part has landed. If you stop, first note where the work is.
 - **The owner is gone?** A line never expires. Ask; after half an hour without
   an answer, tell the user what its branch and worktree hold. Only the user, or
   whoever the project names, frees the item. Go on from a copy of it all,
@@ -78,11 +77,12 @@ or more: a full check, an app build, a local model. Tell subagents.
   unless the job itself starts through it. If it did not run, try once more,
   then tell the user. Without such a command, take the project's lock.
 - **Neither works?** Say so, start only when you see nothing heavy running, and
-  look again at once: if another job began before yours, stop yours. If you
-  cannot see that, tell the user: `Ready for the full check: 25 minutes`.
-- **Enter the line early,** while the review goes on. When its turn comes, the
-  job takes the commit of the `Review` line, in a worktree of its own, and stops
-  unless its answer says `repair: none`. So you can repair until it starts.
+  look again at once: stop yours unless it clearly began first. If you cannot
+  see that, tell the user: `Ready for the full check: 25 minutes`.
+- **Enter the line early,** and go on with the review and its repairs. A job
+  that checks or lands the change takes, at its turn, the commit of the `Review`
+  line in a worktree of its own, and stops unless every answer to it says
+  `repair: none`, also right before landing.
 - **Others land while you wait.** Where the project allows, let the same job
   bring in what landed, check and land, and stop at the first step that fails.
   Have a resolved conflict reviewed; you can prepare it while you wait.
