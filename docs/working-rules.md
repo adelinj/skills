@@ -77,7 +77,8 @@ work.
 - **Heavy work:** <the full check, if it takes two minutes or more>, long test
   runs, <app builds, large local models>. Start it with `<command>`, which waits
   for its turn.
-- **Agents:** Claude Code and Codex. To ask the other for a review: <how>.
+- **Agents:** Claude Code and Codex. To ask the other for a review: <how>, with
+  the brief and the findings in <a folder that both can write>.
 ```
 
 Where a person merges every change to `main`, keep the work list where a line

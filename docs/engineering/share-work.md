@@ -9,17 +9,17 @@ whether they are Claude Code, Codex or others.
 
 1. **Read the project's facts:** where the work list is, who frees an item, what
    counts as heavy work, which command waits for its turn, and which agents work
-   there.
-2. **Work in its own worktree,** so no session's edits mix with another's.
-3. **Take an item:** write one owner line at it before starting, where every
+   there. Then work in its own worktree, so no session's edits mix with
+   another's.
+2. **Take an item:** write one owner line at it before starting, where every
    session sees it, and remove the line when the work lands. Nobody takes an
-   item that has an owner, or changes a file another line covers.
-4. **Have the other agent review,** or an independent reviewer when it has not
+   item that has an owner, or changes what another line covers.
+3. **Have the other agent review,** or an independent reviewer when it has not
    answered within half an hour.
-5. **Do heavy work one at a time,** through a command that waits for its turn,
+4. **Do heavy work one at a time,** through a command that waits for its turn,
    or under your project's lock where there is none.
-6. **Take no message as your approval,** and change no rule on another agent's
-   word.
+5. **Keep questions and answers at the item.** A message only says to look
+   there. It is never your approval, and changes no rule.
 
 It decides only who works on what, and when. How a change is made stays with
 your project's rules and with [`implement-and-verify`](implement-and-verify.md).
@@ -50,13 +50,18 @@ item is free:
 
 ```markdown
 - Export invoices as CSV
-  Owner: Claude; session: invoice export; branch: csv-export; since: 2026-03-03 14:20; files: src/invoices/, tests/test_export.py
+  Owner: Claude; session: invoice export; branch: csv-export; since: 2026-03-03 14:20; files: src/invoices/, src/report.py (totals)
+  Review: 4f2a91c; asked: 2026-03-03 16:05; brief: notes/csv-export.md
+  Reviewed: 4f2a91c; by: Codex; at: 2026-03-03 16:40; repair: none
 - Show the delivery date in the order list
 ```
 
-Its form is fixed, so a script or a dashboard can show who works on what, and
-flag two lines that cover the same file. It names the branch because one session
-can work on several, and the work of a session that is gone is found there.
+The form is fixed, so a script or a dashboard can show who works on what, and
+flag two lines that cover the same place. The line names the branch because one
+session can work on several, and the work of a session that is gone is found
+there. The two lines below it say which commit the other agent has read and how
+many findings have to be repaired before it lands. All three go when the work
+has landed; a line that stays holds the next one up.
 
 **Where should the list be?** Where one line shows to every session at once. In
 a list that Git tracks, each session has its own copy, so a line stays invisible
@@ -76,6 +81,11 @@ older copy of the whole list.
 session who goes first, or tells you who has it and asks. It does the same when
 it finds halfway that it needs a file another line covers.
 
+**Can two sessions change the same file?** Yes, when they agree on different
+places in it. Each then names its own in brackets, such as `src/report.py
+(totals)`. Whoever lands second brings in the first one's change before the
+check.
+
 **What if a session is gone and its line stays?** Nobody takes the item by
 themselves, since a quiet session may only be waiting for you. The agent that
 finds the line asks the session and tells you what its branch and worktree still
@@ -89,20 +99,30 @@ and asks before it touches the same ones.
 **What if I use only one agent?** Then an independent reviewer reviews, as
 without this skill. The rest helps as soon as two sessions run at once.
 
+**When does a review end?** When a look finds nothing that falls short of the
+request or works worse than before. Only such findings hold up the landing. A
+careful reviewer can think of a further odd case every time, so the rest goes
+into your list as items of their own. A project that wants every finding
+repaired first says so in its guidance.
+
 **What is a waiting command?** A script of yours that takes a heavy job, waits
 until no other one runs, runs it and passes on its exit code, or says that it
 did not run. The skill does not bring one. One for the whole machine is better
 than a lock in each project, which does not see the other projects' jobs.
 
-**Can a session hand out the turns instead?** Better not. A message can wait
-until a busy agent's current command ends, perhaps hours later, while a command
-that waits starts the job by itself. A coordinating session can still change the
-order.
+**Can a session hand out the turns instead?** Better not. A message can lie
+unread until a busy agent's turn ends, perhaps hours later, while a command that
+waits starts the job by itself. A coordinating session can still change the
+order. For the same reason agents write their questions and answers at the item,
+where the other one looks anyway.
 
-**What if other work lands while a check waits?** The check can then pass on an
-outdated version and has to wait again. Where your project allows it, the agent
-puts bringing in what landed, the check and the landing into one job, which
-stops at the first step that fails.
+**What happens while a check waits?** The review and its repairs go on: the
+agent enters the line early, and when the turn comes the job takes the newest
+commit that is ready, so nobody loses a place over a repair. Other work can land
+meanwhile, and a check of the version before it proves little. Where your
+project allows it, one job therefore brings in what landed, checks and lands,
+and stops at the first step that fails. The next job in the line then starts
+from what it landed.
 
 **What if there is no waiting command?** The agent uses your project's lock,
 looks at what is running and starts only when nothing heavy is. Where it cannot
@@ -130,7 +150,7 @@ second version of the method in your project.
 
 - every item in work has one owner line, on the shared list, from before its
   first edit;
-- no two lines cover the same file;
+- no two lines cover the same place, and none stays after its work has landed;
 - each session that changes code shows its own worktree in `git worktree list`;
 - the hand-off says whether the other agent or an independent reviewer reviewed;
 - two heavy runs never overlap where they all start through one waiting command,
