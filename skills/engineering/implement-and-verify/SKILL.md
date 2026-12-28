@@ -93,8 +93,8 @@ any check or look that a later edit affects, and the review if code changed.
 
 ## 9. Land and hand off
 
-- Name what is left open; note it or ask where: [small issues](small-issues.md).
-- Commit, push, merge, publish or install only as the project or user allows;
-  else ask how to land. Do the steps after landing; remove only what you or your
-  reviewers left. Report briefly what changed, the version checked, its result,
-  what the review found, what was not checked or seen, and any decision needed.
+- Commit, push, merge, publish or install only as the project or user allows,
+  else ask. Do the steps after landing; remove only what you or reviewers left.
+- Report briefly what changed, the version checked, its result, what the review
+  found, what was not checked or seen, any decision needed and what stays open.
+  [Note it](small-issues.md); no place named? Propose one and ask to use it.
