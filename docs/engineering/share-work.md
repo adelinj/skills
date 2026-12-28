@@ -97,8 +97,38 @@ goes on from a copy of the work that is there.
 go. Until you say, it compares its files with the changes in the other worktrees
 and asks before it touches the same ones.
 
-**What if I use only one agent?** Then an independent reviewer reviews, as
-without this skill. The rest helps as soon as two sessions run at once.
+**What if I use only one agent?** Then a new independent reviewer of the same
+kind reviews at once, as without this skill. The rest helps as soon as two
+sessions run at the same time.
+
+**Does it bring another agent into my project?** No. A review goes to another
+kind of agent only where your project's **Agents** fact names one, so name there
+only those that should work in it. To keep one out of a single task, say so in
+your request, which wins over the skill.
+
+**Can I switch it off and keep `implement-and-verify`?** Yes, neither needs the
+other. For one task, say so in your request. For one project, write in its
+guidance that agents do not use `share-work` there. To block it in the settings:
+
+- **Claude Code:** add this to `~/.claude/settings.json`, or to
+  `.claude/settings.json` in one project. Claude still lists the skill but can
+  no longer start it; you can, by its name.
+
+  ```json
+  {"permissions": {"deny": ["Skill(adelinj-skills:share-work)"]}}
+  ```
+
+- **Codex:** add this to `~/.codex/config.toml`. It takes the skill off the list
+  in every project; in a project's own `.codex/config.toml` it had no effect
+  when tried with version 0.179.
+
+  ```toml
+  [[skills.config]]
+  name = "adelinj-skills:share-work"
+  enabled = false
+  ```
+
+Rules on sharing work that stand in your own guidance stay in force.
 
 **When does a review end?** When a look confirms no more problems with the
 change: it does what was asked, nothing works worse than before, and its tests

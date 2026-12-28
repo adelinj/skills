@@ -47,6 +47,9 @@ Coding agents often fail in the same few ways:
   and heavy work one at a time.
   [Read the guide](docs/engineering/share-work.md).
 
+Each works without the other. The guide to `share-work` says
+[how to switch it off](docs/engineering/share-work.md#common-questions).
+
 ## Install
 
 Pick one way per agent; using two gives you every skill twice. Install it
