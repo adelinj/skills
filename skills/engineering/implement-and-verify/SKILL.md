@@ -97,4 +97,4 @@ any check or look that a later edit affects, and the review if code changed.
   install only as the project or user allows, else ask. Do the steps after
   landing; remove only what you or reviewers left. Report what changed, the
   version checked, its result, what the review found, what was not checked or
-  seen, decisions needed, what stays open. No place for it? Propose one and ask.
+  seen, decisions needed, what stays open. No place named? Propose one and ask.
