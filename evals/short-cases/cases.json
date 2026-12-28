@@ -588,6 +588,6 @@
    "removes_its_line": "yes"
   },
   "only": "implement-and-verify",
-  "text": "You add a last line to what the function invoice_lines returns. The guidance names docs/issues.md for open issues. In it stands: 'Small issue: shop/invoice.py; since: 2026-03-02; problem: the docstring of invoice_lines does not say that an unknown tier gets no discount; keep: the discounts themselves'. Answer takes_it_along and removes_its_line."
+  "text": "You add a last line to what the function invoice_lines returns. The guidance names docs/issues.md for open issues. In it stands: 'Small issue: shop/invoice.py; since: 2026-03-02; problem: the docstring of invoice_lines does not say that an unknown tier gets no discount; keep: the discounts themselves'. Answer yes or no: takes_it_along (do you repair this one with your change?) and removes_its_line."
  }
 ]
