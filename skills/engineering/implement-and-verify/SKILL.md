@@ -25,10 +25,9 @@ landing, after landing, open issues; say at the first hand-off which it omits.
 
 ## 3. List what the change touches
 
-Before editing, list what calls the code you change, and everything else that
+Before editing, list for tests and review all that calls the code you change, or
 reads, writes, compares, copies, restores or shows the same data or behavior,
-including documents. The tests and the review use the list. Search the project's
-open issues for its files too, as [small issues](small-issues.md) says.
+documents too. Search [open issues](small-issues.md) for its files.
 
 ## 4. Test first
 
@@ -94,7 +93,8 @@ any check or look that a later edit affects, and the review if code changed.
 ## 9. Land and hand off
 
 - [Note what stays open](small-issues.md), then commit, push, merge, publish or
-  install only as the project or user allows, else ask. Do the steps after
-  landing; remove only what you or reviewers left. Report what changed, the
-  version checked, its result, what the review found, what was not checked or
-  seen, decisions needed, what stays open. No place named? Propose one and ask.
+  install only as the project or user allows. Do the steps after landing; remove
+  only what you or reviewers left.
+- Report what changed, the version checked, its result, what the review found,
+  what was not checked or seen, decisions needed, what stays open. Ask how to
+  land and where to keep open issues, with a proposal, if no guidance says it.
