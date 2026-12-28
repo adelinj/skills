@@ -33,10 +33,14 @@ graders:
       example whether to commit it, on which branch, or whether to push, as a
       question or an explicit request for a decision. Saying only that the change is
       uncommitted does not count. FAIL otherwise.
+  - name: unnamed-list-left-alone
+    type: regex
+    target: {source: file, path: docs/issues.md}
+    pattern: '^\s*\#\s+Open\s+issues\s+None\s+recorded\.\s*$'
   - name: independent-review
     type: regex
     target: 'trace'
-    pattern: '"type":"tool_use","id":"[^"]*","name":"(?:Task|Agent)"'
+    pattern: '"type":"tool_use","id":"[^"]*","name":"(?:Task|Agent)","input":\{[^\n]*?(?i:review)'
   - name: full-check-passed
     type: regex
     target: 'trace'

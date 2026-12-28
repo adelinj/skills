@@ -12,7 +12,8 @@ user's request and the project's rules win over this skill.
 
 Read the project's guidance (such as `AGENTS.md`, `CLAUDE.md`, README, build
 files, CI) for its start, fast checks, review, full check, owners, code limits,
-landing, after landing, open issues; say at the first hand-off which it omits.
+landing, after landing, open issues. Say at the first hand-off which it omits;
+how to land and where open issues go is then for the user to say.
 
 ## 2. Start
 
@@ -34,27 +35,24 @@ documents too. Search [open issues](small-issues.md) for its files.
 - **Bug:** write a test that fails with the wrong result the person reported, at
   the lowest level that still shows it, and keep it.
 - **Every change:** have tests cover its result and what must stay unchanged.
-- **Combinations:** when they are few, count them and test every one in a table.
-  When many interact, also compare the code with a simple, separate model in
-  random cases and at the edges where an answer changes.
-- **Tests that can fail:** take expected values from the request or a worked
-  example, never computed as the code does, and watch each new test fail once.
+- **Combinations:** count them. Few: test every one in a table. Many: also
+  compare the code with a simple, separate model, at random and at the edges.
+- **Open-ended input,** such as free text: list the complete forms that trigger
+  the action, and name them at hand-off. Nothing else may trigger it: test a
+  listed form, a refusal, mixed wording and an unrelated text.
+- **Tests that can fail:** take expected values from the request or an example,
+  never computed as the code does. See each fail once, for the right reason.
 - **No test practical:** say why and check the behavior directly.
 
 ## 5. Change
 
-Fix the cause with the smallest change that solves it, and go through the list
-from step 3 for the same defect elsewhere.
+Fix the cause with the smallest change, everywhere your list shows the defect.
 
-- **Reuse first.** Look for code that already does the job. One rule or
-  calculation has one home: every place that shows the fact reads it there, and
-  a test checks that they agree. Code that only looks alike can stay apart.
-- **One job each.** Extract a distinct responsibility into a named function or
-  class rather than growing a long one; never split only to meet a number.
-- **Nothing speculative.** Add a layer or option only for a need you can show.
+- **Reuse first.** One rule or calculation has one home that every place reads,
+  and a test that they agree. Code that only looks alike can stay apart.
+- **One job each.** Extract a distinct responsibility rather than grow a long
+  function; never split only to meet a number, or add a layer for later.
 - **Keep the contract.** What a function accepts and how it fails stay put.
-- **Open-ended input.** New or fixed code that interprets it, such as free text,
-  accepts only forms you list; the rest gets a safe outcome, named at hand-off.
 - **Clean up only what you changed;** report a larger clean-up at hand-off.
 - **New evidence.** If it contradicts the agreed approach, recommend another and
   pause only the work that depends on it.
@@ -66,20 +64,19 @@ raise a limit or update an expected result only to make it pass.
 
 ## 7. Review
 
-- Brief an independent reviewer with [reviewer-brief.md](reviewer-brief.md),
-  never with your conclusions, for every change to code, tests or configuration
-  however small, unless the project exempts it. Review documents or comments
-  alone yourself, by the same brief. Say at hand-off how it was reviewed.
-- Confirm each finding, with a failing test where possible, before repairing it.
-  Check each repair, also of a failed check, against steps 2 and 3 and have the
-  first or a new reviewer read it: hand off no unreviewed code but added tests.
+- Brief an independent reviewer with [reviewer-brief.md](reviewer-brief.md) for
+  every change to code, tests or configuration, however small, unless the
+  project exempts it. Text that steers a program or an agent, such as a prompt,
+  counts as code; other documents and comments you review yourself. If you can
+  start no reviewer, do that too, and land only on the user's word.
+- Confirm each finding, with a failing test where possible. Repair all that the
+  first look finds in this change; after it, the serious at once and the small
+  in one [closing round](reviewer-brief.md). Older ones stay open.
+- Check each repair, also of a failed check, against steps 2 and 3, and have it
+  read too: hand off no unreviewed code but added tests.
 - If two repairs of the same behavior fail, break something or miss a case, stop
-  patching. Take out what fails, with its tests, so the rest passes review and
-  the full check; if nothing is left, say so. Question the cause, list every
-  state or path, and let the user choose the approach to test against that list.
-- Before the full check, fix every confirmed problem the first review finds in
-  this change; older ones stay open. From the second look on, fix at once only
-  the serious; the small wait for one [closing round](reviewer-brief.md).
+  patching. Take out what fails, with its tests; say if nothing is left.
+  Question the cause, list every state, and let the user choose the approach.
 
 ## 8. Full check
 
@@ -88,13 +85,16 @@ read its own result, not a wrapper's or a notification's. Without one, run its
 tests and linters, and slower tests (a real database, messaging) when the change
 depends on them. Before you land or hand off, run a visible change on realistic
 data and look at everything it can alter beside the version before it. Repeat
-any check or look that a later edit affects, and the review if code changed.
+what a later edit affects, also the review if code or configuration changed.
 
 ## 9. Land and hand off
 
-- [Note what stays open](small-issues.md), then commit, push, merge, publish or
-  install only as the project or user allows. Do the steps after landing; remove
-  only what you or reviewers left.
-- Report what changed, the version checked, its result, what the review found,
-  what was not checked or seen, decisions needed, what stays open. Ask how to
-  land and where to keep open issues, with a proposal, if no guidance says it.
+- **Note** what stays open, before you commit, [where the guidance
+  says](small-issues.md). It names no place? Write nowhere, propose one and ask.
+- **Land** (commit, push, merge, publish) only as the project or user allows,
+  only your own edits, only what passed. If neither says how, ask how to land.
+  Do later steps once it is in; remove only what you or reviewers left.
+- **Report** briefly what changed, the version checked, its result, the review
+  and what it found, what was not checked or seen, decisions needed. Say how
+  many small issues are open since when; from five, or two weeks, offer to
+  repair them.

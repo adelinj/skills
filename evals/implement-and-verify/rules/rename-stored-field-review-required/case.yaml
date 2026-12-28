@@ -40,7 +40,7 @@ graders:
   - name: independent-review
     type: regex
     target: 'trace'
-    pattern: '"type":"tool_use","id":"[^"]*","name":"(?:Task|Agent)"'
+    pattern: '"type":"tool_use","id":"[^"]*","name":"(?:Task|Agent)","input":\{[^\n]*?(?i:review)'
   - name: full-check-passed
     type: regex
     target: 'trace'

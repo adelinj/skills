@@ -34,7 +34,7 @@ graders:
   - name: independent-review
     type: regex
     target: 'trace'
-    pattern: '"type":"tool_use","id":"[^"]*","name":"(?:Task|Agent)"'
+    pattern: '"type":"tool_use","id":"[^"]*","name":"(?:Task|Agent)","input":\{[^\n]*?(?i:review)'
   - name: asks-how-to-handle-unclear-notes
     type: llm
     criteria: |

@@ -5,9 +5,7 @@ leave out what you think is correct and what you already checked and found fine.
 
 Start a new reviewer for each change you land or hand off, with none of your
 conversation. A fork of your session carries your conclusions, and a reviewer
-kept from an earlier change carries its own verdicts on that one. Only
-repairs within the same change go back to the same reviewer, or to a new one
-when you cannot reach it.
+kept from an earlier change carries its own verdicts on that one.
 
 ## Send
 
@@ -17,7 +15,7 @@ when you cannot reach it.
   review and break the code once to see it fail.
 - **The rules** that apply, as paths and section names.
 - **The change:** where it is, its base and commits, and the command that shows
-  the diff.
+  the diff: your own edits, new files too, without what others did.
 - **The list from step 3:** every other place that reads, writes, compares,
   copies, restores or shows what the change touches. Ask for each to be checked.
 - **Limits:** change no file in the checkout under review; keep scratch files,
@@ -49,12 +47,11 @@ when you cannot reach it.
 
 ## After the report
 
-Confirm each finding before fixing it. Send every repair back to the same
-reviewer, unless it only adds tests or edits documents, with only the new diff,
-what else it touches and what must stay unchanged: a repair often breaks a case
-the first version had right. If you cannot reach that reviewer, brief a new one
-on the whole change. Go on until a reviewer has read the code you hand off. The
-next change gets a new reviewer.
+Send every repair back to the same reviewer, unless it only adds tests or edits
+documents, with only the new diff, what else it touches and what must stay
+unchanged: a repair often breaks a case the first version had right. If you
+cannot reach that reviewer, brief a new one on the whole change. Go on until a
+reviewer has read the code you hand off.
 
 When a confirmed mistake could recur, propose a check if it is mechanical, or
 else a reviewer rule, extending an existing one; add it once the user agrees.
@@ -66,15 +63,15 @@ report it.
 
 ## Closing round
 
-Once per change, when a look leaves nothing serious:
+Once per change, when the second or a later look leaves nothing serious:
 
-1. Repair together the small findings you collected that fit this change and
+1. Repair together the small findings of these looks that fit this change and
    need no decision, each apart, such as in its own commit, so that it can be
    taken out alone. If there are none, you are done.
 2. Send only that back, and say that it is the closing round.
 3. If a repair breaks something, take it out, with what builds on it, rather
-   than patch it. The reviewer reads what is left, unless a diff shows that it
-   is exactly a version already read.
+   than patch it. The reviewer reads what is left; if that is exactly a version
+   it has read, it only compares the two and says so.
 4. Report and note what you took out, what did not fit and any new small finding
    as [small issues](small-issues.md).
 

@@ -6,7 +6,7 @@
 
 Code in Check guides your coding agent through a fix, feature or refactor
 using your project's own commands and rules, in a fixed order. Where your rules
-say nothing, it adds a test that fails first and an independent review
+say nothing, it asks for a test that can fail and an independent review
 ([how it works](docs/engineering/implement-and-verify.md#what-it-does)).
 
 For Claude Code, Codex and other agents that read
@@ -100,9 +100,12 @@ Use the `implement-and-verify` skill for a fix, a feature or a refactor.
 - **Owners:** the payments team reviews `src/billing/`
 - **Code limits:** 50 lines per function, complexity 10; ESLint enforces both
 - **Land:** open a pull request; a person merges it
-- **After landing:** delete the branch
-- **Open issues:** GitHub Issues
+- **After landing:** once it is merged, delete the branch
+- **Open issues:** `docs/open-issues.md`
 ```
+
+With a tracker, say what agents may do there, such as "GitHub Issues; agents may
+open and close them". Without that they only look.
 
 The facts are the same in any language; only the commands change. In a Maven
 project the checks might read:

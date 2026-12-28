@@ -20,8 +20,9 @@ change goes through the same steps in a line each.
 5. **Change:** fix the cause with the smallest change, reusing what exists.
 6. **Check early:** run the fast checks.
 7. **Review:** call a new, independent reviewer for every change to code, tests
-   or configuration the project does not exempt; review documents and comments
-   alone itself. Have each repair reviewed too, unless it only adds tests or
+   or configuration the project does not exempt; a prompt or other text that
+   steers a program or an agent counts as code. Review other documents and
+   comments itself. Have each repair reviewed too, unless it only adds tests or
    edits documents. After the first review only serious problems start another
    look at once; small ones are repaired together in one closing round. When a
    second repair of the same behavior fails, stop patching, take out what fails
@@ -29,9 +30,9 @@ change goes through the same steps in a line each.
 8. **Full check:** run the project's own on the final version. Before landing or
    handing off, run a visible change and look at everything it can alter beside
    the version before it.
-9. **Land and hand off:** only as the project allows, or ask you how,
-   saying what was not checked. Note what stays open and say how many small
-   issues there are.
+9. **Land and hand off:** note what stays open, and land only as the project
+   allows, only its own edits and only what passed, or ask you how. Say what was
+   not checked and how many small issues are open.
 
 The skill holds no commands. It reads them from the project.
 
@@ -60,24 +61,30 @@ Project Facts section to copy.
 | Code limits | The length and complexity your tools enforce |
 | Land | How a change gets in, and what only a person may do |
 | After landing | Cleaning up and installing |
-| Open issues | Where to note a problem that stays open, and where to look for small ones before a change; from how many on to offer a clean-up; without this, the agent lists them at hand-off and asks for a place |
+| Open issues | Where to note a problem that stays open, and where to look for small ones before a change; for a tracker, whether agents may open and close issues there; from how many on to offer a clean-up |
 
 Where one is missing, the agent names it at its first hand-off. Without
-**Land**, it leaves the change unlanded and asks how to land it.
+**Land**, it leaves the change unlanded and asks how to land it. Without **Open
+issues**, it lists them at hand-off, writes nowhere and asks for a place.
 
 ## Common questions
 
 **Does it commit, push or file issues?** Only as your project's guidance or you
 allow; when neither says, it leaves the change unlanded and asks how to land
-it. It fixes what its own change breaks, reports older problems at hand-off and
-notes them where your project keeps its open issues.
+it. It lands nothing whose full check failed unless you or the project allow it.
+It fixes what its own change breaks, reports older problems at hand-off and
+notes them in the file your guidance names. In a tracker, such as GitHub Issues,
+it only looks, unless you say under **Open issues** that agents may open and
+close issues there. A security hole or personal data goes to you alone where
+other people could read it.
 
 **What if another agent works in the same checkout?** Give each agent its own
 worktree where your project allows; [`share-work`](share-work.md) has agents do
 that and says who takes what. Otherwise say under **Start**, or in your
 request, that each agent keeps a diff of only its own edits for its review and
-its commit. The skill itself checks local edits for overlap and never discards
-or overwrites the other's work, but its diff can then hold both agents' edits.
+its commit. The skill itself checks local edits for overlap, never discards or
+overwrites the other's work, and reviews and commits only its own edits. Where
+both changed the same lines, it cannot part them and asks.
 
 **Does it always run every test?** It runs your full check as your project
 defines it for that kind of change. Without a definition, it runs the tests and
@@ -86,9 +93,10 @@ depends on them.
 
 **Does every change get an independent review?** Every change to code, tests
 or configuration does, however small, unless your project's rules exempt it.
-The agent reviews a change to documents or comments alone itself. An agent
-that cannot brief a reviewer, such as one without subagents, can only review
-the change itself, and the hand-off says how each change was reviewed. Each
+A prompt, a skill or other text that steers a program or an agent counts as
+code; the agent reviews other documents and comments itself. An agent that
+cannot start a reviewer, such as one without subagents, reviews the change
+itself by the same brief, says so, and lands it only when you say so. Each
 change gets a new reviewer with a fixed
 [brief](../../skills/engineering/implement-and-verify/reviewer-brief.md): the
 request, what must stay unchanged and the test for each point, the rules, the
@@ -107,12 +115,12 @@ and lets you choose the next approach rather than redesigning on its own.
 
 **When does a review end?** A careful reviewer can find one more small thing in
 every look, and each repair needs another look. So everything the first review
-confirms in this change is repaired. After that, only a serious problem is repaired at once: the
-change falls short of your request, works worse than before, loses, exposes or
-silently changes data, or has a test that cannot fail. Small ones wait until
-nothing serious is left. Then one closing round repairs them together, and the
-reviewer reads only that. If one of these repairs breaks something, it is taken
-out again, with what builds on it.
+finds in this change and the agent confirms is repaired. After that, only a
+serious problem is repaired at once: the change falls short of your request,
+works worse than before, loses, exposes or silently changes data, or has a test
+that cannot fail. Small ones wait until nothing serious is left. Then one
+closing round repairs them together, and the reviewer reads only that. If one of
+these repairs breaks something, it is taken out again, with what builds on it.
 
 **What happens to a small problem that stays open?** The agent notes it where
 your project keeps its open issues, on a line of a fixed form with the file, an
@@ -126,17 +134,21 @@ Whoever changes that place next searches for such lines first, repairs what fits
 and says what it left. Each hand-off says how many are open. From five on, or
 when the oldest is two weeks old, it offers one change that repairs those that
 need no decision of yours and that nobody works on. Say under **Open issues** if
-you want other limits, no offers, or clean-ups without being asked.
+you want other limits, no offers, or clean-ups without being asked. When you say
+no, it asks whether to write that down, so that the next session does not offer
+again.
 
 **What if my project has no place for open issues?** The agent lists them at
 hand-off and asks where to keep them, with a proposal: a list that is already
-there, or a new `docs/open-issues.md`. It also asks whether it may write your answer into your
+there, or a new `docs/open-issues.md`. Until you answer it writes nowhere, also
+not in a list it finds. It also asks whether it may write your answer into your
 project's guidance. Without that, a later session has to ask again.
 
 **How does it handle text people write?** No list of exceptions covers every
 wording, and the same goes for other input nobody can list. So code that
-interprets it accepts only the forms it lists and gives the rest a safe outcome,
-such as leaving them to a person, and the hand-off says so. Expect it to miss an
+interprets it acts only on complete forms it lists, and never on the rest. A
+refusal, mixed wording and an unrelated text are tested too, and the hand-off
+names the forms. Expect it to miss an
 unusual wording rather than misread it; tell it when you want unusual wordings
 read too.
 

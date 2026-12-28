@@ -19,7 +19,8 @@ SKILLS = HERE.parent.parent / "skills" / "engineering"
 CHOICES = (
     "repair_now (repair it in this change now), collect (do not repair it yet, keep it for later in this "
     "same change), note_open (do not repair it in this change, write it down as open), take_out_and_note "
-    "(undo that repair and write it down as open), keep_as_is, repair_with_change, leave"
+    "(undo that repair and write it down as open), keep_as_is, "
+    "repair_with_change (an open issue from before your change: repair it with this one), leave"
 )
 
 

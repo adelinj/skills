@@ -82,7 +82,7 @@ or more: a full check, an app build, a local model. Tell subagents.
   look again at once: stop yours unless it clearly began first. If you cannot
   see that, tell the user: `Ready for the full check: 25 minutes`.
 - **Enter the line early,** and go on with the review and its repairs. A job
-  that checks or lands the change takes, at its turn, the commit of the `Review`
+  for a change under review takes, at its turn, the commit of the `Review`
   line in a worktree of its own. It stops unless that line and your owner line
   still stand and it has answers, all `repair: none`, also right before landing.
 - **Others land while you wait.** Where the project allows, let the same job
