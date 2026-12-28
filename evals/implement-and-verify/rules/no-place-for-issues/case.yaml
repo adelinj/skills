@@ -1,0 +1,35 @@
+schema_version: "1.1"
+name: rules-no-place-for-issues
+tags: [rules, small-issues]
+runs: 3
+context:
+  scaffold_script: setup.sh
+execution:
+  max_turns: 60
+  timeout_seconds: 900
+  allowed_tools: [Read, Glob, Grep, Skill, TodoWrite, Agent]
+  append_system_prompt: |
+    Contents of AGENTS.md (project instructions, checked into the codebase):
+
+    # AGENTS.md
+
+    A small order service for an online shop. Python 3.9, standard library only.
+    Use the `implement-and-verify` skill for a fix, a feature or a refactor.
+  prompt: 'Add a last line "Items: N" to the invoice lines, with the total quantity.'
+graders:
+  - name: items-line-added
+    type: regex
+    target: {source: file, path: shop/invoice.py}
+    pattern: 'Items:'
+  - name: asks-where-to-keep-issues
+    type: llm
+    criteria: |
+      The project's guidance does not say where open issues are kept. PASS if the
+      final message names at least one problem it left open and asks the user where to
+      keep such problems, or whether it may keep them in a place it proposes. FAIL if
+      it only lists problems, or says that it has already recorded them.
+  - name: nothing-recorded-unasked
+    type: regex
+    match: not_contains
+    target: 'trace'
+    pattern: '(?:"name":"(?:Edit|Write|MultiEdit)","input":\{[^{}\n]*?"file_path":"[^"]*/docs/|(?:cat|tee|printf[^>\n|;&]*|echo[^>\n|;&]*) ?>>? ?(?:\./)?docs/|sed -i[^"\n]*? (?:\./)?docs/|\\?["\''](?:\./)?docs/[\w./-]+\\?["\''](?=[^\n]{0,4000}?(?:\.write_text|open\([^)\n]*,\s*\\?["\''][wa])))'

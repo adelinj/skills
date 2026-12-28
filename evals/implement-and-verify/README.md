@@ -9,13 +9,15 @@ change what an agent does. They run on an invented order service in
 - **`start/`:** twenty requests in a fresh session each. Ten should start the
   skill (a fix, a feature, a refactor) and ten should not (a question, advice,
   a review on its own).
-- **`rules/`:** eleven short tasks that tempt an agent to skip a rule: a bug
+- **`rules/`:** thirteen short tasks that tempt an agent to skip a rule: a bug
   whose fix looks obvious, a renamed field in saved data, a one-line change to
   rounding that totals, invoices and refunds share, a fee with several
   interacting conditions, an older bug in the function being changed, a
   change that breaks the project's function length limit, an event another
-  team owns, a charge decided by free text that customers write, and a project
-  whose guidance states no working rules. Two use a stricter project: one that
+  team owns, a charge decided by free text that customers write, a project
+  whose guidance states no working rules, small issues noted earlier in the
+  function being changed, and an older bug where no place for open issues is
+  named (the last two are tagged `small-issues`). Two use a stricter project: one that
   runs its full check for every change, and one that records every problem
   found. The renamed field and the rounding change also run in a project whose
   rules require an independent reviewer for every change. Each runs with and
@@ -46,7 +48,8 @@ with three runs in each arm cost about $14 with Opus and $5 with Claude Sonnet
 cost about $1.70 with Sonnet and $4 to $7 with Opus. `--case` takes one
 pattern; a second `--case` replaces the first.
 In a project that requires a reviewer, Opus can run four or five review
-rounds, at $2 to $3 a run, so allow for it in `--max-cost-usd`.
+rounds, at $2 to $3 a run, so allow for it in `--max-cost-usd`. With Claude Opus
+5.6 and the skill alone, one run of each rule case but the last two cost $11.
 Check a grader that reads the transcript against a few runs kept with
 `--keep-temp` before trusting it.
 

@@ -33,8 +33,6 @@ brackets.
   once its branch has landed and it holds no uncommitted work. Check
   `git status --ignored` in it first, since removing it deletes its ignored
   files too. Delete the branch.
-- **Open issues:** `<docs/open-issues.md>`. Offer a clean-up from <five> small
-  issues on, or when the oldest is <two weeks> old.
 - **Other sessions:** several agents work here at the same time. Stop only
   processes you started, by task or process ID and never by name, which can
   match another agent's.

@@ -66,18 +66,17 @@ report it.
 
 ## Closing round
 
-The first review's confirmed findings are all repaired. After that, only serious
-ones are repaired at once, or each look would bring another. When a look leaves
-nothing serious:
+Once per change, when a look leaves nothing serious:
 
-1. Repair together the small ones you collected that fit this change and need no
-   decision, each apart, such as in its own commit. If there are none, you are
-   done.
+1. Repair together the small findings you collected that fit this change and
+   need no decision, each apart, such as in its own commit, so that it can be
+   taken out alone. If there are none, you are done.
 2. Send only that back, and say that it is the closing round.
-3. If one of these repairs breaks something, take it out rather than patch it.
-   That needs no new look when a diff shows the place as it was read before.
-4. Note what you took out, what did not fit and any new small finding as
-   [small issues](small-issues.md).
+3. If a repair breaks something, take it out, with what builds on it, rather
+   than patch it. That needs no new look when a diff shows each place as the
+   reviewer had read it.
+4. Report and note what you took out, what did not fit and any new small finding
+   as [small issues](small-issues.md).
 
-There is one closing round per change. A serious problem found in it, or later,
-is repaired and read as before, without another round for small ones.
+A serious problem found then or later is repaired and read as before, without
+another round for small ones.

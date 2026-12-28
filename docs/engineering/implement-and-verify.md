@@ -60,7 +60,7 @@ Project Facts section to copy.
 | Code limits | The length and complexity your tools enforce |
 | Land | How a change gets in, and what only a person may do |
 | After landing | Cleaning up and installing |
-| Open issues | Where to note a problem that stays open, and where to look for small ones before a change; from how many on to offer a clean-up; without this, the agent lists them at hand-off and asks once for a place |
+| Open issues | Where to note a problem that stays open, and where to look for small ones before a change; from how many on to offer a clean-up; without this, the agent lists them at hand-off and asks for a place |
 
 Where one is missing, the agent names it at its first hand-off. Without
 **Land**, it leaves the change unlanded and asks how to land it.
@@ -69,8 +69,8 @@ Where one is missing, the agent names it at its first hand-off. Without
 
 **Does it commit, push or file issues?** Only as your project's guidance or you
 allow; when neither says, it leaves the change unlanded and asks how to land
-it. It fixes what its own change breaks, and notes older problems where your
-project keeps its open issues.
+it. It fixes what its own change breaks, reports older problems at hand-off and
+notes them where your project keeps its open issues.
 
 **What if another agent works in the same checkout?** Give each agent its own
 worktree where your project allows; [`share-work`](share-work.md) has agents do
@@ -112,7 +112,7 @@ change falls short of your request, works worse than before, loses, exposes or
 silently changes data, or has a test that cannot fail. Small ones wait until
 nothing serious is left. Then one closing round repairs them together, and the
 reviewer reads only that. If one of these repairs breaks something, it is taken
-out again.
+out again, with what builds on it.
 
 **What happens to a small problem that stays open?** The agent notes it where
 your project keeps its open issues, on a line of a fixed form with the file, an
@@ -122,15 +122,16 @@ example and what its repair must keep:
 Small issue: src/report.py; since: 2026-03-03; problem: a month without orders prints an empty line; keep: the footer
 ```
 
-Whoever changes that place next searches for such lines first, and repairs what
-fits. Each hand-off says how many are open, and from five on, or when one is two
-weeks old, offers one change that clears them. Say under **Open issues** if you
-want other limits, or clean-ups without being asked.
+Whoever changes that place next searches for such lines first, repairs what fits
+and says what it left. Each hand-off says how many are open. When five need no
+decision of yours and nobody works on them, or one of these is two weeks old, it
+offers one change that repairs them. Say under **Open issues** if you want other
+limits, no offers, or clean-ups without being asked.
 
 **What if my project has no place for open issues?** The agent lists them at
-hand-off and asks you once where to keep them, with a proposal, such as
-`docs/open-issues.md`. It writes your answer into your project's guidance, so no
-session asks again.
+hand-off and asks where to keep them, with a proposal, such as
+`docs/open-issues.md`. It also asks whether it may write your answer into your
+project's guidance. Without that, a later session has to ask again.
 
 **How does it handle text people write?** No list of exceptions covers every
 wording, and the same goes for other input nobody can list. So code that

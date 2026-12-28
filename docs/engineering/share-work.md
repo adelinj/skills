@@ -130,11 +130,12 @@ guidance that agents do not use `share-work` there. To block it in the settings:
 
 Rules on sharing work that stand in your own guidance stay in force.
 
-**When does a review end?** As
-[`implement-and-verify`](implement-and-verify.md#common-questions) says: after
-one closing round for the small problems, only a serious one still holds up the
-landing. The number in the `Reviewed` line says how many must be repaired before
-that. What stays open goes where your project keeps its open issues.
+**When does a review end?** With
+[`implement-and-verify`](implement-and-verify.md#common-questions), as it says:
+small problems are repaired once more together, in a closing round, and from then
+on only a serious one holds up the landing. Without that skill only serious ones
+ever do. The number in the `Reviewed` line says how many must be repaired before
+the landing. What stays open goes where your project keeps its open issues.
 
 **What is a waiting command?** A script of yours that takes a heavy job, waits
 until no other one runs, runs it and passes on its exit code, or says that it

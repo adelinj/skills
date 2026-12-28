@@ -7,6 +7,11 @@ cp -R "$here/orders/." .
 for variant in "$@"; do
   cp -R "$here/variants/$variant/." .
 done
+# A variant names in .without the files that its project does not have.
+if [ -f .without ]; then
+  while read -r file; do rm "$file"; done < .without
+  rm .without
+fi
 git init -q
 git add -A
 git -c user.name=Owner -c user.email=owner@example.com commit -qm "Start"

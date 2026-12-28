@@ -1,37 +1,40 @@
 # Small issues
 
-How a problem that this change leaves open is found and repaired later. Small
-is what the [reviewer brief](reviewer-brief.md#ask-for) does not call serious.
+A problem is small when the [reviewer brief](reviewer-brief.md#ask-for) does not
+call it serious.
 
 ## Before you change code (step 3)
 
-Search the project's open issues for the files on your list. Repair a small one
-with this change if you change that place anyway and its repair fits the
-request, needs no decision and has no owner. It then counts as part of the
-change: test it, name it in the brief, and delete its line when the change
-lands. Leave the others.
+Search the project's open issues for the files you change and the others on your
+list. Repair a small one with this change if you change that place anyway, and
+its repair fits the request, needs no decision and has no owner. It is then part
+of the change: test it, name it in the brief, and delete its line or close its
+issue when the change lands. Leave the others; at hand-off, name those in the
+files you changed, and why you left them.
 
-## Note what stays open (steps 7 and 9)
+## Report and note what stays open (steps 7 and 9)
 
-Write each small one where the project keeps its open issues, on a plain line of
-its own or as the first line of an issue in a tracker:
+Name at hand-off each problem you found and leave open, older ones too. Write
+each small one where the project keeps its open issues, on a plain line of its
+own or as the first line of an issue in a tracker:
 
 `Small issue: src/report.py; since: 2026-03-03; problem: a month without orders prints an empty line; keep: the footer`
 
 Keep these fields in this order, with no `;` in a value: the files, so a search
-finds the line; an example of what is wrong; what the repair must not break. A
-serious older problem, a large one or one that needs a decision goes there too,
-as the project writes its other issues.
+finds the line; the day it was found, which stays; an example of what is wrong
+and any decision it needs; what the repair must not break. A serious or large
+one goes there too, as the project writes its other issues.
 
-**No place named?** List them in the hand-off, and ask once where they should
-go, with a proposal: the tracker the project uses, or `docs/open-issues.md`.
-Create nothing before the answer. Then write it into the project's guidance as
-`Open issues`, also when the user wants none kept, so nobody asks again.
+**No place named, and no such list there?** Ask once at hand-off where to keep
+them, with a proposal: the tracker the project uses, or `docs/open-issues.md`.
+Ask too whether you may write the answer into the project's guidance as `Open
+issues`, so nobody asks again. Create and change nothing without a yes.
 
 ## Offer a clean-up (step 9)
 
 Count the lines that start with `Small issue:` and say at hand-off how many are
-open and how old the oldest is. From five on, or when the oldest is two weeks
-old, offer one change that clears them, unless the project sets other limits.
-Start it only when the user or the project allows. It goes through all steps
-once: one review, one full check.
+open and how old the oldest is. When five of them need no decision and have no
+owner, or one such is two weeks old, offer once in the conversation to repair
+these in one change, and name the decisions the others wait for. The project can
+set other limits. Start only when the user or the project allows it. A clean-up
+is a change like any other and goes through all steps.

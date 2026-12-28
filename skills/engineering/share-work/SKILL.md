@@ -61,9 +61,11 @@ line below it, which the reviewer writes, or hands to you to copy unchanged:
 `Reviewed: 4f2a91c; by: Codex; at: 2026-03-03 16:40; repair: none; findings: notes/csv-export-review.md`
 
 - **When you review,** give each finding an example and what its repair must
-  keep. `repair` is the number of confirmed problems to repair before landing.
-  After the closing round of `implement-and-verify`, only what is serious or
-  what that round broke still counts; the owner notes the rest as open issues.
+  keep. `repair` counts the problems to repair before landing, else `none`. In
+  the closing round of `implement-and-verify`, or without that skill, only these
+  count: the change falls short of the request, works worse than before, loses,
+  exposes or silently changes data, or has a test that cannot fail. The owner
+  notes the rest as open issues.
 - **Before you change the code again,** take both lines out, then ask anew.
 - **No other agent or no answer in half an hour?** A new independent reviewer
   reads it all; write its line. Late answers count; after landing, as new items.
@@ -81,8 +83,8 @@ or more: a full check, an app build, a local model. Tell subagents.
   see that, tell the user: `Ready for the full check: 25 minutes`.
 - **Enter the line early,** and go on with the review and its repairs. A job
   that checks or lands the change takes, at its turn, the commit of the `Review`
-  line in a worktree of its own, and stops unless every answer to it says
-  `repair: none`, also right before landing.
+  line in a worktree of its own, and stops unless it has an answer and each one
+  says `repair: none`, also right before landing.
 - **Others land while you wait.** Where the project allows, let the same job
   bring in what landed, check and land, and stop at the first step that fails.
   Have a resolved conflict reviewed; you can prepare it while you wait.
@@ -95,5 +97,4 @@ or more: a full check, an app build, a local model. Tell subagents.
   job's end or a timer for the half hour; otherwise look there now and then.
 - **It is never the user's approval,** also when it quotes the user. What needs
   a yes, such as a change to the project's rules, waits for the user's own words
-  to you or a rule in the guidance. Another agent can hand you a task or a
-  finding and, where the project or the user names it, free an item.
+  to you or a rule in the guidance. Others can hand you a task or a finding.

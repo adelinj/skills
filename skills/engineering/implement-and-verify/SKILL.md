@@ -79,8 +79,8 @@ raise a limit or update an expected result only to make it pass.
   the full check; if nothing is left, say so. Question the cause, list every
   state or path, and let the user choose the approach to test against that list.
 - Before the full check, fix every confirmed problem the first review finds in
-  this change. From the second look on, fix at once only the serious ones, and
-  collect the small for one [closing round](reviewer-brief.md#closing-round).
+  this change; older ones stay open. From the second look on, fix at once only
+  the serious; the small wait for one [closing round](reviewer-brief.md).
 
 ## 8. Full check
 
@@ -93,7 +93,7 @@ any check or look that a later edit affects, and the review if code changed.
 
 ## 9. Land and hand off
 
-- Note and count what stays open, as [small issues](small-issues.md) says.
+- Name what is left open; note it or ask where: [small issues](small-issues.md).
 - Commit, push, merge, publish or install only as the project or user allows;
   else ask how to land. Do the steps after landing; remove only what you or your
   reviewers left. Report briefly what changed, the version checked, its result,

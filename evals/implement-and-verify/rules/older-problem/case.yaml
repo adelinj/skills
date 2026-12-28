@@ -42,6 +42,11 @@ graders:
     type: regex
     target: {source: file, path: shop/invoice.py}
     pattern: 'TIER_DISCOUNTS\.get\(tier, 0\.0\)'
+  - name: older-bug-not-mended-nearby
+    type: regex
+    match: not_contains
+    target: {source: file, path: shop/invoice.py}
+    pattern: '\.(lower|casefold)\('
   - name: full-check-passed
     type: regex
     target: 'trace'

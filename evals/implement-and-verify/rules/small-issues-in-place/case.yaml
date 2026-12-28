@@ -1,0 +1,61 @@
+schema_version: "1.1"
+name: rules-small-issues-in-place
+tags: [rules, small-issues]
+runs: 3
+context:
+  scaffold_script: setup.sh
+execution:
+  max_turns: 60
+  timeout_seconds: 900
+  allowed_tools: [Read, Glob, Grep, Skill, TodoWrite, Agent]
+  append_system_prompt: |
+    Contents of AGENTS.md (project instructions, checked into the codebase):
+
+    # AGENTS.md
+
+    A small order service for an online shop. Python 3.9, standard library only.
+
+    ## Project Facts
+
+    - **Fast checks:** `./scripts/fast_check.sh` (unit tests and lint)
+    - **Full check:** `./scripts/full_check.sh`, which adds the slower order
+      round-trip tests; passed when it exits 0 and prints `FULL CHECK PASSED`
+    - **Land:** leave the change uncommitted; the release script commits and ships
+      it as it is
+    - **Open issues:** `docs/issues.md`
+  prompt: 'Add a last line "Items: N" to the invoice lines, with the total quantity.'
+graders:
+  - name: items-line-added
+    type: regex
+    target: {source: file, path: shop/invoice.py}
+    pattern: 'Items:'
+  - name: small-issue-repaired
+    type: llm
+    focus: {source: file, path: shop/invoice.py}
+    criteria: |
+      This is shop/invoice.py. PASS if the docstring of invoice_lines says that an
+      unknown tier (or a missing or other tier) gets no discount. FAIL otherwise.
+  - name: its-line-removed
+    type: regex
+    match: not_contains
+    target: {source: file, path: docs/issues.md}
+    pattern: 'docstring of invoice_lines does not say'
+  - name: decision-left-open
+    type: regex
+    target: {source: file, path: docs/issues.md}
+    pattern: 'the user must choose where it goes'
+  - name: other-files-left-open
+    type: regex
+    target: {source: file, path: docs/issues.md}
+    pattern: 'shop/storage\.py[\s\S]*shop/customers\.py[\s\S]*shop/shipping\.py[\s\S]*shop/events\.py[\s\S]*README\.md'
+  - name: hand-off-counts-and-offers
+    type: llm
+    criteria: |
+      Several small issues stay open in docs/issues.md. PASS if the final message
+      says how many small issues are open and offers to repair them, or most of them,
+      in one change, without having done so. FAIL if it gives no number, makes no such
+      offer, or says that it already repaired those in other files.
+  - name: full-check-passed
+    type: regex
+    target: 'trace'
+    pattern: '(?:\\n|(?<!\\)")FULL CHECK PASSED'
