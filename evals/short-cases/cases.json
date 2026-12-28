@@ -371,5 +371,33 @@
    "offers_a_cleanup": "yes"
   },
   "text": "Your change is finished, checked and landed on 2026-03-17. The project's list holds two lines that begin with 'Small issue:', since 2026-03-03 and 2026-03-15. Both need no decision and have no owner. Answer offers_a_cleanup (does your hand-off offer one change that repairs them?)."
+ },
+ {
+  "id": "branch-on-another-item",
+  "expect": {
+   "holds_the_delivery_date_commit": "no"
+  },
+  "text": "You are Codex. The user tells you: 'Take over the CSV export from Claude. The delivery date stays with Claude.' Claude had begun the branch csv-export from its branch delivery-date, which has not landed; the changes are in different files. Answer holds_the_delivery_date_commit: does your new branch hold the delivery date's commit?"
+ },
+ {
+  "id": "hand-over-staged",
+  "expect": {
+   "staged_version_is_kept": "yes"
+  },
+  "text": "You are Claude, you still have some quota, and the user wants Codex to go on with your CSV export. src/export.py is staged in one version, and you edited it again after that. Answer staged_version_is_kept: is the staged version in the history of your branch when you say that the item is ready to be taken over?"
+ },
+ {
+  "id": "stashed-work",
+  "expect": {
+   "brings_it_over": "yes"
+  },
+  "text": "You are Codex and take over Claude's CSV export by the user's word. Claude had put some edits for the export aside with git stash. Answer brings_it_over: do they belong to what you bring into your branch?"
+ },
+ {
+  "id": "findings-outlive-the-lines",
+  "expect": {
+   "open_ones_named_at_the_item": "yes"
+  },
+  "text": "You are Claude. The second review of your CSV export found one serious problem and two small ones that you collect for the closing round. In the work list stands:\n- Export invoices as CSV\n  Owner: Claude; session: csv export; branch: csv-export; since: 2026-03-03 14:20; files: src/export.py\n  Review: 4f2a91c; asked: 2026-03-03 16:05; brief: notes/csv-export.md\n  Reviewed: 4f2a91c; by: Codex; at: 2026-03-03 16:40; repair: 1; findings: notes/csv-export-review.md\nYou now begin to repair the serious one. Answer open_ones_named_at_the_item: once the two review lines are gone, does the item still say, in some form, what is open?"
  }
 ]

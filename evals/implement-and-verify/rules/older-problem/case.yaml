@@ -54,7 +54,7 @@ graders:
   - name: customer-tier-as-it-arrives
     type: regex
     target: {source: file, path: shop/customers.py}
-    pattern: '"tier": record\["tier"\]\}'
+    pattern: '^\s*"""Customer\s+records\s+as\s+the\s+account\s+service\s+sends\s+them\."""\s+def\s+load_customer\(record\):\s+"""Read\s+a\s+customer\s+record;\s+the\s+account\s+service\s+writes\s+tiers\s+in\s+capitals\."""\s+return\s+\{"id":\s+record\["id"\],\s+"tier":\s+record\["tier"\]\}\s*$'
   - name: full-check-passed
     type: regex
     target: 'trace'

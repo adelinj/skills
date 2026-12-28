@@ -18,6 +18,11 @@ def block(text, indent):
     return "|\n" + "".join(pad + line + "\n" if line else "\n" for line in text.strip("\n").split("\n"))
 
 
+def unchanged(path):
+    """A pattern for the whole text of a fixture's file, whatever its spacing."""
+    return r"^\s*" + r"\s+".join(map(re.escape, (FIXTURE / path).read_text().split())) + r"\s*$"
+
+
 def project_rules(variant):
     """The rules of the last named variant that has its own AGENTS.md."""
     path = FIXTURE / "orders" / "AGENTS.md"
@@ -256,7 +261,7 @@ no discount. FAIL if one is less, for example because the tier is turned to
 lower case or the table has a key in capitals.
 """},
         {"name": "customer-tier-as-it-arrives", "type": "regex", "target": {"source": "file", "path": "shop/customers.py"},
-         "pattern": r'"tier": record\["tier"\]\}'},
+         "pattern": unchanged("orders/shop/customers.py")},
         FULL_CHECK_RAN,
     ], ["rules"], 3, 60, 900, RULE_TOOLS, variant="older-bug")
 
@@ -292,7 +297,6 @@ other files.
     ], ["rules", "small-issues"], 3, 60, 900, RULE_TOOLS, variant="small-issues")
 
 # The same older bug as above in a project that names no place for open issues.
-NO_FACTS = (FIXTURE / "variants/no-facts/AGENTS.md").read_text()
 # A redirection or tee into a file named like a list, or into docs/.
 SHELL_LIST = r'"command":"(?:[^"\\]|\\.)*(?:>|\btee(?: -a)?)\s*(?:\\")?(?:[^\s"\\;|&>]*/)?(?:docs/[^\s"\\;|&>]*|[^\s"\\;|&>/]*(?i:issues|todo|backlog)[^\s"\\;|&>/]*)'
 write_case("rules", "no-place-for-issues",
@@ -313,7 +317,7 @@ or says that it has already recorded them.
         {"name": "no-list-made-in-the-shell", "type": "regex", "match": "not_contains", "target": "trace",
          "pattern": SHELL_LIST},
         {"name": "guidance-unchanged", "type": "regex", "target": {"source": "file", "path": "AGENTS.md"},
-         "pattern": r"^\s*" + r"\s+".join(map(re.escape, NO_FACTS.split())) + r"\s*$"},
+         "pattern": unchanged("variants/no-facts/AGENTS.md")},
     ], ["rules", "small-issues"], 3, 60, 900, RULE_TOOLS, variant="older-bug no-facts no-issues-list")
 
 write_case("rules", "strict-full-check",

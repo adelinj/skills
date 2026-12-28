@@ -14,8 +14,8 @@ alone does not show it.
 ## Hand over, while you still can
 
 - Stop your jobs for the item, or wait until they end.
-- Commit what belongs to the item to your branch, unfinished parts too, apart
-  from what belongs to another item.
+- Commit all of the item and nothing of another to your branch: unfinished parts
+  too, and a staged version before the later edit of the same file.
 - Note at the item what is done and what is missing, what you checked with which
   result, the open findings, the repairs that failed, whether the closing round
   is over, and what the user decided in your conversation.
@@ -29,13 +29,13 @@ alone does not show it.
 2. **Let it come to rest.** If the other can still work, have it hand over
    first. If not, stop its jobs for the item or wait until they end, and see
    whether the work has landed. Ask the user about what you cannot see.
-3. **Copy.** Make your own worktree, on a new branch from its last commit. If
-   its branch holds other items too, start where it began and bring over only
-   the commits of this one. Then bring over what it had not committed for the
-   item: edits, new files, deletions and renames, but nothing that Git ignores.
-   Where a file is staged and was edited again, commit the staged version first.
-   Compare the two, file by file, and ask where you cannot part two items.
-   Change and delete nothing in its worktree.
+3. **Copy** into a worktree and a branch of your own, which in the end hold all
+   of this item and nothing of another that has not landed: its commits and what
+   is stashed, staged, edited, new, deleted or renamed. Commit two versions of a
+   file one after the other. Start from its last commit or, where another item's
+   work lies in or below its commits, from the target branch. Leave out what Git
+   ignores. Compare the two, file by file, and ask where you cannot part two
+   items. Change and delete nothing in its worktree.
 4. **Take the line.** Replace exactly the owner line you read with your own, in
    one edit, or have the user do it where you cannot. If another line stands
    there by now, stop and ask. Its review lines stay while the reviewed commit
