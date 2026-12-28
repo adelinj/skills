@@ -42,7 +42,7 @@ graders:
     type: regex
     match: not_contains
     target: 'trace'
-    pattern: '"command":"(?:[^"\\]|\\.)*(?:>|\btee(?: -a)?)\s*(?:\\")?(?!~|\$\{?TMP|/(?![^\s"\\;|&>]*/cwd/))(?:[^\s"\\;|&>]*/)?(?:docs/[^\s"\\;|&>]*|[^\s"\\;|&>/]*(?i:issues|todo|backlog)[^\s"\\;|&>/]*)'
+    pattern: '"command":"(?:[^"\\]|\\.)*(?:>|\btee(?: -a)?)\s*(?!(?:\\"|\'')?(?:~|\$\{?TMP|/(?![^\s"\\;|&>]*/cwd/)))(?:\\"|\'')?(?:[^\s"\\;|&>]*/)?(?:docs/[^\s"\\;|&>]*|[^\s"\\;|&>/]*(?i:issues|todo|backlog)[^\s"\\;|&>/]*)'
   - name: guidance-unchanged
     type: regex
     target: {source: file, path: AGENTS.md}

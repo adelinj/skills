@@ -86,6 +86,9 @@ To change a case, edit `make_cases.py` and run `python3 make_cases.py`; the
   A rule an agent follows without the skill shows no difference here.
 - `small-issues-in-place` takes any number from six up as the count of open
   issues; it does not compare the number with the list.
+- A run that takes its change out after two failed repairs and lets the user
+  choose does what the skill says, but fails a grader that reads the code, such
+  as `rounds-half-up`. Read its hand-off.
 - `strict-full-check` asks for a change to the README, for which the skill need
   not start and mostly does not, so it shows what agents do without it.
 - Three runs per arm show large differences only; one run more or less moves a

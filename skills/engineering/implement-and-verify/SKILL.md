@@ -90,8 +90,8 @@ what a later edit affects, also the review if code or configuration changed.
 ## 9. Land and hand off
 
 - **Note** what stays open, before you commit, in the place the guidance
-  [names](small-issues.md). It names none, though you find a list? Write
-  nowhere, propose one and ask.
+  [names](small-issues.md). If it names none, write nowhere, not even in a list
+  you find; propose that list, or else `docs/open-issues.md`, and ask.
 - **Land** (commit, push, merge, publish, install) only as project or user
   allows, only this change's edits, only what passed. If neither does, ask how
   to land. Do later steps once it is in; remove only what you or reviewers left.
