@@ -7,10 +7,10 @@ and `share-work` who works on what and when. The facts and rules here tell them
 more about your project, and say how its rules change.
 
 `implement-and-verify` already checks for overlapping work, writes a failing
-test first, briefs an independent reviewer, reads the full check's own result
-and cleans up only what is its own. `share-work` already gives each item one
-owner and each session its own worktree, and runs heavy work one at a time.
-Don't repeat those here.
+test first, briefs an independent reviewer, reads the full check's own result,
+notes what stays open and cleans up only what is its own. `share-work` already
+gives each item one owner and each session its own worktree, and runs heavy work
+one at a time. Don't repeat those here.
 
 Copy only what fits your project and delete the rest. Every session reads this
 text, so a rule that does not fit costs something and buys nothing. Keep the
@@ -33,8 +33,8 @@ brackets.
   once its branch has landed and it holds no uncommitted work. Check
   `git status --ignored` in it first, since removing it deletes its ignored
   files too. Delete the branch.
-- **Open issues:** fix every issue you find or record it in <where>; never only
-  mention it, since a mention is lost when the session ends.
+- **Open issues:** `<docs/open-issues.md>`. Offer a clean-up from <five> small
+  issues on, or when the oldest is <two weeks> old.
 - **Other sessions:** several agents work here at the same time. Stop only
   processes you started, by task or process ID and never by name, which can
   match another agent's.

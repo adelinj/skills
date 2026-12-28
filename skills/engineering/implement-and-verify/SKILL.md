@@ -27,7 +27,8 @@ landing, after landing, open issues; say at the first hand-off which it omits.
 
 Before editing, list what calls the code you change, and everything else that
 reads, writes, compares, copies, restores or shows the same data or behavior,
-including documents. Keep the list: the tests and the review use it.
+including documents. The tests and the review use the list. Search the project's
+open issues for its files too, as [small issues](small-issues.md) says.
 
 ## 4. Test first
 
@@ -68,9 +69,8 @@ raise a limit or update an expected result only to make it pass.
 
 - Brief an independent reviewer with [reviewer-brief.md](reviewer-brief.md),
   never with your conclusions, for every change to code, tests or configuration
-  however small, unless the project exempts it. Review a change to documents or
-  comments alone yourself. Say at hand-off how the change was reviewed.
-- Look for what the brief asks for, above all defects in cases the tests skip.
+  however small, unless the project exempts it. Review documents or comments
+  alone yourself, by the same brief. Say at hand-off how it was reviewed.
 - Confirm each finding, with a failing test where possible, before repairing it.
   Check each repair, also of a failed check, against steps 2 and 3 and have the
   first or a new reviewer read it: hand off no unreviewed code but added tests.
@@ -78,10 +78,9 @@ raise a limit or update an expected result only to make it pass.
   patching. Take out what fails, with its tests, so the rest passes review and
   the full check; if nothing is left, say so. Question the cause, list every
   state or path, and let the user choose the approach to test against that list.
-- Before the full check, fix every confirmed problem with this change. Report
-  older ones at hand-off; record or file them only as the project or user asks.
-- When a confirmed mistake could recur, propose a check if it is mechanical, or
-  else a reviewer rule, extending an existing one; add it once the user agrees.
+- Before the full check, fix every confirmed problem the first review finds in
+  this change. From the second look on, fix at once only the serious ones, and
+  collect the small for one [closing round](reviewer-brief.md#closing-round).
 
 ## 8. Full check
 
@@ -94,6 +93,7 @@ any check or look that a later edit affects, and the review if code changed.
 
 ## 9. Land and hand off
 
+- Note and count what stays open, as [small issues](small-issues.md) says.
 - Commit, push, merge, publish or install only as the project or user allows;
   else ask how to land. Do the steps after landing; remove only what you or your
   reviewers left. Report briefly what changed, the version checked, its result,

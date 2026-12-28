@@ -35,6 +35,7 @@ Coding agents often fail in the same few ways:
 | Keeps patching the same part | Has each repair of the code reviewed, stops when a second one fails, takes out what fails and lets you choose the next approach |
 | Writes tests that pass whatever the code does | Takes expected values from the request, and watches each new test fail once |
 | Says the checks passed without reading them | Reads the check's own result, and tells you what was not checked |
+| Mentions a small problem that is then forgotten | Repairs it before landing or notes it where the project keeps its open issues, and looks there before the next change in that place |
 | Makes the same kind of mistake again next time | Proposes an automatic check, or a rule for reviewers, that would catch it, for you to accept |
 
 ## The skills

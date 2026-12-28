@@ -61,9 +61,9 @@ line below it, which the reviewer writes, or hands to you to copy unchanged:
 `Reviewed: 4f2a91c; by: Codex; at: 2026-03-03 16:40; repair: none; findings: notes/csv-export-review.md`
 
 - **When you review,** give each finding an example and what its repair must
-  keep. `repair` is the number of confirmed problems with this change: it falls
-  short of the request, works worse than before or has a test that cannot fail.
-  Only they hold up the landing; the owner adds the rest as open items.
+  keep. `repair` is the number of confirmed problems to repair before landing.
+  After the closing round of `implement-and-verify`, only what is serious or
+  what that round broke still counts; the owner notes the rest as open issues.
 - **Before you change the code again,** take both lines out, then ask anew.
 - **No other agent or no answer in half an hour?** A new independent reviewer
   reads it all; write its line. Late answers count; after landing, as new items.

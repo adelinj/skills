@@ -13,7 +13,8 @@ change goes through the same steps in a line each.
    saved data, and check for work that overlaps. Before the full check, bring in
    what others landed meanwhile, where that is allowed.
 3. **List what the change touches:** its callers and everything that reads,
-   writes or shows the same data or behavior.
+   writes or shows the same data or behavior. It also looks for noted small
+   issues in those places.
 4. **Test first:** a failing test for a bug, the asked-for result for a feature,
    and for every change, tests of what must stay unchanged, where practical.
 5. **Change:** fix the cause with the smallest change, reusing what exists.
@@ -21,13 +22,16 @@ change goes through the same steps in a line each.
 7. **Review:** call a new, independent reviewer for every change to code, tests
    or configuration the project does not exempt; review documents and comments
    alone itself. Have each repair reviewed too, unless it only adds tests or
-   edits documents. When a second repair of the same behavior fails, stop
-   patching, take out what fails and let you choose the next approach.
+   edits documents. After the first review only serious problems start another
+   look at once; small ones are repaired together in one closing round. When a
+   second repair of the same behavior fails, stop patching, take out what fails
+   and let you choose the next approach.
 8. **Full check:** run the project's own on the final version. Before landing or
    handing off, run a visible change and look at everything it can alter beside
    the version before it.
 9. **Land and hand off:** only as the project allows, or ask you how,
-   saying what was not checked.
+   saying what was not checked. Note what stays open and say how many small
+   issues there are.
 
 The skill holds no commands. It reads them from the project.
 
@@ -56,7 +60,7 @@ Project Facts section to copy.
 | Code limits | The length and complexity your tools enforce |
 | Land | How a change gets in, and what only a person may do |
 | After landing | Cleaning up and installing |
-| Open issues | Whether and where to record a problem the change did not cause; without this, the agent reports it at hand-off |
+| Open issues | Where to note a problem that stays open, and where to look for small ones before a change; from how many on to offer a clean-up; without this, the agent lists them at hand-off and asks once for a place |
 
 Where one is missing, the agent names it at its first hand-off. Without
 **Land**, it leaves the change unlanded and asks how to land it.
@@ -65,8 +69,8 @@ Where one is missing, the agent names it at its first hand-off. Without
 
 **Does it commit, push or file issues?** Only as your project's guidance or you
 allow; when neither says, it leaves the change unlanded and asks how to land
-it. It fixes what its own change breaks and reports older problems at
-hand-off.
+it. It fixes what its own change breaks, and notes older problems where your
+project keeps its open issues.
 
 **What if another agent works in the same checkout?** Give each agent its own
 worktree where your project allows; [`share-work`](share-work.md) has agents do
@@ -100,6 +104,33 @@ the agent stops patching and takes out what fails, so that what stays is
 reviewed and checked. If that was the whole fix, the problem you reported
 remains, and the agent says so. It then looks for the cause, lists every case
 and lets you choose the next approach rather than redesigning on its own.
+
+**When does a review end?** A careful reviewer can find one more small thing in
+every look, and each repair needs another look. So everything the first review
+confirms is repaired. After that, only a serious problem is repaired at once: the
+change falls short of your request, works worse than before, loses, exposes or
+silently changes data, or has a test that cannot fail. Small ones wait until
+nothing serious is left. Then one closing round repairs them together, and the
+reviewer reads only that. If one of these repairs breaks something, it is taken
+out again.
+
+**What happens to a small problem that stays open?** The agent notes it where
+your project keeps its open issues, on a line of a fixed form with the file, an
+example and what its repair must keep:
+
+```text
+Small issue: src/report.py; since: 2026-03-03; problem: a month without orders prints an empty line; keep: the footer
+```
+
+Whoever changes that place next searches for such lines first, and repairs what
+fits. Each hand-off says how many are open, and from five on, or when one is two
+weeks old, offers one change that clears them. Say under **Open issues** if you
+want other limits, or clean-ups without being asked.
+
+**What if my project has no place for open issues?** The agent lists them at
+hand-off and asks you once where to keep them, with a proposal, such as
+`docs/open-issues.md`. It writes your answer into your project's guidance, so no
+session asks again.
 
 **How does it handle text people write?** No list of exceptions covers every
 wording, and the same goes for other input nobody can list. So code that
@@ -177,5 +208,7 @@ and a written brief for the reviewer from
   not checked;
 - the first hand-off names the rules your guidance leaves out, and the agent
   asks how to land when nothing says;
+- the hand-off says how many small issues are open, and none is only mentioned
+  there once your project has a place for them;
 - after a second repair of the same behavior fails, you get a choice of
   approach, not a third patch, and nothing half-working is left in the change.
