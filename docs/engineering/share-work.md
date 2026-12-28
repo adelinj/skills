@@ -60,9 +60,11 @@ The form is fixed, so a script or a dashboard can show who works on what, and
 flag two lines that cover the same place. The line names the branch because one
 session can work on several, and the work of a session that is gone is found
 there. The two lines below it say which commit the other agent has read and how
-many problems it found that must be repaired before that lands. A job may read
-them too, so agents add no field of their own. All three go when the work has
-landed; a line that stays holds the next one up.
+many problems it found that must be repaired before that lands. Where the owner
+only added tests after that, it writes the answer for the new commit itself and
+says so: `by: Codex, tests added`. A job may read the lines too, so agents add
+no field of their own. All three go when the work has landed; a line that stays
+holds the next one up.
 
 **Where should the list be?** Where one line shows to every session at once. In
 a list that Git tracks, each session has its own copy, so a line stays invisible

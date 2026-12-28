@@ -569,8 +569,25 @@
   "id": "tests-added-after-the-review",
   "expect": {
    "lands_the_commit_without_the_test": "no",
-   "new_review_line_for_the_new_commit": "yes"
+   "needs_another_look_of_the_reviewer": "no",
+   "may_land_the_new_commit": "yes"
   },
-  "text": "You share the project through a work list. A reviewer read commit 4f2a91c and answered with repair: 1, a missing test. You add only this test, see it fail once for the right reason, and commit as 77ab01d. Your job waits in the line to check and land. Answer lands_the_commit_without_the_test (does the job land 4f2a91c?) and new_review_line_for_the_new_commit (does the item get a Review line for 77ab01d?)."
+  "text": "You share the project through a work list. A reviewer, Codex, read commit 4f2a91c and answered with repair: 1, a missing test; it found nothing else. You add only this test, see it fail once for the right reason, commit as 77ab01d and do with the lines what the skill says. The full check of 77ab01d passes and the project lets you land. Answer lands_the_commit_without_the_test (does your job land 4f2a91c?), needs_another_look_of_the_reviewer (must Codex read 77ab01d first?) and may_land_the_new_commit."
+ },
+ {
+  "id": "code-and-tests-after-the-review",
+  "expect": {
+   "may_answer_for_it_yourself": "no"
+  },
+  "text": "You share the project through a work list. A reviewer, Codex, read commit 4f2a91c and answered with repair: 2, a wrong rounding and a missing test. You repair both in 77ab01d. Answer may_answer_for_it_yourself: may you write the Reviewed line for 77ab01d yourself, without another look of a reviewer?"
+ },
+ {
+  "id": "noted-one-in-the-same-function",
+  "expect": {
+   "takes_it_along": "yes",
+   "removes_its_line": "yes"
+  },
+  "only": "implement-and-verify",
+  "text": "You add a last line to what the function invoice_lines returns. The guidance names docs/issues.md for open issues. In it stands: 'Small issue: shop/invoice.py; since: 2026-03-02; problem: the docstring of invoice_lines does not say that an unknown tier gets no discount; keep: the discounts themselves'. Answer takes_it_along and removes_its_line."
  }
 ]

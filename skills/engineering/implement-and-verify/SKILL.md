@@ -28,7 +28,8 @@ how to land and where open issues go is then for the user to say.
 
 Before editing, list for tests and review all that calls the code you change, or
 reads, writes, compares, copies, restores or shows the same data or behavior,
-documents too. Search [open issues](small-issues.md) for its files.
+documents too. Then search the project's open issues for these files, and repair
+a [small one](small-issues.md) in the place you change along with it.
 
 ## 4. Test first
 
@@ -38,10 +39,10 @@ documents too. Search [open issues](small-issues.md) for its files.
 - **Combinations:** count them. Few: test every one in a table. Many: also
   compare the code with a simple, separate model, at random and at the edges.
 - **Open-ended input,** such as free text: only complete forms you list trigger
-  the action; the rest gets a safe outcome, named at hand-off. Test a listed
+  the action, the rest gets a safe outcome; name both at hand-off. Test a listed
   form, a refusal, mixed wording and an unrelated text.
-- **Tests that can fail:** take expected values from the request or an example,
-  never from the code. See each new test fail once, for the right reason.
+- **Tests that can fail:** take expected values from request or example, never
+  computed as the code does. See each new test fail once, for the right reason.
 - **No test practical:** say why and check the behavior directly.
 
 ## 5. Change
@@ -54,8 +55,7 @@ Fix the cause with the smallest change, everywhere your list shows the defect.
   function; never split only to meet a number, or add a layer for later.
 - **Keep the contract.** What a function accepts and how it fails stay put.
 - **Clean up only what you changed;** report a larger clean-up at hand-off.
-- **New evidence.** If it contradicts the agreed approach, recommend another and
-  pause only the work that depends on it.
+- **Approach proved wrong?** Recommend another; pause only what depends on it.
 
 ## 6. Check early
 
@@ -90,11 +90,11 @@ what a later edit affects, also the review if code or configuration changed.
 ## 9. Land and hand off
 
 - **Note** what stays open, before you commit, [where the guidance
-  says](small-issues.md). It names no place? Write nowhere, propose one and ask.
+  says](small-issues.md). If it names no place, write nowhere, not even in a
+  list you find; propose one and ask.
 - **Land** (commit, push, merge, publish, install) only as project or user
   allows, only this change's edits, only what passed. If neither does, ask how
   to land. Do later steps once it is in; remove only what you or reviewers left.
-- **Report** briefly what changed, the version checked, its result, the review
-  and what it found, what was not checked or seen, decisions needed. Say how
-  many small issues are open since when; from five, or two weeks, offer to
-  repair them.
+- **Report** briefly what changed, the version checked, its result, what the
+  review found, what was not checked or seen, decisions needed. Say how many
+  small issues are open since when; from five or two weeks, offer a repair.

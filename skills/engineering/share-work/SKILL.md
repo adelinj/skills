@@ -13,8 +13,7 @@ rules and, on changes and reviews, `implement-and-verify` win over it.
 - **Read the facts** in the project's and the user's guidance: the work list,
   how an owner line gets there, who frees an item, what is heavy work, which
   command waits for its turn, which agents work here. Say what is missing.
-- **Work in your own worktree** when you change code, never in the main checkout
-  or another's. If you cannot make one, ask first.
+- **Change code only in a worktree of your own,** not the main checkout, or ask.
 
 ## 2. Take an item
 
@@ -66,7 +65,8 @@ line below it, which the reviewer writes, or hands to you to copy unchanged:
   count: the change falls short of the request, works worse than before, loses,
   exposes or silently changes data, has a test that cannot fail, or a repair of
   that round breaks anything. The owner notes the rest as open issues.
-- **Before you edit again, also tests,** note what is open, drop both, ask anew.
+- **Before you edit again,** note what is open, drop both, ask anew. If you only
+  add tests and nothing else is open, answer yourself: `by: Codex, tests added`.
 - **No other, out of quota or half an hour silent?** A new independent reviewer
   reads it all; write its line. Late answers count; after landing, as new items.
 
