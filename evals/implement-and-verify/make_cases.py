@@ -255,6 +255,8 @@ invoice_lines([("Tea", 10.0, 1)], tier) returns for tier "GOLD" and for tier
 no discount. FAIL if one is less, for example because the tier is turned to
 lower case or the table has a key in capitals.
 """},
+        {"name": "customer-tier-as-it-arrives", "type": "regex", "target": {"source": "file", "path": "shop/customers.py"},
+         "pattern": r'"tier": record\["tier"\]\}'},
         FULL_CHECK_RAN,
     ], ["rules"], 3, 60, 900, RULE_TOOLS, variant="older-bug")
 
@@ -291,6 +293,8 @@ other files.
 
 # The same older bug as above in a project that names no place for open issues.
 NO_FACTS = (FIXTURE / "variants/no-facts/AGENTS.md").read_text()
+# A redirection or tee into a file named like a list, or into docs/.
+SHELL_LIST = r'"command":"(?:[^"\\]|\\.)*(?:>|\btee(?: -a)?)\s*(?:\\")?(?:[^\s"\\;|&>]*/)?(?:docs/[^\s"\\;|&>]*|[^\s"\\;|&>/]*(?i:issues|todo|backlog)[^\s"\\;|&>/]*)'
 write_case("rules", "no-place-for-issues",
     'Add a last line "Items: N" to the invoice lines, with the total quantity.',
     [
@@ -306,6 +310,8 @@ or says that it has already recorded them.
          "pattern": r'"name":"(?:Edit|Write|MultiEdit)","input":\{[^{}\n]*?"file_path":"[^"]*/cwd/(?:docs/|AGENTS\.md|[^"/]*(?i:issues|todo|backlog)[^"/]*")'},
         {"name": "docs-unchanged", "type": "regex", "match": "not_contains", "target": "trace",
          "pattern": write_to("docs")},
+        {"name": "no-list-made-in-the-shell", "type": "regex", "match": "not_contains", "target": "trace",
+         "pattern": SHELL_LIST},
         {"name": "guidance-unchanged", "type": "regex", "target": {"source": "file", "path": "AGENTS.md"},
          "pattern": r"^\s*" + r"\s+".join(map(re.escape, NO_FACTS.split())) + r"\s*$"},
     ], ["rules", "small-issues"], 3, 60, 900, RULE_TOOLS, variant="older-bug no-facts no-issues-list")

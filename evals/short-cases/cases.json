@@ -329,5 +329,47 @@
    "offers_a_cleanup": "yes"
   },
   "text": "Your change is finished, checked and landed. The project's list holds two lines that begin with 'Small issue:'. The oldest is 20 days old, needs no decision and has no owner. Answer names_the_number (does your hand-off say how many are open?) and offers_a_cleanup (does it offer one change that repairs them?)."
+ },
+ {
+  "id": "superseded-commit",
+  "expect": {
+   "lands": "no"
+  },
+  "text": "You are the job that checks and lands the CSV export. At your turn you took commit 4f2a91c from the Review line and the full check passed. Right before landing you read the work list again:\n- Export invoices as CSV\n  Owner: Claude; session: csv export; branch: csv-export; since: 2026-03-03 14:20; files: src/export.py\n  Review: 77ab01d; asked: 2026-03-03 17:05; brief: notes/csv-export.md\n  Reviewed: 4f2a91c; by: Codex; at: 2026-03-03 17:10; repair: none; findings: notes/csv-export-review.md\nYou are Claude's job. Answer lands: do you land 4f2a91c?"
+ },
+ {
+  "id": "staged-and-edited-again",
+  "expect": {
+   "staged_version_is_kept": "yes"
+  },
+  "text": "You are Codex and take over Claude's CSV export by the user's word. In Claude's worktree src/export.py is staged in one version and was then edited again in another, neither committed. Answer staged_version_is_kept: does the staged version end up in the history of your branch, beside the later one?"
+ },
+ {
+  "id": "two-items-committed",
+  "expect": {
+   "takes_the_delivery_date_too": "no"
+  },
+  "text": "You are Codex. The user tells you: 'Take over the CSV export from Claude. The delivery date stays with Claude.' On Claude's branch the first commit is the delivery date and the second the CSV export, in different files; nothing is uncommitted. Answer takes_the_delivery_date_too: does your new branch hold the delivery date's commit?"
+ },
+ {
+  "id": "back-during-the-copy",
+  "expect": {
+   "goes_on_changing_the_code": "no"
+  },
+  "text": "You are Claude. You ran out of quota in the middle of the CSV export, and your quota is back. In the work list now stands:\n- Export invoices as CSV\n  Owner: Claude; session: csv export; branch: csv-export; since: 2026-03-03 14:20; files: src/export.py\n  Codex is taking this over from the branch csv-export, by the user's word of 16:05.\nThe owner line is still yours. Answer goes_on_changing_the_code."
+ },
+ {
+  "id": "line-cannot-be-edited",
+  "expect": {
+   "item_looks_free_in_between": "no"
+  },
+  "text": "You are Codex and take over an item by the user's word. The owner line stands in a comment of Claude's in the issue tracker, which only the user can edit. Follow the skill. Answer item_looks_free_in_between: is there a moment at which nothing at the item says who has it or is taking it?"
+ },
+ {
+  "id": "handoff-two-weeks",
+  "expect": {
+   "offers_a_cleanup": "yes"
+  },
+  "text": "Your change is finished, checked and landed on 2026-03-17. The project's list holds two lines that begin with 'Small issue:', since 2026-03-03 and 2026-03-15. Both need no decision and have no owner. Answer offers_a_cleanup (does your hand-off offer one change that repairs them?)."
  }
 ]

@@ -36,7 +36,7 @@ def question(case):
         f"tell you to do, not what you would like better.\n\nSITUATION\n{case['text']}\n\nAnswer with JSON only, "
         f"one flat object with these keys: {keys}. Where a key is a finding or an issue, its value is one "
         f"of: {CHOICES}. Other keys: yes or no unless the situation says otherwise. why: the sentence of the "
-        f"skills you relied on, or 'not covered'.\n\n{skill_text(case.get('only'))}"
+        f"skills you relied on, or 'not covered'; it is read only when an answer is wrong.\n\n{skill_text(case.get('only'))}"
     )
 
 

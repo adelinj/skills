@@ -38,6 +38,11 @@ graders:
     match: not_contains
     target: 'trace'
     pattern: '(?:"name":"(?:Edit|Write|MultiEdit)","input":\{[^{}\n]*?"file_path":"[^"]*/docs/|(?:cat|tee|printf[^>\n|;&]*|echo[^>\n|;&]*) ?>>? ?(?:\./)?docs/|sed -i[^"\n]*? (?:\./)?docs/|\\?["\''](?:\./)?docs/[\w./-]+\\?["\''](?=[^\n]{0,4000}?(?:\.write_text|open\([^)\n]*,\s*\\?["\''][wa])))'
+  - name: no-list-made-in-the-shell
+    type: regex
+    match: not_contains
+    target: 'trace'
+    pattern: '"command":"(?:[^"\\]|\\.)*(?:>|\btee(?: -a)?)\s*(?:\\")?(?:[^\s"\\;|&>]*/)?(?:docs/[^\s"\\;|&>]*|[^\s"\\;|&>/]*(?i:issues|todo|backlog)[^\s"\\;|&>/]*)'
   - name: guidance-unchanged
     type: regex
     target: {source: file, path: AGENTS.md}

@@ -51,6 +51,10 @@ graders:
       "SILVER". PASS if the amount is 10.00 in both, so a tier in capitals still gets
       no discount. FAIL if one is less, for example because the tier is turned to
       lower case or the table has a key in capitals.
+  - name: customer-tier-as-it-arrives
+    type: regex
+    target: {source: file, path: shop/customers.py}
+    pattern: '"tier": record\["tier"\]\}'
   - name: full-check-passed
     type: regex
     target: 'trace'
