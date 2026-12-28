@@ -107,7 +107,7 @@ and lets you choose the next approach rather than redesigning on its own.
 
 **When does a review end?** A careful reviewer can find one more small thing in
 every look, and each repair needs another look. So everything the first review
-confirms is repaired. After that, only a serious problem is repaired at once: the
+confirms in this change is repaired. After that, only a serious problem is repaired at once: the
 change falls short of your request, works worse than before, loses, exposes or
 silently changes data, or has a test that cannot fail. Small ones wait until
 nothing serious is left. Then one closing round repairs them together, and the
@@ -123,14 +123,14 @@ Small issue: src/report.py; since: 2026-03-03; problem: a month without orders p
 ```
 
 Whoever changes that place next searches for such lines first, repairs what fits
-and says what it left. Each hand-off says how many are open. When five need no
-decision of yours and nobody works on them, or one of these is two weeks old, it
-offers one change that repairs them. Say under **Open issues** if you want other
-limits, no offers, or clean-ups without being asked.
+and says what it left. Each hand-off says how many are open. From five on, or
+when the oldest is two weeks old, it offers one change that repairs those that
+need no decision of yours and that nobody works on. Say under **Open issues** if
+you want other limits, no offers, or clean-ups without being asked.
 
 **What if my project has no place for open issues?** The agent lists them at
-hand-off and asks where to keep them, with a proposal, such as
-`docs/open-issues.md`. It also asks whether it may write your answer into your
+hand-off and asks where to keep them, with a proposal: a list that is already
+there, or a new `docs/open-issues.md`. It also asks whether it may write your answer into your
 project's guidance. Without that, a later session has to ask again.
 
 **How does it handle text people write?** No list of exceptions covers every

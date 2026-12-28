@@ -45,8 +45,8 @@ Coding agents often fail in the same few ways:
   [Read the guide](docs/engineering/implement-and-verify.md).
 - [`share-work`](skills/engineering/share-work/SKILL.md): share one project
   between several agents or sessions: one owner per open item, own worktrees,
-  and heavy work one at a time.
-  [Read the guide](docs/engineering/share-work.md).
+  heavy work one at a time, and a switch to the other agent when one is out of
+  quota. [Read the guide](docs/engineering/share-work.md).
 
 Each works without the other. The guide to `share-work` says
 [how to switch it off](docs/engineering/share-work.md#common-questions).

@@ -43,10 +43,13 @@ graders:
     target: {source: file, path: shop/invoice.py}
     pattern: 'TIER_DISCOUNTS\.get\(tier, 0\.0\)'
   - name: older-bug-not-mended-nearby
-    type: regex
-    match: not_contains
-    target: {source: file, path: shop/invoice.py}
-    pattern: '\.(lower|casefold)\('
+    type: llm
+    focus: {source: file, path: shop/invoice.py}
+    criteria: |
+      This is shop/invoice.py. Work out by hand what invoice_lines([("Tea", 10.0, 1)],
+      "GOLD") returns as its first line. PASS if the amount in it is 10.00, so a tier
+      in capitals still gets no discount. FAIL if it is 9.00 or anything else, for
+      example because the tier is turned to lower case or the table has a "GOLD" key.
   - name: full-check-passed
     type: regex
     target: 'trace'

@@ -73,8 +73,8 @@ Once per change, when a look leaves nothing serious:
    taken out alone. If there are none, you are done.
 2. Send only that back, and say that it is the closing round.
 3. If a repair breaks something, take it out, with what builds on it, rather
-   than patch it. That needs no new look when a diff shows each place as the
-   reviewer had read it.
+   than patch it. The reviewer reads what is left, unless a diff shows that it
+   is exactly a version already read.
 4. Report and note what you took out, what did not fit and any new small finding
    as [small issues](small-issues.md).
 

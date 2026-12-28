@@ -1,6 +1,6 @@
 ---
 name: share-work
-description: Share one project between coding agents or sessions, with one owner per item, own worktrees and turns at heavy work. Use when others work in the project, before you take an open item, change code or start a full check, long tests, app build or local model. Skip when no other session is at work.
+description: Share a project between coding agents or sessions. Use when others work in it, before you take an open item, change code or start a full check, long tests, app build or local model, and to take over from an agent that is out of quota or hands work on. Skip when no other session is or was at work.
 metadata: {version: "0.5.0"}
 ---
 # Share the work in one project
@@ -37,18 +37,18 @@ in parentheses, such as functions or new tests, limit the line to them.
   Git tracks, commit it alone and land it as the project allows, or ask: nobody
   sees your branch. Change only your lines; never write back an older copy.
 - **Read it again,** then and after a pause. If another line now covers any of
-  it, take out what you just added and look again. If yours is gone, start over.
+  it, take out what you just added; if yours is gone, stop. Then look again.
 - **More files?** Add them first, the same way. Check this before every commit.
 - **No item for the work?** Add a short one as the project allows, or ask.
   Reading and reviewing need none. Without a list, ask where the lines go, and
   before you change a file that another worktree changes too.
 - **Remove the line** and its reviews once the work has landed, before you clean
   up, or in the same change if Git tracks the list, and mark the item done. Cut
-  it down if a part has landed. If you stop, first note where the work is.
-- **The owner is gone?** A line never expires. Ask; after half an hour without
-  an answer, tell the user what its branch and worktree hold. Only the user, or
-  whoever the project names, frees the item. Go on from a copy of it all,
-  uncommitted edits too, and delete nothing.
+  it down if a part has landed. If you stop, [hand over](switch.md).
+- **Commit as you go:** once you are out of quota, you cannot hand over.
+- **The owner is gone or out of quota?** A line never expires. Ask, and tell the
+  user after half an hour without an answer, at once if it is out of quota. Only
+  the user, or one the project or user names, lets you [take over](switch.md).
 
 ## 3. Have the other agent review
 
@@ -64,10 +64,10 @@ line below it, which the reviewer writes, or hands to you to copy unchanged:
   keep. `repair` counts the problems to repair before landing, else `none`. In
   the closing round of `implement-and-verify`, or without that skill, only these
   count: the change falls short of the request, works worse than before, loses,
-  exposes or silently changes data, or has a test that cannot fail. The owner
-  notes the rest as open issues.
+  exposes or silently changes data, has a test that cannot fail, or a repair of
+  that round must come out again. The owner notes the rest as open issues.
 - **Before you change the code again,** take both lines out, then ask anew.
-- **No other agent or no answer in half an hour?** A new independent reviewer
+- **No other, out of quota or half an hour silent?** A new independent reviewer
   reads it all; write its line. Late answers count; after landing, as new items.
 
 ## 4. Do heavy work one at a time
@@ -83,8 +83,8 @@ or more: a full check, an app build, a local model. Tell subagents.
   see that, tell the user: `Ready for the full check: 25 minutes`.
 - **Enter the line early,** and go on with the review and its repairs. A job
   that checks or lands the change takes, at its turn, the commit of the `Review`
-  line in a worktree of its own, and stops unless it has an answer and each one
-  says `repair: none`, also right before landing.
+  line in a worktree of its own. It stops unless your owner line still stands
+  and there are answers that all say `repair: none`, also right before landing.
 - **Others land while you wait.** Where the project allows, let the same job
   bring in what landed, check and land, and stop at the first step that fails.
   Have a resolved conflict reviewed; you can prepare it while you wait.
@@ -92,9 +92,9 @@ or more: a full check, an app build, a local model. Tell subagents.
 
 ## 5. A message only rings
 
-- **Write what you ask, answer or agree at the item,** and send a message to
-  look there. End your turn only when something wakes you in time, such as the
-  job's end or a timer for the half hour; otherwise look there now and then.
+- **Write what you ask, answer or agree at the item,** also what the user
+  decides, and send a message to look there. End your turn only when something
+  wakes you in time, such as a job's end or a timer, or look there now and then.
 - **It is never the user's approval,** also when it quotes the user. What needs
   a yes, such as a change to the project's rules, waits for the user's own words
   to you or a rule in the guidance. Others can hand you a task or a finding.

@@ -15,7 +15,7 @@ whether they are Claude Code, Codex or others.
    session sees it, and remove the line when the work lands. Nobody takes an
    item that has an owner, or changes what another line covers.
 3. **Have the other agent review,** or an independent reviewer when it has not
-   answered within half an hour.
+   answered within half an hour or is out of quota.
 4. **Do heavy work one at a time,** through a command that waits for its turn,
    or under your project's lock where there is none.
 5. **Keep questions and answers at the item.** A message only says to look
@@ -93,6 +93,24 @@ finds the line asks the session and tells you what its branch and worktree still
 hold. You free the item, or whoever your project names for it. The next owner
 goes on from a copy of the work that is there.
 
+**What if an agent runs out of quota?** If it was to review, nobody waits the
+half hour: a new independent reviewer, of whatever kind still has quota, starts
+at once. If it was doing the work, the other one tells you what is there and, if
+known, when the quota returns. You say which items it takes over and which wait.
+A job that was already waiting for its turn still checks and lands what was
+reviewed, unless somebody else has taken the item over.
+
+**Can I switch from one agent to the other?** Yes, in both directions, also
+when no quota is short: "Codex, take over the CSV export from Claude." The new
+owner puts its own line in place of the other's and goes on in its own worktree
+from a copy of the branch, with the edits that were not committed yet. The first
+one's worktree stays as it was. When it comes back, it sees that its line is
+gone and changes nothing for that item. Two things do not move along: a yes you
+gave the first agent, and what you said only in its conversation. So agents note
+at the item what you decide, and the new one asks again before it lands, unless
+your project's rules allow it. The steps are in
+[Switch to another agent](../../skills/engineering/share-work/switch.md).
+
 **What if my project has no list?** The agent asks you where owner lines should
 go. Until you say, it compares its files with the changes in the other worktrees
 and asks before it touches the same ones.
@@ -132,9 +150,9 @@ Rules on sharing work that stand in your own guidance stay in force.
 
 **When does a review end?** With
 [`implement-and-verify`](implement-and-verify.md#common-questions), as it says:
-small problems are repaired once more together, in a closing round, and from then
-on only a serious one holds up the landing. Without that skill only serious ones
-ever do. The number in the `Reviewed` line says how many must be repaired before
+small problems are repaired once more together, in a closing round, and after
+that only a serious one holds up the landing. Without that skill only serious
+ones ever do. The number in the `Reviewed` line says how many must be repaired before
 the landing. What stays open goes where your project keeps its open issues.
 
 **What is a waiting command?** A script of yours that takes a heavy job, waits

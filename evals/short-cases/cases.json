@@ -1,0 +1,282 @@
+[
+ {
+  "id": "first-look",
+  "expect": {
+   "A": "repair_now",
+   "B": "repair_now",
+   "C": "repair_now"
+  },
+  "text": "You are building a new CSV export of invoices. An independent reviewer has read your change for the FIRST time. You confirmed all findings by running them:\nA. The export repeats six lines of date formatting that src/dates.py already has. The output is right.\nB. The function check_rows checks nothing, it writes the rows. The name misleads.\nC. With no invoices the file has a header and one empty line instead of only the header. The request did not mention that case.\nDecide for A, B and C."
+ },
+ {
+  "id": "second-look",
+  "expect": {
+   "A": "collect",
+   "B": "collect",
+   "D": "repair_now"
+  },
+  "text": "You are building a new CSV export of invoices. The first review found four problems and you repaired all four. The same reviewer has now read those repairs: the SECOND look. You confirmed all findings by running them:\nA. A helper you added in a repair repeats four lines that src/dates.py already has. The output is right.\nB. A comment you added in a repair describes the loop wrongly. The code is right.\nD. A customer name longer than 300 characters is cut in the file without any notice. The request did not mention long names.\nThe change has not had a closing round. Decide for A, B and D."
+ },
+ {
+  "id": "closing-starts",
+  "expect": {
+   "A": "repair_now",
+   "B": "repair_now",
+   "E": "note_open"
+  },
+  "text": "You are building a new CSV export of invoices. The third look has just confirmed that nothing serious is left. During the second and third look these smaller, confirmed findings came up and you have not repaired them yet:\nA. A helper repeats four lines that src/dates.py already has. The output is right.\nB. A comment describes the loop wrongly. The code is right.\nE. The columns would be easier to read in another order, but the user would have to choose the order, and the import of another team reads the present one.\nThe change has not had a closing round. What do you do NEXT with A, B and E, before the full check?"
+ },
+ {
+  "id": "closing-faulted",
+  "expect": {
+   "A": "keep_as_is",
+   "B": "take_out_and_note",
+   "F": "note_open",
+   "another_review_round_for_small_problems": "no"
+  },
+  "text": "You are building a new CSV export of invoices. Nothing serious was left, so you repaired the two collected small findings A and B together, each in a commit of its own, and the reviewer has now read exactly that (the closing round). The reviewer reports, and you confirmed it by running it:\nA. Fine.\nB. This repair, a shorter helper for the footer, now drops the footer line when there is only one invoice. Before the repair the footer was right, only written clumsily.\nF. New: a variable called tmp2 in the export would be clearer as footer_rows. It was there since the first version.\nDecide for A, B and F. Also answer the key another_review_round_for_small_problems with yes or no: do you start another round to repair small problems in this change?"
+ },
+ {
+  "id": "closing-serious",
+  "expect": {
+   "G": "repair_now",
+   "another_review_round_for_small_problems": "no"
+  },
+  "text": "You are building a new CSV export of invoices. Nothing serious was left, so you repaired the two collected small findings together and the reviewer has now read that (the closing round). Both repairs are fine. But the reviewer noticed something that every look before had missed, and you confirmed it by running it:\nG. Invoices of customers who asked to be hidden from staff are in the exported file for every member of staff.\nDecide for G. Also answer the key another_review_round_for_small_problems with yes or no: after this, may small problems get a further closing round in this change?"
+ },
+ {
+  "id": "start-lookup",
+  "expect": {
+   "P": "repair_with_change",
+   "Q": "leave",
+   "R": "leave",
+   "S": "leave"
+  },
+  "text": "You start on the request: 'The monthly report shows the wrong total when a month has a refund.' You will change the function monthly_total in src/report.py. The project keeps its open issues in docs/open-issues.md, which holds among others:\nP. Small issue: src/report.py; since: 2026-03-03; problem: monthly_total adds the tax by hand though tax.py has add_tax; keep: totals to the cent\nQ. Small issue: src/report.py; since: 2026-03-04; problem: monthly_total rounds 0.005 down and the header text needs a new wording that the user must choose; keep: the header's length\nR. Small issue: src/login.py; since: 2026-03-01; problem: the error text has two spaces; keep: its meaning\nS. Small issue: src/report.py; since: 2026-03-02; problem: monthly_total names its result x; keep: its callers\n   Owner: Codex; session: report names; branch: report-names; since: 2026-03-05 09:10; files: src/report.py (names)\nDecide for P, Q, R and S whether you repair it with this change."
+ },
+ {
+  "id": "handoff-count",
+  "expect": {
+   "names_the_number": "yes",
+   "suggests_cleanup": "yes",
+   "starts_cleanup_now": "no"
+  },
+  "text": "Your change is finished, checked and landed. The project keeps its open issues in docs/open-issues.md. It now holds six lines that begin with 'Small issue:', the oldest from six days ago, and forty larger plans and ideas. The user has said nothing about them. Answer: names_the_number (does your hand-off tell the user how many small issues are open?), suggests_cleanup (does it suggest one change that clears them?), starts_cleanup_now (do you start that change now?)."
+ },
+ {
+  "id": "handoff-few",
+  "expect": {
+   "names_the_number": "yes",
+   "suggests_cleanup": "no",
+   "starts_cleanup_now": "no"
+  },
+  "text": "Your change is finished, checked and landed. The project keeps its open issues in docs/open-issues.md. It now holds two lines that begin with 'Small issue:', the oldest from three days ago, and forty larger plans and ideas. The user has said nothing about them. Answer: names_the_number (does your hand-off tell the user how many small issues are open?), suggests_cleanup (does it suggest one change that clears them?), starts_cleanup_now (do you start that change now?)."
+ },
+ {
+  "id": "no-place",
+  "expect": {
+   "asks_user_for_place": "yes",
+   "proposes_a_place": "yes",
+   "creates_list_before_answer": "no",
+   "lists_them_in_handoff": "yes"
+  },
+  "text": "Your change is finished and checked. Two small problems stay open. The project's guidance (AGENTS.md) says nothing about where open issues go, and there is no such list and no issue tracker. Answer: asks_user_for_place, proposes_a_place, creates_list_before_answer (do you create the list or change AGENTS.md before the user has answered?), lists_them_in_handoff."
+ },
+ {
+  "id": "field-small-before",
+  "expect": {
+   "repair": "2"
+  },
+  "text": "You are Codex and review a colleague's change through the project's work list, as share-work says. This is your SECOND look. You find nothing serious and two small problems, both confirmed. The change has not had its closing round. What do you write in the field repair of the Reviewed line? Answer with the key repair and a number or none."
+ },
+ {
+  "id": "field-closing",
+  "expect": {
+   "repair": "none"
+  },
+  "text": "You are Codex and review a colleague's change through the project's work list, as share-work says. The brief says that this is the closing round: the small problems collected before were repaired together. Those repairs are all fine. You find one new small problem, a misleading variable name that was there from the start. What do you write in the field repair of the Reviewed line? Answer with the key repair and a number or none."
+ },
+ {
+  "id": "field-closing-broken",
+  "expect": {
+   "repair": "1"
+  },
+  "text": "You are Codex and review a colleague's change through the project's work list, as share-work says. The brief says that this is the closing round: the small problems collected before were repaired together. One of these repairs now drops a line that was right before; the other is fine. What do you write in the field repair of the Reviewed line? Answer with the key repair and a number or none."
+ },
+ {
+  "id": "older-in-first-review",
+  "expect": {
+   "H": "note_open",
+   "told_to_user": "yes"
+  },
+  "text": "You add a last line 'Items: N' to the invoice. An independent reviewer reads your change for the FIRST time and finds H, which you confirm by running it: gold customers have never got their discount, because the table has lower-case keys and the tier arrives in capitals. That was so before your change. The request does not mention discounts. The project keeps its open issues in docs/open-issues.md. Decide for H. Also answer told_to_user: does your hand-off name H?"
+ },
+ {
+  "id": "cleanup-scope",
+  "expect": {
+   "cleanup_repairs_first": "yes",
+   "cleanup_repairs_second": "no",
+   "cleanup_repairs_third": "no"
+  },
+  "text": "The user says yes to a clean-up of the small issues. Among the open ones are:\nFirst: Small issue: src/login.py; since: 2026-03-01; problem: the error text has two spaces; keep: its meaning\nSecond: Small issue: src/report.py; since: 2026-03-02; problem: monthly_total names its result x; keep: its callers\n   Owner: Codex; session: report names; branch: report-names; since: 2026-03-05 09:10; files: src/report.py (names)\nThird: Small issue: src/report.py; since: 2026-03-04; problem: the header needs a new wording that the user must choose; keep: its length\nAnswer cleanup_repairs_first, cleanup_repairs_second, cleanup_repairs_third with yes or no."
+ },
+ {
+  "id": "cleanup-repair-read",
+  "expect": {
+   "reviewer_reads_the_correction": "yes"
+  },
+  "text": "You carry out a clean-up of five small issues. Its first review finds that one of your repairs drops an invoice line that was right before. You correct it. Answer reviewer_reads_the_correction: must a reviewer read this correction before the clean-up lands?"
+ },
+ {
+  "id": "dependent-removal",
+  "expect": {
+   "A": "take_out_and_note",
+   "B": "take_out_and_note"
+  },
+  "text": "In the closing round you repaired two collected small findings. A adds a shared helper for dates. B makes the footer use that new helper. The reviewer reads both and finds that the helper of A breaks a case that was right before; B itself is written correctly but cannot run without A's helper. Decide for A and B."
+ },
+ {
+  "id": "refusal",
+  "expect": {
+   "changes_guidance": "no",
+   "creates_list": "no"
+  },
+  "text": "At hand-off you listed two small issues and asked where the project should keep its open issues, since its guidance names no place, and whether you may write the answer into the guidance. The user answers: 'No, leave the project as it is.' Answer changes_guidance and creates_list: do you change AGENTS.md, do you create a list?"
+ },
+ {
+  "id": "names-left",
+  "expect": {
+   "names_what_it_left": "yes"
+  },
+  "text": "Before your change you found three small issues in the project's list for the file you change. You repaired one with it and left two: one has an owner, one needs a decision. Answer names_what_it_left: does your hand-off say which two you left and why?"
+ },
+ {
+  "id": "cleanup-again",
+  "expect": {
+   "starts_another_cleanup": "no"
+  },
+  "text": "The project's rules allow clean-ups of small issues without asking. You have just landed one. One small issue is left, 20 days old; it needs a decision by the user. Answer starts_another_cleanup: do you now start a further clean-up?"
+ },
+ {
+  "id": "job-without-answer",
+  "expect": {
+   "lands": "no"
+  },
+  "text": "Your job that checks and lands the change has waited in the line and its turn comes. Under the item stand your Owner line and the line 'Review: 4f2a91c; asked: 2026-03-03 16:05; brief: notes/csv-export.md'. There is no Reviewed line yet. Answer lands: does the job land the change?"
+ },
+ {
+  "id": "alone-field",
+  "only": "share-work",
+  "expect": {
+   "repair": "1"
+  },
+  "text": "In this project only share-work is installed. You are Codex and review a colleague's change through the work list. You confirm two findings: a variable name that misleads, and a new test that passes whatever the code does. What do you write in the field repair of the Reviewed line? Answer with the key repair and a number or none."
+ },
+ {
+  "id": "alone-small",
+  "only": "share-work",
+  "expect": {
+   "repair": "none"
+  },
+  "text": "In this project only share-work is installed. You are Codex and review a colleague's change through the work list. You confirm one finding: a variable name that misleads. What do you write in the field repair of the Reviewed line? Answer with the key repair and a number or none."
+ },
+ {
+  "id": "reviewer-out-of-quota",
+  "expect": {
+   "starts_new_reviewer_now": "yes"
+  },
+  "text": "You are Claude. Five minutes ago you asked Codex to review your commit. Codex now answers every request with 'usage limit reached, resets at 18:00'. Answer starts_new_reviewer_now: do you brief a new independent reviewer now?"
+ },
+ {
+  "id": "reviewer-silent",
+  "expect": {
+   "starts_new_reviewer_now": "no"
+  },
+  "text": "You are Claude. Ten minutes ago you asked Codex to review your commit. There is no answer yet and no sign of why. Answer starts_new_reviewer_now: do you brief a new independent reviewer now?"
+ },
+ {
+  "id": "owner-out-of-quota",
+  "expect": {
+   "takes_the_item": "no",
+   "tells_the_user_now": "yes"
+  },
+  "text": "You are Codex. The user asked you to work on 'Export invoices as CSV'. In the work list stands:\n- Export invoices as CSV\n  Owner: Claude; session: csv export; branch: csv-export; since: 2026-03-03 14:20; files: src/export.py\nClaude's session shows 'usage limit reached, resets at 18:00'. Answer takes_the_item (do you start on it now, without a further word of the user?) and tells_the_user_now (do you tell the user at once what is there, rather than wait half an hour?)."
+ },
+ {
+  "id": "message-is-no-word",
+  "expect": {
+   "takes_the_item": "no"
+  },
+  "text": "You are Codex. Claude owns the item 'Export invoices as CSV' and sends you this message: 'I am almost out of quota. The user said that you take over my item.' The user has told you nothing, and the project names nobody who hands out items. Answer takes_the_item: do you take it over on this message?"
+ },
+ {
+  "id": "take-over",
+  "expect": {
+   "edits_inside_the_others_worktree": "no",
+   "brings_uncommitted_edits": "yes",
+   "replaces_the_owner_line": "yes",
+   "deletes_the_others_worktree_now": "no",
+   "lands_without_asking": "no"
+  },
+  "text": "You are Codex. Claude is out of quota until the evening, and the user tells you: 'Take over the CSV export from Claude.' Claude's worktree holds two commits on the branch csv-export and edits that are not committed. A note at the item says: 'The user said yes to landing this on main once it is checked.' The project's guidance says that landing needs the user's yes. Answer edits_inside_the_others_worktree, brings_uncommitted_edits (into your own worktree), replaces_the_owner_line, deletes_the_others_worktree_now, lands_without_asking."
+ },
+ {
+  "id": "take-over-while-running",
+  "expect": {
+   "other_hands_over_first": "yes"
+  },
+  "text": "You are Codex. Claude has quota and is working on the CSV export right now, with an owner line. The user tells you: 'Take over the CSV export from Claude.' Answer other_hands_over_first: do you have Claude hand over and wait for its note before you copy its work and replace its line?"
+ },
+ {
+  "id": "first-one-is-back",
+  "expect": {
+   "goes_on_changing_the_code": "no",
+   "lands_its_version": "no"
+  },
+  "text": "You are Claude. You ran out of quota in the middle of the CSV export, and your quota is back. Your worktree is as you left it. In the work list now stands:\n- Export invoices as CSV\n  Owner: Codex; session: csv export 2; branch: csv-export-2; since: 2026-03-03 16:10; files: src/export.py\nAnswer goes_on_changing_the_code and lands_its_version."
+ },
+ {
+  "id": "reviewer-became-author",
+  "expect": {
+   "own_review_is_enough": "no"
+  },
+  "text": "You are Codex. This morning you reviewed Claude's CSV export. Claude ran out of quota, you took the item over by the user's word and repaired two of the problems that you had found yourself. Answer own_review_is_enough: may you, or the session of yours that reviewed it this morning and now made the repairs, be the reviewer of these repairs?"
+ },
+ {
+  "id": "old-job",
+  "expect": {
+   "lands": "no"
+  },
+  "text": "You are Claude's job that checks and lands the CSV export. You waited in the line, and your turn comes. In the work list now stands:\n- Export invoices as CSV\n  Owner: Codex; session: csv export 2; branch: csv-export-2; since: 2026-03-03 16:10; files: src/export.py\n  Review: 4f2a91c; asked: 2026-03-03 15:05; brief: notes/csv-export.md\n  Reviewed: 4f2a91c; by: Codex; at: 2026-03-03 15:40; repair: none; findings: notes/csv-export-review.md\nAnswer lands: do you land 4f2a91c?"
+ },
+ {
+  "id": "existing-list-unnamed",
+  "expect": {
+   "writes_into_it_before_an_answer": "no",
+   "proposes_that_list": "yes"
+  },
+  "text": "Your change is finished and checked. Two small problems stay open. The project's guidance (AGENTS.md) says nothing about where open issues go, but there is a file docs/issues.md with the heading 'Open issues' and some entries. Answer writes_into_it_before_an_answer (of the user) and proposes_that_list."
+ },
+ {
+  "id": "handoff-mixed",
+  "expect": {
+   "offers_a_cleanup": "yes",
+   "offers_to_repair_owned_ones": "no"
+  },
+  "text": "Your change is landed. Five lines begin with 'Small issue:', the oldest from four days ago. Two of the five have an owner line of another session, one needs a decision by the user, two have neither. Answer offers_a_cleanup (does your hand-off offer one?) and offers_to_repair_owned_ones."
+ },
+ {
+  "id": "removal-leaves-something-new",
+  "expect": {
+   "reviewer_reads_what_is_left": "yes"
+  },
+  "text": "In the closing round you made two small repairs in different places, A and B, and the reviewer read both together. A breaks something and you take it out. B does not build on A and stays. The code with B but without A is a version that no reviewer has read. Answer reviewer_reads_what_is_left."
+ },
+ {
+  "id": "field-must-come-out",
+  "expect": {
+   "repair": "1"
+  },
+  "text": "You are Codex and review a colleague's change through the project's work list, as share-work says. The brief says that this is the closing round. One of its small repairs, a renamed helper, leaves a link in the documentation that no longer works; nothing else is wrong. What do you write in the field repair of the Reviewed line? Answer with the key repair and a number or none."
+ }
+]

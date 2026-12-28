@@ -25,16 +25,16 @@ finds the line; the day it was found, which stays; an example of what is wrong
 and any decision it needs; what the repair must not break. A serious or large
 one goes there too, as the project writes its other issues.
 
-**No place named, and no such list there?** Ask once at hand-off where to keep
-them, with a proposal: the tracker the project uses, or `docs/open-issues.md`.
-Ask too whether you may write the answer into the project's guidance as `Open
-issues`, so nobody asks again. Create and change nothing without a yes.
+**No place named in the guidance?** Ask once at hand-off where to keep them,
+with a proposal: the list or tracker that is there, or `docs/open-issues.md`.
+Ask too whether you may write the answer into the guidance as `Open issues`, so
+that nobody asks again; after a yes, do. Create and change nothing without one.
 
 ## Offer a clean-up (step 9)
 
 Count the lines that start with `Small issue:` and say at hand-off how many are
-open and how old the oldest is. When five of them need no decision and have no
-owner, or one such is two weeks old, offer once in the conversation to repair
-these in one change, and name the decisions the others wait for. The project can
+open and how old the oldest is. When five are open, or the oldest is two weeks
+old, offer once in the conversation to repair in one change those that need no
+decision and have no owner, and name what the others wait for. The project can
 set other limits. Start only when the user or the project allows it. A clean-up
-is a change like any other and goes through all steps.
+is a change like any other and goes through all steps; it offers no further one.
