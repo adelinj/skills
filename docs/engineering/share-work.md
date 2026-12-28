@@ -52,7 +52,7 @@ item is free:
 - Export invoices as CSV
   Owner: Claude; session: invoice export; branch: csv-export; since: 2026-03-03 14:20; files: src/invoices/, src/report.py (totals)
   Review: 4f2a91c; asked: 2026-03-03 16:05; brief: notes/csv-export.md
-  Reviewed: 4f2a91c; by: Codex; at: 2026-03-03 16:40; repair: none
+  Reviewed: 4f2a91c; by: Codex; at: 2026-03-03 16:40; repair: none; findings: notes/csv-export-review.md
 - Show the delivery date in the order list
 ```
 
@@ -60,8 +60,9 @@ The form is fixed, so a script or a dashboard can show who works on what, and
 flag two lines that cover the same place. The line names the branch because one
 session can work on several, and the work of a session that is gone is found
 there. The two lines below it say which commit the other agent has read and how
-many findings have to be repaired before it lands. All three go when the work
-has landed; a line that stays holds the next one up.
+many problems it found that must be repaired before that lands. A job may read
+them too, so agents add no field of their own. All three go when the work has
+landed; a line that stays holds the next one up.
 
 **Where should the list be?** Where one line shows to every session at once. In
 a list that Git tracks, each session has its own copy, so a line stays invisible
@@ -99,11 +100,12 @@ and asks before it touches the same ones.
 **What if I use only one agent?** Then an independent reviewer reviews, as
 without this skill. The rest helps as soon as two sessions run at once.
 
-**When does a review end?** When a look finds nothing that falls short of the
-request or works worse than before. Only such findings hold up the landing. A
-careful reviewer can think of a further odd case every time, so the rest goes
-into your list as items of their own. A project that wants every finding
-repaired first says so in its guidance.
+**When does a review end?** When a look confirms no more problems with the
+change: it does what was asked, nothing works worse than before, and its tests
+can fail. Only such problems hold up the landing. A careful reviewer can think
+of a further odd case every time, so the rest goes into your list as items of
+their own. A project that wants every finding repaired first says so in its
+guidance.
 
 **What is a waiting command?** A script of yours that takes a heavy job, waits
 until no other one runs, runs it and passes on its exit code, or says that it
@@ -116,20 +118,20 @@ waits starts the job by itself. A coordinating session can still change the
 order. For the same reason agents write their questions and answers at the item,
 where the other one looks anyway.
 
-**What happens while a check waits?** The review and its repairs go on: the
-agent enters the line early, and when the turn comes the job takes the newest
-commit that is ready, so nobody loses a place over a repair. Other work can land
-meanwhile, and a check of the version before it proves little. Where your
-project allows it, one job therefore brings in what landed, checks and lands,
-and stops at the first step that fails. The next job in the line then starts
-from what it landed.
+**What happens while a check waits?** The review and its repairs go on. The
+agent enters the line early, and when the turn comes the job takes the commit
+that was sent to the review last, if that review found nothing to repair. So
+nobody loses a place over a repair, and nothing lands that nobody read. Other
+work can land meanwhile, and a check of the version before it proves little.
+Where your project allows it, one job therefore brings in what landed, checks
+and lands, and stops at the first step that fails. The next job in the line then
+starts from what it landed.
 
-**What if there is no waiting command?** The agent uses your project's lock,
-looks at what is running and starts only when nothing heavy is. Where it cannot
-see that, as in some sandboxes, the lock is enough. Without a lock, or when a
-named command cannot start there, it tells you, with a line such as `Ready for
-the full check: 25 minutes`. Without a lock, two sessions that look at the same
-moment can still start together.
+**What if there is no waiting command?** The agent uses your project's lock.
+Without one, or when a named command cannot start there, it starts only when it
+sees nothing heavy running, and looks again at once: of two that began together,
+the later one stops. Where it cannot see that, as in some sandboxes, it tells
+you, with a line such as `Ready for the full check: 25 minutes`.
 
 **Can one agent tell another that I said yes?** No. A message can bring a task
 or a finding and, where your project or you say so, a freed item. What needs

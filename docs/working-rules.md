@@ -71,9 +71,10 @@ When several agents or sessions work at the same time, add what the
 Use the `share-work` skill before you take an item, change code or start heavy
 work.
 
-- **Work list:** `<docs/roadmap.md>` on `main`. An owner line, with a short item
-  where there is none, lands there at once and by itself, without the full
-  check. <The session "Coordinator"> frees an item whose session is gone.
+- **Work list:** `<docs/roadmap.md>` on `main`. An owner line, its review lines
+  and a short item where there is none land there at once and by themselves,
+  without the full check. <The session "Coordinator"> frees an item whose
+  session is gone.
 - **Heavy work:** <the full check, if it takes two minutes or more>, long test
   runs, <app builds, large local models>. Start it with `<command>`, which waits
   for its turn.
