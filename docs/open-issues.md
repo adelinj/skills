@@ -8,4 +8,6 @@ What is wrong, unchecked or undecided in this repository. Take one out in the ch
   The Results section of the `README.md` stays as it is until there is more data
   (decided 29 December 2026).
 
-Small issue: skills/engineering/maintain-docs/scripts/doc_limits.py (pair_changes); since: 2026-12-29; problem: a new entry that shares only common words with a removed one counts as its rewording, so an entry that is too long can pass; keep: credit for a real rewording
+Small issue: skills/engineering/maintain-docs/scripts/doc_limits.py (entry_problems); since: 2026-12-29; problem: the parts of link addresses count as words, so two unrelated entries that consist mostly of links to one site can still count as the same; keep: a new entry never passes for that where version 0.6.1 refused it
+
+Small issue: skills/engineering/maintain-docs/scripts/doc_limits.py (reworded); since: 2026-12-29; problem: an entry over its limit whose nested items are single words counts as a different one after renumbering them or changing how their links are written, and so does one of three words after a spelling correction; keep: `pair_changes` as it is, and nothing passes that version 0.6.1 refused

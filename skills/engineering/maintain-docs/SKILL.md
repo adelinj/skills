@@ -1,7 +1,7 @@
 ---
 name: maintain-docs
 description: Use when asked to audit, shorten or reconcile project documents, for regular document reviews, before adding a standing rule or when a document reaches its word limit, but skip routine edits that go with code changes.
-metadata: {version: "0.6.1"}
+metadata: {version: "0.6.2"}
 ---
 # Maintain project documents
 

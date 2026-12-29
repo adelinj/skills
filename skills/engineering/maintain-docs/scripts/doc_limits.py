@@ -244,8 +244,8 @@ def validate(settings, files):
 def pair_changes(removed, added, *, documents=False):
     """Pair the most shared words first, without spending an old count twice.
     For renames (including untracked moves), require at least half of the
-    longer file. A rewrite must share more than half the shorter entry's
-    words, excluding the marker, so an unrelated replacement gets no credit."""
+    longer file, for entries more than half the shorter one's words. An entry
+    paired so still has to be the same one, see `reworded`."""
     pairs = []
     for new, right in added.items():
         size = sum(right.values())
@@ -311,6 +311,19 @@ def entries(text):
         yield start, tuple(current)
 
 
+def reworded(was, now):
+    """Whether an entry is still the same one, for two that share most words.
+    Unrelated ones often do too, but seldom in the same order. So it keeps its
+    first eleven words, as a title, or a third of the shorter one's pairs of
+    words beside each other, or it only lost words or only gained some."""
+    shorter, longer = sorted((was, now), key=len)
+    left = iter(longer)
+    if was[:11] == now[:11] or all(word in left for word in shorter):
+        return True
+    old_pairs, new_pairs = (Counter(zip(words, words[1:])) for words in (was, now))
+    return 3 * sum((old_pairs & new_pairs).values()) >= len(shorter) - 1
+
+
 def entry_problems(before, after, old_paths, limits):
     # Reserve exact matches first, including moves and duplicate entries.
     old = {(path, line): words for path in sorted(old_paths)
@@ -326,13 +339,14 @@ def entry_problems(before, after, old_paths, limits):
             else:
                 changed[path, line] = words
 
-    def counts(items):
-        return {place: Counter(re.findall(r"\w+", " ".join(words[1:]).casefold()))
-                for place, words in items.items()}
-
-    matched = pair_changes(counts(old), counts(changed))
+    was, now = ({place: re.findall(r"\w+", " ".join(words[1:]).casefold())
+                 for place, words in items.items()} for items in (old, changed))
+    # The length of an old entry goes to its best match or to none.
+    matched = pair_changes(*({place: Counter(words) for place, words in items.items()}
+                             for items in (was, now)))
     for (path, line), words in changed.items():
-        previous = len(old.get(matched.get((path, line)), ()))
+        origin = matched.get((path, line))
+        previous = len(old[origin]) if origin and reworded(was[origin], now[path, line]) else 0
         limit = limits[path]
         if len(words) > max(previous, limit):
             yield excess(f"{path}:{line} entry", len(words), previous, limit)

@@ -1,7 +1,7 @@
 ---
 name: share-work
 description: Share a project between coding agents or sessions. Use when others work in it, before you take an open item, change code or start a full check, long tests, app build or local model, and to take over from an agent that is out of quota or hands work on. Skip when no other session is or was at work.
-metadata: {version: "0.6.1"}
+metadata: {version: "0.6.2"}
 ---
 # Share the work in one project
 

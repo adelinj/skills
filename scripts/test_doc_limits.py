@@ -323,6 +323,84 @@ class DocumentLimitsTest(unittest.TestCase):
         self.write("list.md", item(33).replace("red", "blue", 15))
         self.check()
 
+    def test_common_words_alone_make_no_rewording(self):
+        # Two of three words stand in both, but never beside the same word.
+        common = "the of a in is and to it on that".split()
+
+        def text(own, step, start):
+            return "- " + " ".join(
+                word for at in range(20) for word in
+                (common[at % 10], common[(at * step + start) % 10], f"{own}{at}")) + "\n"
+
+        self.entries(text("rain", 3, 1))
+        self.write("list.md", text("bread", 7, 2))
+        self.assertIn("take out 29 words", self.check(1))
+        # A rewording that keeps the first and the last third is still one.
+        kept = text("rain", 3, 1).split()
+        kept[21:41] = ["new"] * 20
+        self.write("list.md", " ".join(kept) + "\n")
+        self.check()
+
+    def test_a_rewording_keeps_its_title_or_a_third_of_the_words_beside_each_other(self):
+        words = [f"word{at}" for at in range(91)]
+        self.entries("- " + " ".join(words) + "\n")
+        # The rest has the same words from the last to the first: of 90 pairs
+        # one less than the kept words stay.
+        for kept, at_start, passes in ((1, False, False), (30, False, False), (31, False, True),
+                                       (91, False, True), (10, True, False), (11, True, True)):
+            with self.subTest(kept=kept, at_start=at_start):
+                rest = words[kept:][::-1]
+                # Another marker, so that nothing passes as an entry that only moved.
+                self.write("list.md", "* " + " ".join(
+                    words[:kept] + rest if at_start else rest + words[:kept]) + "\n")
+                if passes:
+                    self.check()
+                else:
+                    self.assertIn("take out 60 words", self.check(1))
+
+    def test_a_kept_title_alone_makes_no_rewording(self):
+        self.entries(item(60))
+        self.write("list.md", "- " + " ".join(["red"] * 11 + ["blue"] * 48) + "\n")
+        self.assertIn("take out 28 words", self.check(1))
+
+    def test_an_entry_that_only_lost_words_is_still_the_same(self):
+        self.entries("")
+        self.configure(entries={"list.md": 8})
+        self.write("list.md", "- Check the dates and confirm the venue, then notify the speakers "
+                              "and publish the schedule.\n")
+        self.commit()
+        self.write("list.md", "- Check dates, confirm venue, notify speakers, publish schedule.\n")
+        self.check()
+        self.write("list.md", "- Confirm dates, check venue, publish speakers, notify schedule.\n")
+        self.assertIn("take out 1 word", self.check(1))
+
+    def test_an_entry_turned_down_leaves_its_length_to_no_other(self):
+        self.entries("")
+        self.configure(entries={"list.md": 16})
+        self.write("list.md", "- As a reader, I want a quieter room so I can study for exams without interruptions.\n")
+        self.commit()
+        # The first shares more words, the second more of them beside each other.
+        both = ["- I need a room where I can study without interruptions as I prepare for exams.\n",
+                "- As a reader, I want a renewal reminder so I can return my books on time.\n"]
+        for texts in (both, both[::-1]):
+            with self.subTest(first=texts[0]):
+                self.write("list.md", "".join(texts))
+                self.assertIn("take out 1 word", self.check(1))
+
+    def test_links_and_numbers_added_to_short_items_leave_the_entry_the_same(self):
+        fields = "name street town country phone language birthday card".split()
+        plain, linked, numbered = (
+            "- Fields:\n" + "".join(line.format(at, word) for at, word in enumerate(fields, 1))
+            for line in ("  - {1}\n", "  - [{1}](fields/{1}.md)\n", "  {0}. {1}\n"))
+        for before, after in ((plain, linked), (linked, plain), (plain, numbered), (numbered, plain)):
+            with self.subTest(before=before, after=after):
+                self.entries("")
+                self.configure(entries={"list.md": 9})
+                self.write("list.md", before)
+                self.commit()
+                self.write("list.md", after)
+                self.check()
+
     def test_most_shared_words_wins_and_a_removed_entry_pairs_only_once(self):
         self.entries(item(52, "blue") + item(42))
         self.write("list.md", item(44).replace("red", "blue", 10) + item(51, "blue"))

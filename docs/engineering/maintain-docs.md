@@ -100,7 +100,9 @@ python3 "$skill/scripts/doc_limits.py" --settings doc_limits.json
 - `documents` overrides `default` for named files. In the example, `only_warn`
   lets the requests list grow. The `entries` limit applies to items starting
   in the first column. It counts the marker, nested items and indented
-  paragraphs, even after a blank line.
+  paragraphs, even after a blank line. An entry that was longer before may stay
+  as long, also moved or reworded; a different text in its place has to fit.
+  The check compares words, so a complete rewrite counts as a different text.
 - `together` holds the whole handbook to its previous size. Only an increase
   in `granted` gives the group extra words, once. Review changes to the paths
   too. A file moved outside the group can disappear from its total.
