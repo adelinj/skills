@@ -197,8 +197,11 @@ guidance.
 **What if my agent waits for a change that another session lands?** Nobody tells
 it. It starts a loop in the background that looks every minute or so at the
 branch where your project lands changes, after a fetch if that is on a server.
-The loop ends once the change is there, which wakes the agent. One that nothing
-can wake stays at work and looks again now and then.
+The loop ends once the change is there, which wakes the agent, and also after a
+set time, since a landing can fail or be given up. Let it look for the change
+itself, such as a new sentence in the file: another commit there can be somebody
+else's, and a commit's ID changes when it is squashed or rebased. An agent that
+nothing can wake stays at work and looks again now and then.
 
 **Does a small fix need an owner line too?** Yes, if it changes files and other
 sessions are at work. It costs one line, and nobody can tell beforehand which

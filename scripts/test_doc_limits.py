@@ -100,7 +100,8 @@ class DocumentLimitsTest(unittest.TestCase):
                 self.write("guide.md", words(guide, "blue"))
                 out = self.run_checker(0, "--base", "HEAD")
                 self.assertIn("Advice: guide.md", out)
-                same = f"All documents together did not grow: 6500 words before, {rules + guide} now."
+                same = f"All documents together did not grow: 6500 words before, {rules + guide} now. " \
+                       "Text that only moved needs no cut, but this check cannot tell moved text from new."
                 self.assertEqual(same in out, not grew, out)
         self.write("guide.md", words(5000))
         self.assertNotIn("together", self.run_checker(0, "--base", "HEAD"))

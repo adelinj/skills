@@ -10,6 +10,11 @@ Use the `implement-and-verify` skill for a fix, a feature or a refactor.
 - **Full check:** `python3 scripts/check.py`,
   `python3 -m unittest discover -s scripts` and
   `claude plugin validate . --strict`; all exit 0
+- **First use:** before a version after 0.6.1 is pushed, let a fresh session use
+  it for a real task in a project where it was not written. Its brief names the
+  `SKILL.md` files of this checkout, to follow instead of the installed ones. Ask
+  what got in its way or was left to guess, and repair that or put it into the open
+  issues: a review of the text alone does not find it
 - **Land:** commit on `main`; push only when the owner asks
 - **After landing:** once pushed, update the installed plugin
   (`claude plugin update adelinj-skills@adelinj`; for Codex,
