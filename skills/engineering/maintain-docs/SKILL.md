@@ -1,7 +1,7 @@
 ---
 name: maintain-docs
 description: Use when asked to audit, shorten or reconcile project documents, for regular document reviews, before adding a standing rule or when a document reaches its word limit, but skip routine edits that go with code changes.
-metadata: {version: "0.6.2"}
+metadata: {version: "0.6.3"}
 ---
 # Maintain project documents
 
@@ -54,8 +54,8 @@ increase need the owner's agreement.
   owner decide.
 - List only what moved, changed meaning or went, with the reason. Quote the
   surviving words, for a repetition only the few that carry its condition.
-  For a removal, name what superseded it or where the project keeps it. Skip
-  mere tightening. Spend fewer words on the list than you saved.
+  For a removal, name what superseded it or where the project keeps it. Keep
+  the list short, without mere tightening.
 - Once the reader has listed the rules, show them the draft. Have them find
   each rule and flag anything lost or weakened. Then have them go the other
   way: for each new sentence that covers several cases, check that the original
@@ -66,18 +66,18 @@ increase need the owner's agreement.
 
 ## 5. At a regular review
 
-At the project's interval, find the last review in commit messages. Pick
-the topic that grew most since then or the oldest disagreement. On the first
-pass, start with the largest repetition within or across current guides,
-rules and plans. Skip generated copies and archives. Two passages repeat
-if they give the same readers the same instruction under the same
-conditions, even in different words. A guide for people and a page that
-agents load have different readers.
+At the project's interval, find the last review in commit messages. Pick the
+topic that grew most since then or the oldest disagreement. Without an earlier
+review, start with the largest repetition within or across current guides, rules
+and plans. Skip generated copies and archives. Two passages repeat if they give
+the same readers the same instruction under the same conditions, even in
+different words. People and agents are different readers.
 
-Clean up one topic. Count the whole collection before and after, including
-new and moved files. Report the counts, cuts and open decisions. Finish with
-fewer words or say why no safe cut is left or worth the independent reading.
-Name the review in its commit message. Add no review log.
+Clean up one topic. Estimate its saving before you start the reader: where it is
+small, correct only what is wrong and cut elsewhere. Report the words of all
+documents before and after (step 6 counts `.md` and `.markdown`), the cuts and
+open decisions. Finish with fewer words, or say why no cut is safe or worth its
+reading. Name the review in its commit message. Add no log.
 
 ## 6. Check the result
 

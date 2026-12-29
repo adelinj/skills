@@ -103,13 +103,57 @@ class DocumentLimitsTest(unittest.TestCase):
                 same = f"All documents together did not grow: 6500 words before, {rules + guide} now. " \
                        "Text that only moved needs no cut, but this check cannot tell moved text from new."
                 self.assertEqual(same in out, not grew, out)
+                self.assertEqual(out.count("All documents together"), 1, out)
         self.write("guide.md", words(5000))
-        self.assertNotIn("together", self.run_checker(0, "--base", "HEAD"))
+        self.assertNotIn("together did not grow", self.run_checker(0, "--base", "HEAD"))
         # A project's own limits hold, and say nothing of it.
         self.write("rules.md", words(1000))
         self.write("guide.md", words(5500))
         out = self.run_checker(1, "--settings", SCRIPTS / "doc_limits.json", "--base", "HEAD")
-        self.assertNotIn("together", out)
+        self.assertNotIn("together did not grow", out)
+
+    def test_every_run_counts_all_documents_together_once(self):
+        self.configure(free={"minutes/": "Keep the minutes."}, documents={"new.md": 9})
+        self.write("minutes/may.md", words(20))
+        self.write("notes.md", words(4))
+        self.write("gone.md", words(3))
+        self.write("new.md", "")
+        self.commit()
+        total = "All documents together: 27 words before, {} now.\n"
+        self.assertIn(total.format(27), self.check())
+        (self.root / "gone.md").unlink()
+        self.write("new.md", words(2))
+        self.assertIn(total.format(26), self.check())
+        self.write("notes.md", words(6))
+        self.assertIn(total.format(28), self.check(1))
+        self.write("minutes/may.md", words(1))
+        for args in ((), ("--settings", "rules.json")):
+            self.assertEqual(self.run_checker(1 if args else 0, *args).count("All documents together"), 1)
+
+    def test_the_last_line_speaks_of_whole_documents_beside_a_refused_entry(self):
+        self.configure(entries={"list.md": 5}, documents={"list.md": 999})
+        self.write("list.md", "")
+        self.commit()
+        self.write("list.md", item(6))
+        output = self.check(1)
+        self.assertIn("No document as a whole is over its limit.\n", output)
+        self.assertNotIn("0 documents", output)
+
+    def test_one_word_is_no_plural(self):
+        self.configure(entries={"list.md": 1}, documents={"list.md": 999})
+        self.write("list.md", item(2))
+        self.commit()
+        output = self.check()
+        self.assertIn("list.md: 1 entry over its limit of 1 word, at line 1.\n", output)
+        self.assertIn("All documents together: 2 words before, 2 now.\n", output)
+        self.write("list.md", "One.")
+        self.commit()
+        self.assertIn("All documents together: 1 word before, 1 now.\n", self.check())
+        self.configure(only_warn={"list.md": "Keep all requests."})
+        self.write("list.md", "")
+        self.commit()
+        self.write("list.md", "Pending.")
+        self.assertIn("list.md grew from 0 to 1 word. Keep all requests.\n", self.check())
 
     def test_example_counts_the_whole_handbook_and_allows_new_requests(self):
         settings = SCRIPTS / "doc_limits.example.json"
@@ -349,7 +393,8 @@ class DocumentLimitsTest(unittest.TestCase):
                   "print(code, out.getvalue())")
         result = subprocess.run([sys.executable, "-c", caller], capture_output=True,
                                 cwd=self.root, env=self.env, text=True)
-        self.assertEqual(result.stdout.strip(), "0 1 document over its limit. It did not grow.", result.stderr)
+        self.assertEqual(result.stdout.strip(), "0 All documents together: 6 words before, 6 now.\n"
+                                                "1 document over its limit. It did not grow.", result.stderr)
 
     def test_a_copy_of_the_script_alone_enforces_a_project_s_limits(self):
         self.write("tools/doc_limits.py", CHECKER.read_text(encoding="utf-8"))

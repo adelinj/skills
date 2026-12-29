@@ -124,9 +124,10 @@ kind reviews at once, as without this skill. The rest helps as soon as two
 sessions run at the same time.
 
 **Does it bring another agent into my project?** No. A review goes to another
-kind of agent only where your project's **Agents** fact names one, so name there
-only those that should work in it. To keep one out of a single task, say so in
-your request, which wins over the skill.
+kind of agent only where your project's **Agents** fact names one, for every
+change or only for some, such as those to saved data. So name there only those
+that should work in it. To keep one out of a single task, say so in your
+request, which wins over the skill.
 
 **Can I switch it off and keep `implement-and-verify`?** Yes, neither needs the
 other. For one task, say so in your request. For one project, write in its

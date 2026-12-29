@@ -401,10 +401,13 @@ def loosenings(old, now, before, after, renamed):
             yield loosening(f"{name} granted", grant, group["granted"])
 
 
+def counted(number):
+    return f"{number} {'word' if number == 1 else 'words'}"
+
+
 def excess(name, size, previous, limit):
     remove = size - max(previous, limit)
-    unit = "word" if remove == 1 else "words"
-    return f"{name}: {size} words (was {previous}, limit {limit}). Please take out {remove} {unit}."
+    return f"{name}: {size} words (was {previous}, limit {limit}). Please take out {counted(remove)}."
 
 
 def group_total(counts, paths):
@@ -434,7 +437,7 @@ def check(before, after, old, now, *, advisory):
             over += 1
             grew += size > was
         if path in now["only_warn"] and size > was:
-            warnings.append(f"{path} grew from {was} to {size} words. {now['only_warn'][path]}")
+            warnings.append(f"{path} grew from {was} to {counted(size)}. {now['only_warn'][path]}")
         elif size > max(limit, was):
             problems.append(excess(path, size, was, limit))
 
@@ -456,14 +459,18 @@ def check(before, after, old, now, *, advisory):
     if advisory and problems and total <= total_before:
         print(f"All documents together did not grow: {total_before} words before, {total} now. "
               "Text that only moved needs no cut, but this check cannot tell moved text from new.")
+    else:
+        print(f"All documents together: {counted(total_before)} before, {total} now.")
     for path, limit in sorted(now["entries"].items()):
         lines = [str(line) for line, words in entries(after[path]) if len(words) > limit]
         if lines:
             what, where = (("entry over its", "line") if len(lines) == 1 else
                            ("entries over their", "lines"))
-            print(f"{path}: {len(lines)} {what} limit of {limit} words, at {where} "
+            print(f"{path}: {len(lines)} {what} limit of {counted(limit)}, at {where} "
                   f"{', '.join(lines[:10])}{' and more' if len(lines) > 10 else ''}.")
-    if over == 1:
+    if not over:
+        print("No document as a whole is over its limit.")
+    elif over == 1:
         print("1 document over its limit. It grew." if grew else "1 document over its limit. It did not grow.")
     else:
         print(f"{over} documents over their limit, {grew} of them longer.")

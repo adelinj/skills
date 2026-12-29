@@ -40,7 +40,7 @@ checks the repairs. Until then the cuts are a proposal.
 **How much goes on the list of cuts?** Only changes of meaning, moves and
 removals. For example, “Staff guide: repeated rule removed. Renewals in the
 loans manual keeps ‘even for staff’.” Leave out sentences that just got
-tighter. The list should cost fewer words than the edit saves.
+tighter, and keep the list short.
 
 **What if Git has the old page?** A commit message or issue recording an
 investigation gives the agent somewhere to point readers. If only an old
@@ -68,7 +68,8 @@ python3 "$skill/scripts/doc_limits.py" --base HEAD
 python3 "$skill/scripts/doc_limits.py" --base HEAD --removed
 ```
 
-The first checks the files on disk, including new files Git doesn't ignore.
+The first checks the files on disk, including new files Git doesn't ignore, and
+counts the words of all `.md` and `.markdown` files together, before and now.
 Without `--settings`, limits give advice only. For files on disk the default
 comparison is with `HEAD`. Use `--base` with an earlier commit to include
 work already committed.

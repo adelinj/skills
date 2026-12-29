@@ -1,7 +1,7 @@
 ---
 name: share-work
 description: Share a project between coding agents or sessions. Use when others work in it, before you take an open item, change code or start a full check, long tests, app build or local model, and to take over from an agent that is out of quota or hands work on. Skip when no other session is or was at work.
-metadata: {version: "0.6.2"}
+metadata: {version: "0.6.3"}
 ---
 # Share the work in one project
 
@@ -51,10 +51,10 @@ in parentheses, such as functions or new tests, limit the line to them.
 
 ## 3. Have the other agent review
 
-A code change that the project does not exempt from review goes to another kind
-of agent that the project names, in a new session or, if you can start none, one
-that had no part in it. Ask with a line under the owner line. The answer is a
-line below it, which the reviewer writes, or hands to you to copy unchanged:
+A code change the project does not exempt from review goes to the other kind of
+agent it names for such changes, otherwise to one of your own: in a new session
+or, if you can start none, one that had no part in it. Ask in a line under the
+owner line. The reviewer adds one line below, or you copy theirs unchanged:
 
 `Review: 4f2a91c; asked: 2026-03-03 16:05; brief: notes/csv-export.md`
 `Reviewed: 4f2a91c; by: Codex; at: 2026-03-03 16:40; repair: none; findings: notes/csv-export-review.md`
