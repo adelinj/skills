@@ -90,6 +90,26 @@ class DocumentLimitsTest(unittest.TestCase):
         self.assertIn("Advice: long.md", out)
         self.run_checker(2, "--base", "absent")
 
+    def test_defaults_say_when_all_documents_together_did_not_grow(self):
+        self.write("rules.md", words(1500))
+        self.write("guide.md", words(5000))
+        self.commit()
+        for rules, guide, grew in ((1000, 5500, False), (1000, 5400, False), (1000, 5501, True), (1500, 5001, True)):
+            with self.subTest(rules=rules, guide=guide):
+                self.write("rules.md", words(rules))
+                self.write("guide.md", words(guide, "blue"))
+                out = self.run_checker(0, "--base", "HEAD")
+                self.assertIn("Advice: guide.md", out)
+                same = f"All documents together did not grow: 6500 words before, {rules + guide} now."
+                self.assertEqual(same in out, not grew, out)
+        self.write("guide.md", words(5000))
+        self.assertNotIn("together", self.run_checker(0, "--base", "HEAD"))
+        # A project's own limits hold, and say nothing of it.
+        self.write("rules.md", words(1000))
+        self.write("guide.md", words(5500))
+        out = self.run_checker(1, "--settings", SCRIPTS / "doc_limits.json", "--base", "HEAD")
+        self.assertNotIn("together", out)
+
     def test_example_counts_the_whole_handbook_and_allows_new_requests(self):
         settings = SCRIPTS / "doc_limits.example.json"
         self.write("handbook/loans.md", "Keep all receipts.")

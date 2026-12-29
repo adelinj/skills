@@ -79,7 +79,9 @@ Both commands return a nonzero exit code on errors. Exit 1 means a failed
 rule or invalid setting, and 2 means the comparison could not run.
 
 **How do we set our own limits?** The [defaults](../../skills/engineering/maintain-docs/scripts/doc_limits.json)
-suggest 2,000 words per file. A longer file may stay as long or shrink.
+suggest 2,000 words per file. A longer file may stay as long or shrink. The
+check cannot tell moved text from new text: without settings of yours it says
+when all documents together did not grow, and you judge whether to cut.
 The check counts words separated by whitespace, including Markdown marks and
 code. With `--settings`, each new file needs its own limit or a reason to
 exempt it.

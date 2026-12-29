@@ -438,6 +438,10 @@ def check(before, after, old, now, *, advisory):
         print(f"Warning: {message}")
     for message in problems:
         print("Advice:" if advisory else "Failed:", message)
+    total, total_before = sum(sizes.values()), sum(previous.values())
+    if advisory and problems and total <= total_before:
+        print(f"All documents together did not grow: {total_before} words before, {total} now. "
+              "Text that only moved needs no cut.")
     if over == 1:
         print("1 document over its limit. It grew." if grew else "1 document over its limit. It did not grow.")
     else:

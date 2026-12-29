@@ -1,7 +1,7 @@
 ---
 name: prepare-proposal
 description: Prepare what a person has to decide, so that one short message is enough for a yes. Use when asked to suggest, propose, design or plan something, or when a choice with consequences is theirs to make. Skip for easily undone work that the request covers, and for plain questions.
-metadata: {version: "0.6.0"}
+metadata: {version: "0.6.1"}
 ---
 # Prepare a proposal
 

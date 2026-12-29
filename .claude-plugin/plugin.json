@@ -1,7 +1,7 @@
 {
   "name": "adelinj-skills",
   "displayName": "Code in Check",
-  "version": "0.6.0",
+  "version": "0.6.1",
   "description": "Make and verify code changes, share work between agents, check documents against the code and prepare proposals you can judge from one message.",
   "icon": "./skills/engineering/implement-and-verify/assets/icon.png",
   "author": {

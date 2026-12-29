@@ -1,7 +1,7 @@
 ---
 name: maintain-docs
 description: Use when asked to audit, shorten or reconcile project documents, for regular document reviews, before adding a standing rule or when a document reaches its word limit, but skip routine edits that go with code changes.
-metadata: {version: "0.6.0"}
+metadata: {version: "0.6.1"}
 ---
 # Maintain project documents
 
@@ -42,7 +42,8 @@ increase need the owner's agreement.
 
 - Give an independent reader **only the original**. Have them list its rules
   and exceptions and quote each condition. Two messages with different
-  conditions are two rules.
+  conditions are two rules. An agent you start may load its folder's guidance
+  by itself, so leave that guidance as it is until the reader has listed it.
 - Keep reasons and agreement dates, open issues, pending decisions and
   evidence the user asked to keep. Replace examples with test links only
   if the tests assert those details.

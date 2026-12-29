@@ -91,11 +91,11 @@ as heavy, or it waits behind jobs of hours. Where there is no waiting
 command, give the full check a lock that makes a second one wait, and name the
 lock instead.
 
-To see how often `implement-and-verify` is used, add this to **Land**:
+To see how often each skill leads a change, add this to **Land**:
 
 ```markdown
-The commit message ends with the trailer
-`Skill: implement-and-verify <version>`, or `Skill: none`.
+The commit message ends with the trailer `Skill: <name> <version>` for the
+skill that led the change, such as `implement-and-verify`, or `Skill: none`.
 ```
 
 When agents in the same checkout cannot each have a worktree, see
