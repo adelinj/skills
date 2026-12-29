@@ -88,6 +88,12 @@ Name the review in its commit message. Add no review log.
   project lacks a word check and uses Git, run
   [scripts/doc_limits.py](scripts/doc_limits.py) with Python 3 from the project.
   Pass `--base REV` for the latest shared commit included in your work.
-  Pass `--settings FILE` for project limits. Without it, limits only warn.
+  Without `--settings FILE`, limits only warn.
+- For the project's own limits on documents, groups or list entries, adapt
+  [doc_limits.example.json](scripts/doc_limits.example.json) and keep it there.
+  `main` and `default` are required, and each new document needs its own limit
+  or a place in `free`. An entry's marker counts as a word, and one written
+  completely anew has to fit. For the project's own check, run a copy of the
+  script kept there, always with `--settings`: a skill's folder can change.
 - Run it again with `--removed` for missing sentences. Check the exit code
   and read the diff too. The report misses moves.

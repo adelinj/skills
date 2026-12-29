@@ -456,6 +456,13 @@ def check(before, after, old, now, *, advisory):
     if advisory and problems and total <= total_before:
         print(f"All documents together did not grow: {total_before} words before, {total} now. "
               "Text that only moved needs no cut, but this check cannot tell moved text from new.")
+    for path, limit in sorted(now["entries"].items()):
+        lines = [str(line) for line, words in entries(after[path]) if len(words) > limit]
+        if lines:
+            what, where = (("entry over its", "line") if len(lines) == 1 else
+                           ("entries over their", "lines"))
+            print(f"{path}: {len(lines)} {what} limit of {limit} words, at {where} "
+                  f"{', '.join(lines[:10])}{' and more' if len(lines) > 10 else ''}.")
     if over == 1:
         print("1 document over its limit. It grew." if grew else "1 document over its limit. It did not grow.")
     else:
@@ -556,6 +563,9 @@ def main():
     parser.add_argument("--head", metavar="REV", help="Read this commit instead of the working files.")
     parser.add_argument("--removed", action="store_true", help="Show sentences that disappeared.")
     args = parser.parse_args()
+    # A file name the terminal cannot show must not turn into an error.
+    if hasattr(sys.stdout, "reconfigure"):
+        sys.stdout.reconfigure(errors="backslashreplace")
     try:
         result = run(args)
     except (OSError, ValueError) as error:

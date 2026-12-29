@@ -95,6 +95,16 @@ the project root, check the branch and your working files together.
 python3 "$skill/scripts/doc_limits.py" --settings doc_limits.json
 ```
 
+To make this part of your project's own check, copy `doc_limits.py` into the
+project, such as to `tools/`, and run the copy, always with `--settings`. The
+folder of an installed skill changes with each version, and other computers may
+not have it. Take over later versions yourself.
+
+```sh
+python3 tools/doc_limits.py --settings doc_limits.json
+python3 tools/doc_limits.py --settings doc_limits.json --removed
+```
+
 - `main` names the branch to find the common ancestor with. To compare
   two commits, give both `--base REV` and `--head REV`.
 - `documents` overrides `default` for named files. In the example, `only_warn`
@@ -103,6 +113,8 @@ python3 "$skill/scripts/doc_limits.py" --settings doc_limits.json
   paragraphs, even after a blank line. An entry that was longer before may stay
   as long, also moved or reworded; a different text in its place has to fit.
   The check compares words, so a complete rewrite counts as a different text.
+  It counts all entries over the limit, also those that may stay, and names the
+  lines of the first ten.
 - `together` holds the whole handbook to its previous size. Only an increase
   in `granted` gives the group extra words, once. Review changes to the paths
   too. A file moved outside the group can disappear from its total.

@@ -307,6 +307,61 @@ class DocumentLimitsTest(unittest.TestCase):
         self.write("list.md", item(43) + short)
         self.assertIn("take out 1 word", self.check(1))
 
+    def test_long_entries_that_may_stay_are_counted_with_their_lines(self):
+        self.configure(entries={"list.md": 5, "other.md": 5}, documents={"list.md": 999, "other.md": 999})
+        self.write("other.md", item(5) + item(3))
+        self.write("list.md", "Before.\n\n" + item(6) + item(5, "blue") + item(7, "green"))
+        self.commit()
+        output = self.check()
+        self.assertIn("list.md: 2 entries over their limit of 5 words, at lines 3, 5.\n", output)
+        self.assertNotIn("other.md", output)
+        self.write("list.md", item(6))
+        self.assertIn("list.md: 1 entry over its limit of 5 words, at line 1.\n", self.check())
+        self.write("list.md", item(5))
+        self.assertNotIn("list.md", self.check())
+
+    def test_no_more_than_ten_lines_of_long_entries_are_named(self):
+        self.configure(entries={"list.md": 5}, documents={"list.md": 999})
+        for count, end in ((10, "8, 9, 10."), (11, "8, 9, 10 and more.")):
+            with self.subTest(count=count):
+                self.write("list.md", item(6) * count)
+                self.commit()
+                self.assertIn(f"list.md: {count} entries over their limit of 5 words, "
+                              f"at lines 1, 2, 3, 4, 5, 6, 7, {end}\n", self.check())
+
+    def test_a_name_the_output_cannot_show_changes_no_result(self):
+        self.env["PYTHONIOENCODING"] = "cp1252"
+        self.configure(entries={"手順.md": 5}, documents={"手順.md": 999})
+        self.write("手順.md", item(6))
+        self.commit()
+        name = "手順.md".encode("ascii", "backslashreplace").decode()
+        self.assertIn(f"{name}: 1 entry over its limit of 5 words, at line 1.", self.check())
+        self.write("手順.md", item(7))
+        self.assertIn(f"{name}:1 entry: 7 words (was 6, limit 5).", self.check(1))
+
+    def test_another_program_can_run_it_and_catch_its_output(self):
+        self.write("notes.md", words(6))
+        self.commit()
+        caller = ("import contextlib, io, runpy, sys; out = io.StringIO(); "
+                  "sys.argv = ['doc_limits.py', '--settings', 'rules.json']\n"
+                  "with contextlib.redirect_stdout(out):\n"
+                  f"    code = runpy.run_path({str(CHECKER)!r})['main']()\n"
+                  "print(code, out.getvalue())")
+        result = subprocess.run([sys.executable, "-c", caller], capture_output=True,
+                                cwd=self.root, env=self.env, text=True)
+        self.assertEqual(result.stdout.strip(), "0 1 document over its limit. It did not grow.", result.stderr)
+
+    def test_a_copy_of_the_script_alone_enforces_a_project_s_limits(self):
+        self.write("tools/doc_limits.py", CHECKER.read_text(encoding="utf-8"))
+        self.write("notes.md", words(5))
+        self.configure()
+        self.commit()
+        self.write("notes.md", words(6))
+        result = subprocess.run([sys.executable, "tools/doc_limits.py", "--settings", "rules.json"],
+                                capture_output=True, cwd=self.root, env=self.env, text=True)
+        self.assertEqual(result.returncode, 1, result.stdout + result.stderr)
+        self.assertIn("notes.md: 6 words (was 5, limit 5).", result.stdout)
+
     def test_a_new_entry_cannot_borrow_the_length_of_an_unrelated_one(self):
         self.entries(item(56))
         # Of 40 words after the marker, only a majority identifies a rewrite.
