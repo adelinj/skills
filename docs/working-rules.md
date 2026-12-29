@@ -10,7 +10,8 @@ briefs an independent reviewer, reads the full check's own result, notes what
 stays open and cleans up only what is its own. `share-work` already gives each
 item one owner and each session its own worktree, and runs heavy work one at a
 time. `maintain-docs` covers where decisions belong and how to shorten
-documents. Don't repeat those rules here.
+documents, and `prepare-proposal` what you need to see before you decide. Don't
+repeat those rules here.
 
 Copy only what fits your project and delete the rest. Every session reads this
 text, so a rule that does not fit costs something and buys nothing. Keep the
@@ -30,9 +31,9 @@ brackets.
   change it. In a new worktree, run `<setup command>` first.
 - **Land:** <one of the three below>
 - **After landing:** remove your worktree by name with `git worktree remove`
-  once its branch has landed and it holds no uncommitted work. Check
-  `git status --ignored` in it first, since removing it deletes its ignored
-  files too. Delete the branch.
+  once its branch has landed and it holds no uncommitted work and no commit
+  that has not landed. Check `git status --ignored` in it first, since removing
+  it deletes its ignored files too. Delete the branch.
 - **Other sessions:** several agents work here at the same time. Stop only
   processes you started, by task or process ID and never by name, which can
   match another agent's.

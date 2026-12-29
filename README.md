@@ -62,6 +62,10 @@ For repeated mistakes, the [Shared notes rule](docs/working-rules.md#shared-note
 Each works without the others. The guide to `share-work` says
 [how to switch it off](docs/engineering/share-work.md#common-questions).
 
+To try them yourself, `evals/` holds
+[whole tasks](evals/implement-and-verify/README.md) for `implement-and-verify`
+and [short cases](evals/short-cases/README.md) for single rules of all four.
+
 ## Install
 
 Pick one way per agent; using two gives you every skill twice. Install it
@@ -108,10 +112,12 @@ Use the `implement-and-verify` skill for a fix, a feature or a refactor.
   reviews other changes itself
 - **Full check:** `npm run verify`; passed when it exits 0; also
   `npm run test:integration` for changes to transactions or events
+- **Only documents changed:** `npm run check:docs` instead of the full check
 - **Owners:** the payments team reviews `src/billing/`
 - **Code limits:** 50 lines per function, complexity 10; ESLint enforces both
-- **Documents:** limits in `doc_limits.json`, part of the full check. Review
-  one topic a month.
+- **Documents:** limits in `doc_limits.json`, part of both checks. Review one
+  topic a month.
+- **Decisions:** `docs/decisions.md`, one entry each with its date and reason
 - **Land:** open a pull request; a person merges it
 - **After landing:** once it is merged, delete the branch
 - **Open issues:** `docs/open-issues.md`

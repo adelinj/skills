@@ -33,6 +33,9 @@ Use the `implement-and-verify` skill for a fix, a feature or a refactor.
 - `docs/working-rules.md` holds facts and rules for projects to copy into their
   own guidance. It is not a skill's guide, and the skill works without it.
   Its text to copy stays within 4 KiB (`scripts/check.py`).
+- `evals/` holds trials, each folder with a README: whole tasks in an invented
+  project for `implement-and-verify`, and short cases for single rules of any
+  skill.
 
 ## Writing a skill
 
