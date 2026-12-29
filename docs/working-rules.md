@@ -2,20 +2,20 @@
 
 Rules to copy into your project's `AGENTS.md` or `CLAUDE.md`, for when agents
 work in it for days, several at a time, or Claude Code and Codex together. The
-skills work without them: `implement-and-verify` covers how one change is made
-and `share-work` who works on what and when. The facts and rules here tell them
-more about your project, and say how its rules change.
+skills work without them. The facts and rules here tell them more about your
+project and say how its rules change.
 
 `implement-and-verify` already checks for overlapping work, tests each change,
 briefs an independent reviewer, reads the full check's own result, notes what
 stays open and cleans up only what is its own. `share-work` already gives each
 item one owner and each session its own worktree, and runs heavy work one at a
-time. Don't repeat those here.
+time. `maintain-docs` covers where decisions belong and how to shorten
+documents. Don't repeat those rules here.
 
 Copy only what fits your project and delete the rest. Every session reads this
 text, so a rule that does not fit costs something and buys nothing. Keep the
-reasons the rules give, so an agent can apply them sensibly. Add a rule of your
-own when the same mistake happens a second time.
+reasons the rules give, so an agent can apply them sensibly. For mistakes that
+recur across sessions, see [Shared notes](#shared-notes).
 
 ## Project Facts to add
 
@@ -101,6 +101,22 @@ The commit message ends with the trailer
 When agents in the same checkout cannot each have a worktree, see
 [What if another agent works in the same checkout?](engineering/implement-and-verify.md#common-questions)
 
+### Shared notes
+
+Choose a file every session can see and update at once. A line on an
+unmerged branch is invisible to the next session. No skill is needed.
+
+```markdown
+- **Shared notes:** `<file>`. When someone reports a mistake in finished work, look there for an earlier one like it and leave one dated line. The second time, propose what would prevent it, and write the proposal there before the yes, which may reach another session: the change, when to undo it and a day to look back. Put that day on `<the work list>`. On that day count how often it could have happened and how often it did, then propose to keep or undo it.
+```
+
+First try to make the mistake impossible. Then try a test or check, a tool
+that does the step, a clearer brief or rule. Add a new rule last.
+
+Two agents tried this in invented projects over four chains of three separate
+sessions. In all four they saved the date and raised it unasked. In two they
+also counted unasked.
+
 ## Rules to copy
 
 ```markdown
@@ -115,24 +131,18 @@ When agents in the same checkout cannot each have a worktree, see
 
 ## Changing these rules
 
-- When a mistake that could recur, or a useful constraint, suggests a new rule,
-  bring it to the user: the concrete example, the proposed wording, what it
-  affects and how it could be checked. Meanwhile work under the agreed rules,
-  and record the proposal as pending in <where open issues go>. Never silently
-  turn a local choice into a project rule, or add a failing check for a rule
-  the user has not agreed.
+- When a useful constraint suggests a rule, bring it to the user. For any
+  proposed rule, show a concrete example, the wording, what it affects and
+  how to check it. Keep working under the agreed rules. Mark the proposal
+  pending in <where open issues go>, linking to it if already written down.
+  Never silently turn a local choice into a project rule or add a failing
+  check for a rule the user has not agreed.
 - After agreement, put the rule in one place: this file for what every change
   needs, <a linked guide> for detail. Add a check when the rule can be tested,
   and date it: "(agreed 3 March 2026)".
 - Keep this file within 24 KiB, checked by a test. By default Codex reads at
   most 32 KiB of `AGENTS.md` files, all of them together, and drops the rest
   without saying so.
-
-## Documents
-
-- A document states the current contract and each fact has one home that
-  others link to. How the contract came about belongs in the commit message; a
-  dated reason for a rule stays.
 ```
 
 ## Adding a rule to this page

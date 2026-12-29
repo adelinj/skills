@@ -1,0 +1,5 @@
+{
+  "main": "HEAD",
+  "default": 2000,
+  "advice": "Look for repeated advice and examples covered by tests. Keep the reasons and exceptions that readers need."
+}

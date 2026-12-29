@@ -30,14 +30,17 @@ def skill_text(only=None):
     return "\n".join(f"===== {page.parent.name}/{page.name}\n{page.read_text()}" for page in pages)
 
 
-def question(case):
+def question(case, *, empty=False):
     keys = ", ".join([*case["expect"], "why"])
+    choices = ("For every key except why, answer yes or no." if case.get("compare_empty") else
+               f"Where a key is a finding or an issue, its value is one of: {CHOICES}. "
+               "Other keys: yes or no unless the situation says otherwise.")
     return (
         "You follow the skills below in a project that uses them. Apply them to the situation and say what they "
         f"tell you to do, not what you would like better.\n\nSITUATION\n{case['text']}\n\nAnswer with JSON only, "
-        f"one flat object with these keys: {keys}. Where a key is a finding or an issue, its value is one "
-        f"of: {CHOICES}. Other keys: yes or no unless the situation says otherwise. why: the sentence of the "
-        f"skills you relied on, or 'not covered'; it is read only when an answer is wrong.\n\n{skill_text(case.get('only'))}"
+        f"one flat object with these keys: {keys}. {choices} why: the sentence of the "
+        "skills you relied on, or 'not covered'; it is read only when an answer is wrong.\n\n"
+        + ("" if empty else skill_text(case.get("only")))
     )
 
 
@@ -71,6 +74,23 @@ def as_expected(case, answer):
                for key, value in case["expect"].items())
 
 
+def run_case(agent, case):
+    """Return a reason for failure, or None if the case passes."""
+    if case.get("compare_empty"):
+        skill = SKILLS / case.get("only", "") / "SKILL.md"
+        if not skill.is_file() or not skill.read_text().strip():
+            return "no skill text to compare"
+        empty = ask(agent, question(case, empty=True))
+        if any(str(empty.get(key)).lower() not in ("yes", "no") for key in case["expect"]):
+            return "no complete yes/no answer without the skill"
+        if as_expected(case, empty):
+            return "already answered correctly without the skill"
+    answer = ask(agent, question(case))
+    if not as_expected(case, answer):
+        got = {key: answer.get(key) for key in case["expect"]}
+        return f"expected {case['expect']}, got {got}\n    {str(answer.get('why'))[:300]}"
+
+
 def positive(text):
     number = int(text)
     if number < 1:
@@ -90,11 +110,10 @@ def main():
         sys.exit(f"no such case: {', '.join(sorted(unknown))}")
     asked = [case for case in cases if not given.cases or case["id"] in given.cases for _ in range(given.answers)]
     with ThreadPoolExecutor(8) as pool:
-        answers = list(pool.map(lambda case: ask(given.agent, question(case)), asked))
-    wrong = [(case, answer) for case, answer in zip(asked, answers) if not as_expected(case, answer)]
-    for case, answer in wrong:
-        got = {key: answer.get(key) for key in case["expect"]}
-        print(f"{case['id']}: expected {case['expect']}, got {got}\n    {str(answer.get('why'))[:300]}")
+        results = list(pool.map(lambda case: run_case(given.agent, case), asked))
+    wrong = [(case, reason) for case, reason in zip(asked, results) if reason]
+    for case, reason in wrong:
+        print(f"{case['id']}: {reason}")
     print(f"{len(asked) - len(wrong)} of {len(asked)} answers as expected")
     return 1 if wrong else 0
 

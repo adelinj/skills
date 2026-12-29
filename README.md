@@ -4,9 +4,10 @@
 
 **Make the change. Run the checks. Know what remains unverified.**
 
-Code in Check guides your coding agent through a fix, feature or refactor
-using your project's own commands and rules, in a fixed order. Where your rules
-say nothing, it asks for a test that can fail and an independent review
+Code in Check gives your coding agent four skills for changing code, sharing
+work, keeping documents current and preparing decisions. For a fix, feature or
+refactor, the agent follows your project's own commands and rules. Where your
+rules say nothing, it asks for a test that can fail and an independent review
 ([how it works](docs/engineering/implement-and-verify.md#what-it-does)).
 
 For Claude Code, Codex and other agents that read
@@ -19,24 +20,27 @@ checks, alone or in a team. It helps most where a missed place or a skipped
 check is costly: stored data, shared contracts, a fact that several screens
 show. It works without written rules, and better with them.
 
-It is not for questions, a review on its own, or throwaway scripts, where its
-steps cost more than the mistakes they prevent. Each change takes longer and
-uses more tokens than without it, mostly for the independent review of every
-change to code, tests or configuration.
+Skip `implement-and-verify` for questions, a review on its own or throwaway
+scripts, where its steps cost more than the mistakes they prevent. Each change
+takes longer and uses more tokens than without it, mostly for the independent
+review of every change to code, tests or configuration.
 
-## The problem
-
-Coding agents often fail in the same few ways:
+## Where the skills help
 
 | The agent | The skill |
 | --- | --- |
-| Fixes one place and misses the others | Lists the callers and everything else that reads, writes or shows the same data before the first edit, then tests and reviews against that list |
+| Fixes one place and misses the others | `implement-and-verify` lists the callers and everything else that reads, writes or shows the same data before the first edit, then tests and reviews against that list |
 | Reviews its own work and agrees with it | Gives an independent reviewer the change and the rules, but not its conclusions |
 | Keeps patching the same part | Has each repair of the code reviewed, stops when a second one fails, takes out what fails and lets you choose the next approach |
 | Writes tests that pass whatever the code does | Takes expected values from the request, and watches each new test fail once |
 | Says the checks passed without reading them | Reads the check's own result, and tells you what was not checked |
 | Mentions a small problem that is then forgotten | Repairs it before landing or notes it where the project keeps its open issues, and looks there before the next change in that place |
-| Makes the same kind of mistake again next time | Proposes an automatic check, or a rule for reviewers, that would catch it, for you to accept |
+| Fixes a mistake without asking what would catch it | Proposes an automatic check or a change to a reviewer rule for your approval |
+| Starts a job another session has taken | `share-work` checks the shared work list and gives each item one owner |
+| Shortens a guide and loses an exception | `maintain-docs` asks a second reader to list the original rules and exceptions before reading the shorter version |
+| Asks for your yes and leaves out what you would need to give it | `prepare-proposal` shows in one message what the yes covers, the strongest point against it and what it costs |
+
+For repeated mistakes, the [Shared notes rule](docs/working-rules.md#shared-notes) keeps the proposal and review date visible to the next session.
 
 ## The skills
 
@@ -47,8 +51,15 @@ Coding agents often fail in the same few ways:
   between several agents or sessions: one owner per open item, own worktrees,
   heavy work one at a time, and a switch to the other agent when one is out of
   quota. [Read the guide](docs/engineering/share-work.md).
+- [`maintain-docs`](skills/engineering/maintain-docs/SKILL.md): check project
+  documents against the code and shorten them, with a second reader who looks
+  for lost rules. [Read the guide](docs/engineering/maintain-docs.md).
+- [`prepare-proposal`](skills/engineering/prepare-proposal/SKILL.md): prepare a
+  design, a feature, a plan or a rule so that you can decide from one message,
+  before anything is built.
+  [Read the guide](docs/engineering/prepare-proposal.md).
 
-Each works without the other. The guide to `share-work` says
+Each works without the others. The guide to `share-work` says
 [how to switch it off](docs/engineering/share-work.md#common-questions).
 
 ## Install
@@ -99,6 +110,8 @@ Use the `implement-and-verify` skill for a fix, a feature or a refactor.
   `npm run test:integration` for changes to transactions or events
 - **Owners:** the payments team reviews `src/billing/`
 - **Code limits:** 50 lines per function, complexity 10; ESLint enforces both
+- **Documents:** limits in `doc_limits.json`, part of the full check. Review
+  one topic a month.
 - **Land:** open a pull request; a person merges it
 - **After landing:** once it is merged, delete the branch
 - **Open issues:** `docs/open-issues.md`
@@ -138,12 +151,16 @@ Requests like these are what it is for:
 - *"Move the tax calculation out of the checkout page into its own module,
   without changing any total."* It makes sure tests cover the totals before
   moving code, and keeps what the calculation accepts and how it fails.
+- *"Suggest a rule for tools that come back late."* It tries the rule on last
+  month's loans, and shows you which it would have caught, which were doubtful
+  and what speaks against it, before it builds anything.
 
 ## Results
 
-How well it works is still being measured. A controlled comparison with and
-without the skill is planned, and its results will be published here either
-way.
+A controlled comparison with and without `implement-and-verify` is planned,
+and its results will be published here either way. The
+[`prepare-proposal` guide](docs/engineering/prepare-proposal.md#common-questions)
+reports a first trial and what it leaves open.
 
 ## License
 

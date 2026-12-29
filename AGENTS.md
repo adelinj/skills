@@ -16,6 +16,7 @@ Use the `implement-and-verify` skill for a fix, a feature or a refactor.
   `codex plugin marketplace upgrade`). `scripts/link-skills.sh` links this
   checkout instead, only to try a change before it is pushed; remove the links
   afterwards
+- **Open issues:** `docs/open-issues.md`
 
 ## Layout
 

@@ -1,5 +1,6 @@
 {
   "name": "adelinj",
+  "version": "0.6.0",
   "owner": {
     "name": "Adelin Jitea",
     "url": "https://github.com/adelinj"
@@ -10,7 +11,7 @@
       "name": "adelinj-skills",
       "displayName": "Code in Check",
       "source": "./",
-      "description": "Make a code change, run the project's checks and report what remains unverified; share a project between several agents.",
+      "description": "Make and verify code changes, share work between agents, check documents against the code and prepare proposals you can judge from one message.",
       "category": "engineering"
     }
   ]

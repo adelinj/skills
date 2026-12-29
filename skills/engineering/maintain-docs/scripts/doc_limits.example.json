@@ -1,0 +1,24 @@
+{
+  "main": "origin/main",
+  "default": 2000,
+  "documents": {
+    "handbook/loans.md": 850,
+    "requests.md": 700
+  },
+  "only_warn": {
+    "requests.md": "Record each request even when the list is long."
+  },
+  "entries": {
+    "requests.md": 45
+  },
+  "together": [
+    {
+      "name": "Handbook",
+      "paths": ["handbook/"],
+      "granted": 0
+    }
+  ],
+  "free": {
+    "minutes/": "Keep the original meeting minutes."
+  }
+}
